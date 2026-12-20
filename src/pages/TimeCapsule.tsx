@@ -2,25 +2,34 @@ import React, { useState, useRef, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
   Lock,
+  Unlock,
   Download,
   Calendar,
-  Sparkles,
+  CalendarPlus,
+  Search,
   User,
   Mail,
   PenTool,
   HelpCircle,
   Share2,
   ArrowLeft,
-  CheckCircle2,
+  Loader2,
+  X,
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import html2canvas from "html2canvas";
+import {
+  buildTimeCapsuleIcs,
+  getCapsuleUnlockDate,
+  type CapsuleDurationYears,
+} from "@/utils/timeCapsuleHelper";
 
 export default function TimeCapsule() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [dept, setDept] = useState("");
+  const [dept] = useState("");
+  const [durationYears, setDurationYears] = useState<CapsuleDurationYears>(10);
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSealed, setIsSealed] = useState(false);
@@ -31,18 +40,34 @@ export default function TimeCapsule() {
     dept: string;
     date: string;
     deliveryDate: string;
+    unlockDateObj: Date;
+    years: CapsuleDurationYears;
+  } | null>(null);
+
+  // Lookup / Unlock modal state
+  const [showLookup, setShowLookup] = useState(false);
+  const [lookupCode, setLookupCode] = useState("");
+  const [lookupEmail, setLookupEmail] = useState("");
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupResult, setLookupResult] = useState<{
+    found: boolean;
+    capsuleCode: string;
+    name: string;
+    dept: string;
+    unlockYear: number;
+    isUnlocked: boolean;
+    message: string | null;
   } | null>(null);
 
   const certRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Dynamic dates: exactly 10 years from the day the letter is written
+  // Dynamic dates: 1, 5, or 10 years from the day the letter is written
   const today = useMemo(() => new Date(), []);
-  const deliveryDate = useMemo(() => {
-    const d = new Date(today);
-    d.setFullYear(d.getFullYear() + 10);
-    return d;
-  }, [today]);
+  const deliveryDate = useMemo(
+    () => getCapsuleUnlockDate(today, durationYears),
+    [today, durationYears]
+  );
 
   const deliveryDateStr = useMemo(() => {
     return deliveryDate.toLocaleDateString("en-GB", {
@@ -139,6 +164,8 @@ export default function TimeCapsule() {
         year: "numeric",
       }),
       deliveryDate: deliveryDateStr,
+      unlockDateObj: deliveryDate,
+      years: durationYears,
     });
 
     setIsSubmitting(false);
@@ -146,8 +173,99 @@ export default function TimeCapsule() {
 
     toast({
       title: "Letter Sealed! 🔒 ✈",
-      description: "Your time capsule letter has been securely sealed for 2037.",
+      description: `Your time capsule letter has been securely sealed for ${unlockYear}.`,
     });
+  };
+
+  const handleDownloadCalendar = () => {
+    if (!sealedData) return;
+    const icsContent = buildTimeCapsuleIcs({
+      capsuleCode: sealedData.id,
+      name: sealedData.name,
+      unlockDate: sealedData.unlockDateObj,
+      years: sealedData.years,
+    });
+    const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `JU52_Time_Capsule_${sealedData.id}.ics`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    toast({
+      title: "ক্যালেন্ডার রিমাইন্ডার ডাউনলোড হয়েছে! 📅",
+      description: "ফাইলটি ওপেন করে আপনার ক্যালেন্ডারে সেভ করে রাখুন।",
+    });
+  };
+
+  const handleLookupCapsule = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanCode = lookupCode.trim().toUpperCase();
+    if (!cleanCode) {
+      toast({ title: "ক্যাপসুল কোড লিখুন", variant: "destructive" });
+      return;
+    }
+
+    setLookupLoading(true);
+    setLookupResult(null);
+
+    try {
+      const { data, error } = await supabase.rpc("lookup_time_capsule", {
+        p_capsule_code: cleanCode,
+        p_email: lookupEmail.trim(),
+      });
+      const row = Array.isArray(data) ? data[0] : data;
+
+      if (!error && row) {
+        setLookupResult({
+          found: true,
+          capsuleCode: row.capsule_code,
+          name: row.name,
+          dept: row.dept || "JU-52",
+          unlockYear: row.unlock_year,
+          isUnlocked: Boolean(row.is_unlocked),
+          message: row.message || null,
+        });
+        setLookupLoading(false);
+        return;
+      }
+
+      // Local fallback for capsules sealed on this device
+      const stored = localStorage.getItem("ju52_time_capsules");
+      const all = stored ? (JSON.parse(stored) as Array<{ id: string; name: string; email?: string; dept?: string; unlock_year: number; message: string }>) : [];
+      const localMatch = all.find((c) => c.id.toUpperCase() === cleanCode);
+      if (localMatch) {
+        const unlocked = new Date().getFullYear() >= localMatch.unlock_year;
+        const emailMatches =
+          !localMatch.email ||
+          localMatch.email.toLowerCase().trim() === lookupEmail.toLowerCase().trim();
+        setLookupResult({
+          found: true,
+          capsuleCode: localMatch.id,
+          name: localMatch.name,
+          dept: localMatch.dept || "JU-52",
+          unlockYear: localMatch.unlock_year,
+          isUnlocked: unlocked && emailMatches,
+          message: unlocked && emailMatches ? localMatch.message : null,
+        });
+      } else {
+        setLookupResult({
+          found: false,
+          capsuleCode: cleanCode,
+          name: "",
+          dept: "",
+          unlockYear: 0,
+          isUnlocked: false,
+          message: null,
+        });
+      }
+    } catch {
+      toast({ title: "খোঁজার সময় সমস্যা হয়েছে", variant: "destructive" });
+    } finally {
+      setLookupLoading(false);
+    }
   };
 
   const handleDownloadCertificate = async () => {
@@ -219,8 +337,8 @@ export default function TimeCapsule() {
       {/* Desktop subtle atmospheric vignette */}
       <div className="hidden lg:block fixed inset-0 z-0 bg-gradient-to-r from-[#F6EDE0]/85 via-[#F6EDE0]/50 to-[#4a0f1d]/75 pointer-events-none" />
 
-      {/* Floating Back to Home button (no top bar banner) */}
-      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+      {/* Floating Back to Home & Capsule Lookup Bar */}
+      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 flex items-center justify-between gap-2">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#7c2237] text-xs font-semibold border border-[#e2d5c3] shadow-xs backdrop-blur-sm transition-all"
@@ -228,6 +346,15 @@ export default function TimeCapsule() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Home</span>
         </Link>
+
+        <button
+          type="button"
+          onClick={() => setShowLookup(true)}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#7c2237] hover:bg-[#922841] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+        >
+          <Search className="w-3.5 h-3.5" />
+          <span>আমার ক্যাপসুল খুঁজুন</span>
+        </button>
       </div>
 
       {/* Main Page Container */}
@@ -391,17 +518,33 @@ export default function TimeCapsule() {
                       </div>
 
                       {/* Delivery Date Field */}
-                      <div className="space-y-1 text-left">
+                      <div className="space-y-1.5 text-left">
                         <label className="text-xs font-medium text-[#4a3a34] flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5 text-[#7c2237]" />
-                          When should we deliver it?
+                          When should it unlock?
                         </label>
-                        <div className="w-full bg-[#f4ebe0] border border-[#d6c7b3] rounded-xl px-3.5 py-2.5 text-sm text-[#4a3a34] flex items-center justify-between select-none">
-                          <span className="font-medium text-xs sm:text-sm">
-                            {deliveryDateStr} (10 years from today)
+                        <div className="grid grid-cols-3 gap-2">
+                          {([1, 5, 10] as CapsuleDurationYears[]).map((yr) => (
+                            <button
+                              key={yr}
+                              type="button"
+                              onClick={() => setDurationYears(yr)}
+                              className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                                durationYears === yr
+                                  ? "bg-[#7c2237] text-white border-[#7c2237] shadow-sm"
+                                  : "bg-[#f4ebe0] text-[#4a3a34] border-[#d6c7b3] hover:bg-[#ebe0d1]"
+                              }`}
+                            >
+                              {yr === 1 ? "১ বছর" : yr === 5 ? "৫ বছর" : "১০ বছর"} ({today.getFullYear() + yr})
+                            </button>
+                          ))}
+                        </div>
+                        <div className="w-full bg-[#f4ebe0] border border-[#d6c7b3] rounded-xl px-3.5 py-2 text-xs text-[#4a3a34] flex items-center justify-between select-none">
+                          <span className="font-medium">
+                            Unlock Date: {deliveryDateStr}
                           </span>
                           <span className="text-[11px] font-semibold text-[#7c2237] bg-[#7c2237]/10 px-2 py-0.5 rounded-md flex items-center gap-1">
-                            <Lock className="w-3 h-3" /> Locked
+                            <Lock className="w-3 h-3" /> {durationYears}y Lock
                           </span>
                         </div>
                       </div>
@@ -537,13 +680,20 @@ export default function TimeCapsule() {
             </div>
 
             {/* Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
               <button
                 onClick={handleDownloadCertificate}
                 className="bg-[#7c2237] hover:bg-[#922841] text-white py-3 px-6 rounded-full font-medium text-sm flex items-center justify-center gap-2 shadow-md w-full sm:w-auto cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 Download Certificate
+              </button>
+              <button
+                onClick={handleDownloadCalendar}
+                className="bg-amber-400 hover:bg-amber-300 text-stone-950 py-3 px-6 rounded-full font-semibold text-sm flex items-center justify-center gap-2 shadow-md w-full sm:w-auto cursor-pointer"
+              >
+                <CalendarPlus className="w-4 h-4" />
+                Add to Calendar (.ics)
               </button>
               <button
                 onClick={handleShare}
@@ -618,6 +768,88 @@ export default function TimeCapsule() {
         </div>
 
       </main>
+
+      {/* Capsule Lookup & Unlock Modal */}
+      {showLookup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-xs p-4">
+          <div className="bg-[#FAF5E8] text-[#2c1d1a] w-full max-w-md rounded-2xl border border-[#d9cdbc] shadow-2xl p-6 relative space-y-4">
+            <button
+              type="button"
+              onClick={() => setShowLookup(false)}
+              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-black/5 text-[#69543f] cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="space-y-1">
+              <h3 className="font-serif-vintage text-xl font-bold text-[#7c2237] flex items-center gap-2">
+                <Search className="w-5 h-5" />
+                ক্যাপসুল চেক ও আনলক
+              </h3>
+              <p className="text-xs text-[#69543f]">
+                আপনার সার্টিফিকেটের কোড (যেমন: CAPSULE-XXXXXX) দিয়ে স্ট্যাটাস দেখুন।
+              </p>
+            </div>
+
+            <form onSubmit={handleLookupCapsule} className="space-y-3">
+              <input
+                type="text"
+                value={lookupCode}
+                onChange={(e) => setLookupCode(e.target.value)}
+                placeholder="CAPSULE-XXXXXX"
+                className="w-full bg-white border border-[#d9cdbc] rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#7c2237]/25"
+                required
+              />
+              <input
+                type="email"
+                value={lookupEmail}
+                onChange={(e) => setLookupEmail(e.target.value)}
+                placeholder="নিবন্ধিত ইমেইল (আনলক করার জন্য ঐচ্ছিক)"
+                className="w-full bg-white border border-[#d9cdbc] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#7c2237]/25"
+              />
+              <button
+                type="submit"
+                disabled={lookupLoading}
+                className="w-full bg-[#7c2237] hover:bg-[#922841] text-white py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                {lookupLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+                যাচাই করুন
+              </button>
+            </form>
+
+            {lookupResult && (
+              <div className="rounded-xl border border-[#d9cdbc] bg-white p-4 space-y-2 text-sm">
+                {!lookupResult.found ? (
+                  <p className="text-red-700 font-medium text-xs">
+                    এই কোডে কোনো টাইম ক্যাপসুল পাওয়া যায়নি।
+                  </p>
+                ) : lookupResult.isUnlocked && lookupResult.message ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-xs">
+                      <Unlock className="w-4 h-4" /> আনলক হয়েছে ({lookupResult.unlockYear}) — {lookupResult.name}
+                    </div>
+                    <p className="text-xs leading-relaxed whitespace-pre-wrap bg-[#FAF5E8] p-3 rounded-lg border border-[#e4d8c7] font-serif-vintage">
+                      {lookupResult.message}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 text-[#7c2237] font-bold text-xs">
+                      <Lock className="w-4 h-4" /> সুরক্ষিতভাবে সিল করা আছে 🔒
+                    </div>
+                    <p className="text-xs text-[#4a3a34]">
+                      লেখক: <strong>{lookupResult.name}</strong> • আনলক বছর: <strong>{lookupResult.unlockYear}</strong>
+                    </p>
+                    <p className="text-[11px] text-[#8c7768]">
+                      আনলক বছর পূর্ণ হলে আপনার নিবন্ধিত ইমেইল দিয়ে চিঠিটি পড়া যাবে।
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -353,6 +353,20 @@ export type Database = {
           tshirt_size: string
         }[]
       }
+      lookup_time_capsule: {
+        Args: {
+          p_capsule_code: string
+          p_email?: string
+        }
+        Returns: {
+          capsule_code: string
+          dept: string | null
+          is_unlocked: boolean
+          message: string | null
+          name: string
+          unlock_year: number
+        }[]
+      }
       verify_bkash_trx: {
         Args: {
           p_trx_id: string
