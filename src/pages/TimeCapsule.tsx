@@ -118,17 +118,7 @@ export default function TimeCapsule() {
       console.warn("time_capsules insert warning:", err);
     }
 
-    // 2. Dual-save to gallery_photos for backwards compatibility
-    try {
-      await supabase.from("gallery_photos").insert({
-        url: "https://batchday52ju.xyz/time-capsule",
-        caption: `[CAPSULE]:${JSON.stringify(payload)}`,
-      });
-    } catch (err) {
-      console.warn("Gallery fallback warning:", err);
-    }
-
-    // 3. Save locally
+    // 2. Save locally
     try {
       const stored = localStorage.getItem("ju52_time_capsules");
       const all = stored ? JSON.parse(stored) : [];

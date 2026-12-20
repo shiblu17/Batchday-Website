@@ -22,28 +22,7 @@ export default function AdminLogin() {
 
     const cleanEmail = email.trim();
 
-    // 1. Super Admin Password Hash Check
-    try {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(`ju52_salt_${password}`);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      const hashHex = Array.from(new Uint8Array(hashBuffer))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
-
-      const SUPER_ADMIN_HASH =
-        "c145831c695ff21cffa243accd032d3f93db4708ea9582b7501efbfb513a1bd5";
-
-      if (isSuperAdminEmail(cleanEmail) && hashHex === SUPER_ADMIN_HASH) {
-        localStorage.setItem("ju52_admin_session", SUPER_ADMIN_HASH);
-        localStorage.setItem("ju52_admin_login", "true");
-        toast({ title: "সুপার অ্যাডমিন লগইন সফল", description: "অ্যাডমিন প্যানেলে স্বাগতম!" });
-        window.location.href = "/admin";
-        return;
-      }
-    } catch {}
-
-    // 2. Team Moderator Check
+    // 1. Team Moderator Check
     try {
       const mod = await authenticateModerator(cleanEmail, password);
       if (mod) {

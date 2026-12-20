@@ -237,17 +237,7 @@ export default function SlamBook() {
       console.warn("slambook_entries cloud insert:", err);
     }
 
-    // 3. Dual-save to gallery_photos for backwards-compatibility
-    try {
-      await supabase.from("gallery_photos").insert({
-        url: "https://batchday52ju.xyz/slambook",
-        caption: `[SLAM]:${JSON.stringify(newEntry)}`,
-      });
-    } catch (err) {
-      console.warn("Legacy cloud save notice:", err);
-    }
-
-    // 4. Local storage persistence
+    // 3. Local storage persistence
     try {
       const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
       const all: SlamEntry[] = stored ? JSON.parse(stored) : [];

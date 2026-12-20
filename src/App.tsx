@@ -46,7 +46,6 @@ const FruitNinja = lazy(() => import("./pages/FruitNinja"));
 const HelixJump = lazy(() => import("./pages/HelixJump"));
 const BlockBlast = lazy(() => import("./pages/BlockBlast"));
 const ZigZag = lazy(() => import("./pages/ZigZag"));
-const TrafficDash = lazy(() => import("./pages/TrafficDash"));
 const Confessions = lazy(() => import("./pages/Confessions"));
 const SlamBook = lazy(() => import("./pages/SlamBook"));
 const DigitalJersey = lazy(() => import("./pages/DigitalJersey"));
@@ -216,16 +215,13 @@ const App = () => (
                   path="/game/zigzag"
                   element={<ZigZag />}
                 />
-                <Route
-                  path="/game/traffic-dash"
-                  element={<TrafficDash />}
-                />
 
                 {/* Legacy Game Redirects */}
                 <Route path="/game/memory" element={<Navigate to="/game" replace />} />
                 <Route path="/game/tictactoe" element={<Navigate to="/game" replace />} />
                 <Route path="/game/ju-maze" element={<Navigate to="/game" replace />} />
                 <Route path="/game/typing-master" element={<Navigate to="/game" replace />} />
+                <Route path="/game/traffic-dash" element={<Navigate to="/game" replace />} />
 
                 <Route
                   path="/game/dinorun"

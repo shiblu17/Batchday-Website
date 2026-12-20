@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { Gamepad2, BrainCircuit, XSquare, Play, Footprints, Dices, Flame, Sparkles, ShoppingBag, Trophy, Medal, Star, Loader2, Activity, Layers, Zap, Orbit, Music, Target, Apple, LayoutGrid, Navigation, Car } from "lucide-react";
+import { Gamepad2, BrainCircuit, XSquare, Play, Footprints, Dices, Flame, Sparkles, ShoppingBag, Trophy, Medal, Star, Loader2, Activity, Layers, Zap, Orbit, Music, Target, Apple, LayoutGrid, Navigation } from "lucide-react";
 import Sponsors from "@/components/Sponsors";
 import GameStore from '@/components/GameStore';
 
@@ -176,18 +176,6 @@ const games = [
     badge: "NEW",
     badgeIcon: Sparkles,
     badgeColor: "bg-teal-500 text-white",
-  },
-  {
-    path: "/game/traffic-dash",
-    title: "রেসিং লিমিটস (Racing Limits 3D)",
-    description: "আসল ৩ডি হাইওয়ে ট্রাফিক রেসিং! ৩৫টি আনলকড স্পোর্টস কার, বিদ্যুৎ গতিতে ড্রাইভ করো!",
-    icon: Car,
-    coverImage: "/racing-limits/cover.png",
-    color: "bg-red-100 text-red-600",
-    gradient: "from-red-600 to-amber-600",
-    badge: "3D HOT",
-    badgeIcon: Flame,
-    badgeColor: "bg-red-500 text-white",
   },
   {
     path: "/game/stack",

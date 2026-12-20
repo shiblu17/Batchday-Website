@@ -18,20 +18,7 @@ export function useAuth() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const sessionToken = localStorage.getItem("ju52_admin_session");
-    const SUPER_ADMIN_HASH =
-      "c145831c695ff21cffa243accd032d3f93db4708ea9582b7501efbfb513a1bd5";
-
-    // 1. Super Admin Session Check
-    if (sessionToken === SUPER_ADMIN_HASH) {
-      setUser({ id: "super_admin", email: "atiquzzaman116592@gmail.com" } as User);
-      setIsAdmin(true);
-      setIsSuperAdmin(true);
-      setLoading(false);
-      return;
-    }
-
-    // 2. Moderator Session Check
+    // 1. Moderator Session Check
     const modSession = getModeratorSession();
     if (modSession) {
       setUser({ id: modSession.id, email: modSession.email } as User);
@@ -42,7 +29,7 @@ export function useAuth() {
       return;
     }
 
-    // 3. Supabase Auth Subscription
+    // 2. Supabase Auth Subscription
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         const currentUser = session?.user ?? null;

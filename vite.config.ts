@@ -16,7 +16,7 @@ export default defineConfig({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
-        globIgnores: ['**/racing-limits/**', '**/cards/**', '**/three.module-*.js', '**/jspdf*.js'],
+        globIgnores: ['**/cards/**', '**/three.module-*.js', '**/jspdf*.js'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith('/cards/'),

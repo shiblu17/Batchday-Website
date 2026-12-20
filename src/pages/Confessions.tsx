@@ -158,13 +158,27 @@ export default function Confessions() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!content.trim()) return;
-    
+    const cleanContent = content.trim();
+    if (!cleanContent) return;
+
+    if (cleanContent.length > 1500) {
+      toast.error("কনফেশন সর্বোচ্চ ১৫০০ অক্ষরের মধ্যে হতে হবে।");
+      return;
+    }
+
+    const COOLDOWN_KEY = "ju52_last_confession_at";
+    const lastSent = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
+    const elapsedSec = Math.floor((Date.now() - lastSent) / 1000);
+    if (lastSent > 0 && elapsedSec < 60) {
+      toast.error(`অনুগ্রহ করে ${60 - elapsedSec} সেকেন্ড পর আবার চেষ্টা করুন।`);
+      return;
+    }
+
     setSubmitting(true);
     const { error } = await (supabase.from("confessions") as any).insert({
-      content: content.trim(),
-      author_nickname: nickname.trim() || "অজ্ঞাত",
-      to_name: toName.trim(),
+      content: cleanContent,
+      author_nickname: nickname.trim().slice(0, 60) || "অজ্ঞাত",
+      to_name: toName.trim().slice(0, 60),
       song_info: selectedSong
     });
     
@@ -173,6 +187,7 @@ export default function Confessions() {
       toast.error(`পাঠাতে সমস্যা হয়েছে! Error: ${error.message}`);
       console.error(error);
     } else {
+      localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
       toast.success("সফলভাবে পাঠানো হয়েছে! অ্যাডমিন অ্যাপ্রুভ করলে এখানে দেখা যাবে।");
       setOpen(false);
       setContent("");

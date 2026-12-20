@@ -313,6 +313,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_roll_registered: {
+        Args: {
+          p_roll: string
+        }
+        Returns: {
+          existing_name: string | null
+          is_registered: boolean
+          status: string | null
+        }[]
+      }
       get_public_leaderboard_stats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -341,6 +351,16 @@ export type Database = {
           name: string
           status: string
           tshirt_size: string
+        }[]
+      }
+      verify_bkash_trx: {
+        Args: {
+          p_trx_id: string
+        }
+        Returns: {
+          already_matched: boolean
+          amount: number | null
+          found: boolean
         }[]
       }
     }

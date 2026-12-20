@@ -341,6 +341,20 @@ export default function RegisterPage() {
       setAlreadyRegistered({ checking: true, registered: false });
       const timer = setTimeout(async () => {
         try {
+          const { data: rpcRows, error: rpcErr } = await supabase.rpc("check_roll_registered", {
+            p_roll: match.roll,
+          });
+          const rpcMatch = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
+          if (!rpcErr && rpcMatch) {
+            setAlreadyRegistered({
+              checking: false,
+              registered: Boolean(rpcMatch.is_registered),
+              existingName: rpcMatch.existing_name || undefined,
+              status: rpcMatch.status || undefined,
+            });
+            return;
+          }
+
           const { data } = await supabase
             .from("registrations")
             .select("id, name, roll, status")
@@ -376,6 +390,20 @@ export default function RegisterPage() {
         setAlreadyRegistered({ checking: true, registered: false });
         const timer = setTimeout(async () => {
           try {
+            const { data: rpcRows, error: rpcErr } = await supabase.rpc("check_roll_registered", {
+              p_roll: cleanRoll,
+            });
+            const rpcMatch = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
+            if (!rpcErr && rpcMatch) {
+              setAlreadyRegistered({
+                checking: false,
+                registered: Boolean(rpcMatch.is_registered),
+                existingName: rpcMatch.existing_name || undefined,
+                status: rpcMatch.status || undefined,
+              });
+              return;
+            }
+
             const { data } = await supabase
               .from("registrations")
               .select("id, name, roll, status")
@@ -415,6 +443,24 @@ export default function RegisterPage() {
     setTxVerification({ checking: true, found: false });
     const timer = setTimeout(async () => {
       try {
+        const { data: rpcRows, error: rpcErr } = await supabase.rpc("verify_bkash_trx", {
+          p_trx_id: cleanTx,
+        });
+        const rpcMatch = Array.isArray(rpcRows) ? rpcRows[0] : rpcRows;
+        if (!rpcErr && rpcMatch) {
+          if (rpcMatch.found) {
+            setTxVerification({
+              checking: false,
+              found: true,
+              amount: rpcMatch.amount ?? undefined,
+              alreadyMatched: Boolean(rpcMatch.already_matched),
+            });
+          } else {
+            setTxVerification({ checking: false, found: false });
+          }
+          return;
+        }
+
         const { data } = await supabase
           .from("bkash_transactions")
           .select("amount, status")
