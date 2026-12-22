@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { Gamepad2, BrainCircuit, XSquare, Play, Footprints, Dices, Flame, Sparkles, ShoppingBag, Trophy, Medal, Star, Loader2, Activity, Layers, Zap, Orbit, Music, Target, Apple, LayoutGrid, Navigation } from "lucide-react";
+import { Gamepad2, BrainCircuit, XSquare, Play, Dices, Flame, Sparkles, Trophy, Medal, Star, Loader2, Activity, Layers, Zap, Orbit, Music, Target, Apple, LayoutGrid, Navigation } from "lucide-react";
 import Sponsors from "@/components/Sponsors";
 import GameStore from '@/components/GameStore';
 
@@ -238,22 +238,6 @@ const games = [
     badgeColor: "bg-rose-500 text-white",
   },
   {
-    path: "/game/catch-grades",
-    title: "Catch the Grades",
-    description: "A+ এবং সিঙ্গারাগুলো ব্যাগে ভরো!",
-    icon: ShoppingBag,
-    color: "bg-emerald-100 text-emerald-600",
-    gradient: "from-emerald-500 to-teal-600",
-  },
-  {
-    path: "/game/dinorun",
-    title: "জাবি রানার",
-    description: "ডাইনোসরের মতো ছুটে চলো ক্যাম্পাসে!",
-    icon: Footprints,
-    color: "bg-amber-100 text-amber-600",
-    gradient: "from-amber-500 to-orange-600",
-  },
-  {
     path: "/game/29",
     title: "Twenty-Nine (২৯)",
     description: "খাঁটি দেশি ২৯ কার্ড গেম!",
@@ -304,9 +288,9 @@ const GameCard = ({ game, index }: { game: any; index: number }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: index * 0.1, type: "spring", stiffness: 100 }}
+      initial={{ opacity: 0, y: 18, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ delay: Math.min(index * 0.04, 0.35), type: "spring", stiffness: 160, damping: 18 }}
       style={{ rotateX, rotateY, perspective: 1000 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -316,9 +300,9 @@ const GameCard = ({ game, index }: { game: any; index: number }) => {
     >
       <Link
         to={game.path}
-        className={`block rounded-3xl overflow-hidden shadow-xl border border-border/50 bg-card/80 backdrop-blur-sm group relative h-full transition-all duration-300 hover:shadow-2xl hover:shadow-${game.color.split('-')[1]}-500/20`}
+        className="block rounded-3xl overflow-hidden shadow-lg border border-border/70 hover:border-primary/40 bg-card/90 backdrop-blur-md group relative h-full transition-all duration-300 hover:shadow-2xl hover:shadow-primary/15"
       >
-        <div className={`absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-300 bg-gradient-to-br ${game.gradient}`} />
+        <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.06] transition-opacity duration-300 bg-gradient-to-br ${game.gradient}`} />
 
         {game.badge && (
           <motion.div 
@@ -410,15 +394,12 @@ export default function GameHub() {
         "helix_jump_v1": "হেলিক্স জাম্প",
         "block_blast_v1": "ব্লক ব্লাস্ট",
         "zigzag_v1": "জিগজ্যাগ 3D",
-        "traffic_dash_v1": "ট্রাফিক ড্যাশ",
         "stack_v1": "স্ট্যাক টাওয়ার",
         "snake_v1": "নিওন স্নেক",
         "color_switch_v1": "কালার সুইচ",
         "brick_breaker_v1": "ব্রিক ব্রেকার",
         "piano_tiles_v1": "পিয়ানো টাইলস",
         "flappy_v3": "Flappy Student",
-        "catch-grades_v3": "Catch the Grades",
-        "dinorun_v3": "জাবি রানার",
         "ludo": "জাবি লুডু কিং"
       };
       

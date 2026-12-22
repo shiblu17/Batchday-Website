@@ -163,6 +163,13 @@ export default function BrickBreaker() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== CANVAS_WIDTH * dpr || canvas.height !== CANVAS_HEIGHT * dpr) {
+      canvas.width = CANVAS_WIDTH * dpr;
+      canvas.height = CANVAS_HEIGHT * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     const render = () => {
       ctx.fillStyle = "#090d16";
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);

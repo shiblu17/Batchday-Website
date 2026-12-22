@@ -29,9 +29,7 @@ const AdminLeaderboard = lazy(() => import("./pages/admin/AdminLeaderboard"));
 const AdminRoles = lazy(() => import("./pages/admin/AdminRoles"));
 const GameHub = lazy(() => import("./pages/GameHub"));
 const FlappyJU = lazy(() => import("./pages/FlappyJU"));
-const DinoRun = lazy(() => import("./pages/DinoRun"));
 const LudoGame = lazy(() => import("./pages/LudoGame"));
-const CatchTheGrades = lazy(() => import("./pages/CatchTheGrades"));
 const StackTower = lazy(() => import("./pages/StackTower"));
 const NeonSnake = lazy(() => import("./pages/NeonSnake"));
 const ColorSwitch = lazy(() => import("./pages/ColorSwitch"));
@@ -218,25 +216,9 @@ const App = () => (
                 <Route path="/game/ju-maze" element={<Navigate to="/game" replace />} />
                 <Route path="/game/typing-master" element={<Navigate to="/game" replace />} />
                 <Route path="/game/traffic-dash" element={<Navigate to="/game" replace />} />
+                <Route path="/game/dinorun" element={<Navigate to="/game" replace />} />
+                <Route path="/game/catch-grades" element={<Navigate to="/game" replace />} />
 
-                <Route
-                  path="/game/dinorun"
-                  element={
-                    <>
-                      <Navbar />
-                      <DinoRun />
-                    </>
-                  }
-                />
-                <Route
-                  path="/game/catch-grades"
-                  element={
-                    <>
-                      <Navbar />
-                      <CatchTheGrades />
-                    </>
-                  }
-                />
                 <Route
                   path="/game/ludo"
                   element={<LudoGame />}

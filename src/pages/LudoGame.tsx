@@ -64,9 +64,9 @@ const LudoGame = () => {
     return getValidMoves(currentPlayer, diceValue);
   }, [diceRolled, diceValue, isMoving, currentPlayer, getValidMoves]);
 
-  // Win detection
+  // Win detection (fires only once per match)
   useEffect(() => {
-    if (!mode) return;
+    if (!mode || winner) return;
     const ap = mode === 2 ? TURN_ORDER_2P : TURN_ORDER_4P;
     for (const color of ap) {
       if (tokens[color].every(t => t.pathIndex >= 56)) {
@@ -76,7 +76,7 @@ const LudoGame = () => {
         return;
       }
     }
-  }, [tokens, mode, addCoins]);
+  }, [tokens, mode, winner, addCoins]);
 
   const advancePlayer = useCallback(() => {
     setDiceRolled(false);
@@ -142,12 +142,15 @@ const LudoGame = () => {
         setDiceValue(value);
         setDisplayDice(value);
         setIsRolling(false);
+        playPop();
         
         if (value === 6 && consecutiveSixes === 2) {
+          setIsMoving(true);
           setTimeout(() => {
-             setConsecutiveSixes(0);
-             advancePlayer();
-          }, 1000);
+            setIsMoving(false);
+            setConsecutiveSixes(0);
+            advancePlayer();
+          }, 900);
         } else {
           setDiceRolled(true);
           if (mode === 'multiplayer') broadcastState({ diceValue: value, diceRolled: true, isRolling: false });
@@ -246,10 +249,10 @@ const LudoGame = () => {
     }
 
     if (bonusTurn) {
-        setConsecutiveSixes(sixes);
+      setConsecutiveSixes(sixes);
     } else {
-        setConsecutiveSixes(0);
-        setTimeout(() => advancePlayer(), 400);
+      setConsecutiveSixes(0);
+      advancePlayer();
     }
   }, [isMoving, diceRolled, diceValue, winner, currentPlayer, tokens, paths, mode, getValidMoves, advancePlayer, broadcastState, consecutiveSixes]);
 
