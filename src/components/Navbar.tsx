@@ -57,14 +57,8 @@ export default function Navbar() {
         <div 
           className="relative overflow-hidden max-w-5xl mx-auto flex h-12 sm:h-13 items-center justify-between px-3.5 sm:px-5 rounded-full shadow-2xl shadow-black/35 border border-white/30 sm:border-amber-400/35 text-white pointer-events-auto transition-all"
         >
-          {/* Floral Daisy Texture Layer */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center opacity-45 scale-110 pointer-events-none filter brightness-95 contrast-105"
-            style={{ backgroundImage: `url('/images/daisy-bg.jpg')` }}
-          />
-
-          {/* Frosted Glass Gradient Overlay - preserves the daisy look while guaranteeing high text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1a0409]/80 via-[#350713]/70 to-[#1a0409]/80 backdrop-blur-xl pointer-events-none" />
+          {/* Unified JU-52 Maroon Glass Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#4A0A1B]/92 via-[#701222]/88 to-[#4A0A1B]/92 backdrop-blur-xl pointer-events-none" />
 
           {/* Curved Glass Top Specular Highlight */}
           <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none" />
@@ -210,9 +204,9 @@ export default function Navbar() {
 
             <Link
               to="/register"
-              className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 font-display font-bold text-xs sm:text-sm shadow-lg shadow-amber-400/30 ring-1 ring-white/30 transition-all active:scale-95 hover:scale-105 shrink-0 flex items-center gap-1.5"
+              className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 font-display font-bold text-xs sm:text-sm shadow-lg shadow-amber-400/25 ring-1 ring-white/30 transition-all active:scale-95 hover:scale-105 shrink-0 flex items-center gap-1.5"
             >
-              <span>Register Now</span>
+              <span>রেজিস্ট্রেশন</span>
             </Link>
           </div>
         </div>

@@ -345,29 +345,29 @@ export default function StatusPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fafafa] py-12 px-4 pb-32 md:pb-12 flex flex-col">
-      <div className="max-w-xl mx-auto space-y-10 w-full flex-grow">
+    <div className="min-h-screen bg-background text-foreground py-12 px-4 pb-32 md:pb-12 flex flex-col">
+      <div className="max-w-xl mx-auto space-y-8 w-full flex-grow">
         
         {/* Header Section */}
         <div className="text-center space-y-2">
           <motion.div 
             initial={{ scale: 0 }} 
             animate={{ scale: 1 }} 
-            className="w-16 h-16 bg-primary rounded-2xl mx-auto flex items-center justify-center shadow-lg shadow-primary/20 mb-4"
+            className="w-16 h-16 bg-gradient-to-br from-[#7C1232] to-[#590C22] rounded-2xl mx-auto flex items-center justify-center shadow-lg shadow-primary/25 ring-1 ring-amber-300/30 mb-4"
           >
-            <ShieldCheck className="text-white w-8 h-8" />
+            <ShieldCheck className="text-amber-200 w-8 h-8" />
           </motion.div>
-          <h1 className="text-4xl font-black text-slate-900 tracking-tight">স্ট্যাটাস চেক</h1>
-          <p className="text-slate-500 font-medium">নিরাপত্তার স্বার্থে রোল ও নিবন্ধিত ফোন নম্বর দিয়ে যাচাই করুন</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-black text-foreground tracking-tight">স্ট্যাটাস ও ডিজিটাল পাস</h1>
+          <p className="text-sm text-muted-foreground font-medium">নিরাপত্তার স্বার্থে রোল ও নিবন্ধিত ফোন নম্বর দিয়ে যাচাই করুন</p>
         </div>
 
         {/* Secure Search Bar */}
-        <form onSubmit={handleSearch} className="bg-white p-3 sm:p-4 rounded-3xl border border-slate-200/90 shadow-xl space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <form onSubmit={handleSearch} className="bg-card p-4 sm:p-5 rounded-3xl border border-border shadow-xl shadow-black/5 space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="relative">
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block px-1">রোল নম্বর *</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block px-1">রোল নম্বর *</label>
               <input
-                className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-primary/50 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-bold text-slate-800 placeholder:text-slate-400 text-sm transition-all"
+                className="w-full bg-muted/50 focus:bg-background border border-border focus:border-primary/60 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-bold text-foreground placeholder:text-muted-foreground/70 text-sm transition-all"
                 placeholder="যেমন: 89"
                 value={roll}
                 onChange={(e) => setRoll(e.target.value)}
@@ -375,10 +375,10 @@ export default function StatusPage() {
               />
             </div>
             <div className="relative">
-              <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1 block px-1">নিবন্ধিত ফোন নম্বর *</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block px-1">নিবন্ধিত ফোন নম্বর *</label>
               <input
                 type="tel"
-                className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-primary/50 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-bold text-slate-800 placeholder:text-slate-400 text-sm transition-all"
+                className="w-full bg-muted/50 focus:bg-background border border-border focus:border-primary/60 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-bold text-foreground placeholder:text-muted-foreground/70 text-sm transition-all"
                 placeholder="যেমন: 017XXXXXXXX"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -389,7 +389,7 @@ export default function StatusPage() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full bg-primary hover:bg-[#600000] text-white py-3.5 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-50 text-sm sm:text-base shadow-lg shadow-primary/20 cursor-pointer"
+            className="w-full bg-gradient-to-r from-[#7C1232] to-[#590C22] hover:from-[#8F163A] hover:to-[#69102A] text-white py-3.5 rounded-2xl font-display font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-50 text-sm sm:text-base shadow-lg shadow-primary/25 cursor-pointer"
           >
             {status === "loading" ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
             টিকিট ও স্ট্যাটাস যাচাই করুন
@@ -465,59 +465,59 @@ export default function StatusPage() {
                   {status === "verified" ? (
                     <motion.div 
                       layoutId="id-card"
-                      className="relative flex flex-col items-center bg-white p-6 rounded-[2.5rem] shadow-2xl border border-slate-100"
+                      className="relative flex flex-col items-center bg-card p-6 rounded-[2.5rem] shadow-2xl border border-border"
                     >
                       <canvas ref={canvasRef} className="hidden" />
                       
                       {/* Premium Card Image Preview */}
-                      <div className="relative group w-full max-w-[320px] aspect-[2/3] rounded-[1.5rem] overflow-hidden shadow-[0_20px_50px_-10px_rgba(128,0,0,0.5)] border-4 border-white mb-8">
+                      <div className="relative group w-full max-w-[320px] aspect-[2/3] rounded-[1.5rem] overflow-hidden shadow-[0_20px_50px_-10px_rgba(128,0,0,0.45)] border-4 border-white/90 dark:border-white/20 mb-8">
                         {previewUrl ? (
                           <img src={previewUrl} alt="ID card preview" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full bg-slate-100 animate-pulse flex items-center justify-center">
-                            <CreditCard className="w-12 h-12 text-slate-300" />
+                          <div className="w-full h-full bg-muted animate-pulse flex items-center justify-center">
+                            <CreditCard className="w-12 h-12 text-muted-foreground/50" />
                           </div>
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
                       </div>
 
-                      <div className="w-full space-y-4">
+                      <div className="w-full space-y-3">
                         <button 
                           onClick={downloadPDF}
                           disabled={downloadLoading}
-                          className="w-full bg-slate-900 hover:bg-black text-white py-5 rounded-2xl font-black flex items-center justify-center gap-3 shadow-lg transition-all active:scale-95 disabled:opacity-75"
+                          className="w-full bg-gradient-to-r from-[#7C1232] to-[#590C22] hover:from-[#8F163A] hover:to-[#69102A] text-white py-4 rounded-2xl font-display font-bold flex items-center justify-center gap-3 shadow-lg transition-all active:scale-95 disabled:opacity-75 cursor-pointer"
                         >
-                          {downloadLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Download className="h-6 w-6" />}
-                          DOWNLOAD OFFICIAL PDF
+                          {downloadLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
+                          অফিসিয়াল PDF ডাউনলোড করুন
                         </button>
                         
                         <a 
                           href={previewUrl}
                           download={`JU52_ID_${activeRoll || roll}.png`}
-                          className="w-full bg-primary/5 hover:bg-primary/10 text-primary py-5 rounded-2xl font-black flex items-center justify-center gap-3 transition-all active:scale-95"
+                          className="w-full bg-primary/10 hover:bg-primary/15 text-primary py-4 rounded-2xl font-display font-bold flex items-center justify-center gap-3 transition-all active:scale-95 border border-primary/20"
                         >
-                          <CreditCard className="h-6 w-6" />
-                          DOWNLOAD AS IMAGE
+                          <CreditCard className="h-5 w-5" />
+                          ছবি হিসেবে ডাউনলোড করুন
                         </a>
                       </div>
                     </motion.div>
                   ) : (
                     /* Non-verified Info */
-                    <div className="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100 text-center">
-                      <p className="text-slate-500 font-medium mb-2">আপনার রেজিস্ট্রেশন তথ্য পাওয়া গেছে কিন্তু পেমেন্ট এখনো ভেরিফাই করা হয়নি।</p>
-                      <p className="font-bold text-slate-800">নাম: {userData.name}</p>
+                    <div className="bg-card p-8 rounded-[2rem] shadow-xl border border-border text-center space-y-2">
+                      <p className="text-muted-foreground font-medium">আপনার রেজিস্ট্রেশন তথ্য পাওয়া গেছে কিন্তু পেমেন্ট এখনো ভেরিফাই করা হয়নি।</p>
+                      <p className="font-bold text-foreground">নাম: {userData.name}</p>
                     </div>
                   )}
                 </div>
               ) : (
                 /* Not Found Box */
-                <div className="bg-red-50 p-12 rounded-[2rem] border border-red-100 text-center space-y-4">
-                  <XCircle className="w-16 h-16 text-red-400 mx-auto" />
+                <div className="bg-destructive/10 p-10 rounded-[2rem] border border-destructive/25 text-center space-y-4">
+                  <XCircle className="w-16 h-16 text-destructive mx-auto" />
                   <div>
-                    <h3 className="text-xl font-bold text-red-900">রেজিস্ট্রেশন পাওয়া যায়নি</h3>
-                    <p className="text-red-600 font-medium opacity-70 italic">দয়া করে সঠিক রোল নম্বরটি পুনরায় পরীক্ষা করুন</p>
+                    <h3 className="text-xl font-bold text-foreground">রেজিস্ট্রেশন পাওয়া যায়নি</h3>
+                    <p className="text-muted-foreground font-medium">দয়া করে সঠিক রোল ও ফোন নম্বরটি পুনরায় পরীক্ষা করুন</p>
                   </div>
-                  <button onClick={() => setStatus("idle")} className="text-red-700 font-black underline underline-offset-4">আবার চেষ্টা করুন</button>
+                  <button onClick={() => setStatus("idle")} className="text-primary font-bold underline underline-offset-4 cursor-pointer">আবার চেষ্টা করুন</button>
                 </div>
               )}
             </motion.div>

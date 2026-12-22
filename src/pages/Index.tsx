@@ -139,59 +139,70 @@ export default function Index() {
   const timeStr = dateObj.toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" });
 
   return (
-    <div className="pb-28 md:pb-0">
+    <div className="pb-28 md:pb-0 bg-background text-foreground">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#8B1538] via-[#75112F] to-[#590C22]">
-        <div className="absolute inset-0 opacity-[0.06]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.12),transparent_70%)]" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#7C1232] via-[#5F0D25] to-[#3B0616]">
+        {/* Layered atmospheric glow & subtle texture */}
+        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-amber-400/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-rose-500/20 blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.12),transparent_68%)] pointer-events-none" />
+        <div
+          className="absolute inset-0 opacity-[0.045] pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)`,
+            backgroundSize: "24px 24px",
+          }}
+        />
 
-        <div className="container relative py-14 md:py-24 text-center">
-          <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-4">
-            <motion.p variants={fadeUp} className="font-body text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-primary-foreground/75">
-              জাহাঙ্গীরনগর বিশ্ববিদ্যালয় · ৫২তম ব্যাচ
-            </motion.p>
-            <motion.h1 variants={fadeUp} className="font-display text-6xl sm:text-7xl md:text-8xl font-extrabold text-white leading-none">
+        <div className="container relative py-16 md:py-28 text-center">
+          <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-5 max-w-3xl mx-auto">
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+              <span>জাহাঙ্গীরনগর বিশ্ববিদ্যালয় · ৫২তম ব্যাচ</span>
+            </motion.div>
+
+            <motion.h1 variants={fadeUp} className="font-display text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-tight leading-none drop-shadow-sm">
               {s.hero_title.includes("-") ?
               <>{s.hero_title.split("-")[0]}<span className="text-amber-300">-</span>{s.hero_title.split("-")[1]}</> :
               s.hero_title}
             </motion.h1>
-            <motion.p variants={fadeUp} className="font-display text-lg sm:text-xl md:text-2xl font-bold text-amber-300 whitespace-pre-line leading-relaxed sm:leading-relaxed">
+
+            <motion.p variants={fadeUp} className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-amber-300 whitespace-pre-line leading-snug sm:leading-snug">
               {s.hero_subtitle.includes("এই নগরীর ভিড়ে") 
                 ? s.hero_subtitle.replace("বায়ান্নর", "\nবায়ান্নর") 
                 : s.hero_subtitle}
             </motion.p>
-            <motion.p variants={fadeUp} className="text-white/80 max-w-md mx-auto text-sm md:text-base leading-relaxed">
+
+            <motion.p variants={fadeUp} className="text-white/85 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
               {s.hero_description}
             </motion.p>
 
             {/* Countdown */}
-            <motion.div variants={fadeUp}>
+            <motion.div variants={fadeUp} className="pt-1">
                <CountdownTimer days={countdown.days} hours={countdown.hours} minutes={countdown.minutes} seconds={countdown.seconds} />
             </motion.div>
 
             {/* CTA */}
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center items-center pt-4">
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center items-center pt-3">
               {s.registration_open ? (
                 <Link
                   to="/register"
-                  className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-bold text-base transition-all hover:scale-105 hover:shadow-lg active:scale-[0.98] shadow-md"
+                  className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 font-display font-bold text-base transition-all hover:scale-[1.03] hover:shadow-xl hover:shadow-amber-400/25 active:scale-[0.98] shadow-lg"
                 >
-                  Register Now
+                  <span>এখনই রেজিস্ট্রেশন করুন</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               ) : (
-                <span className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-xl bg-white/20 text-white/80 font-display font-bold text-base cursor-not-allowed">
+                <span className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/15 border border-white/20 text-white/85 font-display font-bold text-base cursor-not-allowed">
                   রেজিস্ট্রেশন বন্ধ
                 </span>
               )}
 
               <Link
                 to="/status"
-                className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-xl border-2 border-primary-foreground/20 text-primary-foreground font-display font-semibold text-base hover:bg-primary-foreground/10 active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/25 text-white font-display font-semibold text-base hover:bg-white/20 active:scale-[0.98] transition-all"
               >
-                Check Status
+                স্ট্যাটাস চেক করুন
               </Link>
             </motion.div>
           </motion.div>
@@ -199,7 +210,7 @@ export default function Index() {
       </section>
 
       {/* Event Info Cards */}
-      <section className="bg-surface py-10 md:py-14">
+      <section className="relative z-10 -mt-8 pb-8 md:pb-12">
         <div className="container">
           <motion.div
             variants={stagger}
@@ -209,21 +220,21 @@ export default function Index() {
             className="grid grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto gap-3 md:gap-4">
             
             {[
-            { icon: CalendarDays, label: "তারিখ", value: dateStr, sub: timeStr },
-            { icon: MapPin, label: "স্থান", value: s.event_location.name, sub: s.event_location.detail }].
+            { icon: CalendarDays, label: "তারিখ ও সময়", value: dateStr, sub: timeStr },
+            { icon: MapPin, label: "অনুষ্ঠানের স্থান", value: s.event_location.name, sub: s.event_location.detail }].
             map((item) =>
             <motion.div
               key={item.label}
               variants={fadeUp}
-              className="flex items-center gap-4 rounded-2xl bg-card p-4 md:p-5 shadow-card hover:shadow-card-hover transition-shadow">
+              className="flex items-center gap-4 rounded-2xl bg-card border border-border/80 p-4 md:p-5 shadow-lg shadow-black/5 hover:border-primary/40 hover:shadow-xl transition-all">
               
-                <div className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
                   <item.icon className="h-5 w-5 md:h-6 md:w-6" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider">{item.label}</p>
-                  <p className="font-display font-bold text-sm md:text-base truncate">{item.value}</p>
-                  <p className="text-[11px] text-muted-foreground">{item.sub}</p>
+                  <p className="text-[11px] font-semibold text-primary/80 tracking-wide">{item.label}</p>
+                  <p className="font-display font-bold text-sm md:text-base text-foreground truncate">{item.value}</p>
+                  <p className="text-xs text-muted-foreground truncate">{item.sub}</p>
                 </div>
               </motion.div>
             )}
@@ -231,21 +242,34 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Highlights */}
-      <section className="py-10 md:py-14">
+      {/* Highlights — Modern Bento Grid */}
+      <section className="py-10 md:py-16 bg-surface/60">
         <div className="container">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8">
-            <h2 className="font-display text-2xl md:text-3xl font-bold">
-              <Sparkles className="inline h-6 w-6 text-accent mr-2 -mt-1" />
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8 md:mb-10 space-y-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
+              <Sparkles className="h-3.5 w-3.5" /> ইভেন্ট হাইলাইটস
+            </span>
+            <h2 className="font-display text-2xl md:text-4xl font-extrabold text-foreground tracking-tight">
               কেন যোগ দেবে?
             </h2>
+            <p className="text-sm text-muted-foreground max-w-md mx-auto">
+              ৫২তম ব্যাচের স্মরণীয় দিনটিকে একসাথে উদযাপনের সব আয়োজন এক জায়গায়
+            </p>
           </motion.div>
-          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} className="grid grid-cols-2 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 gap-3 md:gap-4">
+          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-5 max-w-5xl mx-auto">
             {s.features.map((item, idx) =>
-              <motion.div key={idx} variants={fadeUp} whileHover={{ y: -4 }} className="rounded-2xl bg-card border border-border/50 p-4 md:p-5 shadow-card text-center hover:shadow-card-hover transition-all">
-                <span className="text-3xl md:text-4xl block mb-2">{item.emoji}</span>
-                <p className="font-display font-bold text-sm md:text-base">{item.title}</p>
-                <p className="text-[11px] md:text-xs text-muted-foreground mt-1">{item.desc}</p>
+              <motion.div
+                key={idx}
+                variants={fadeUp}
+                whileHover={{ y: -4 }}
+                className="group relative overflow-hidden rounded-2xl bg-card border border-border/80 p-5 md:p-6 shadow-sm hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all"
+              >
+                <div className="absolute -top-8 -right-8 h-20 w-20 rounded-full bg-primary/5 group-hover:bg-amber-400/15 transition-colors pointer-events-none" />
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-muted/80 group-hover:bg-primary/10 text-2xl md:text-3xl mb-3.5 transition-colors ring-1 ring-border/60">
+                  {item.emoji}
+                </div>
+                <p className="font-display font-bold text-sm md:text-base text-foreground leading-snug">{item.title}</p>
+                <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{item.desc}</p>
               </motion.div>
             )}
           </motion.div>
