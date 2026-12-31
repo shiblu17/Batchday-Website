@@ -355,37 +355,37 @@ export default function Index() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border bg-card/60 backdrop-blur-md py-12 px-4">
-        <div className="container max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-center md:justify-start gap-2">
-              <span className="font-display font-black text-xl text-primary">JU-52</span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                Batch Day 2027
+      <footer className="border-t border-border/70 bg-card/70 backdrop-blur-md px-4 pt-5 pb-20 md:py-5">
+        <div className="container max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="font-serif font-bold text-lg tracking-tight text-primary">JU-52</span>
+              <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
+                2027
               </span>
             </div>
-            <p className="text-xs text-muted-foreground max-w-sm">
-              Jahangirnagar University 52nd Batch reunion festival — a timeless gathering of memories, friendship, and celebration.
-            </p>
+
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-muted-foreground"
+            >
+              <Link to="/register" className="hover:text-foreground transition-colors">Register</Link>
+              <Link to="/status" className="hover:text-foreground transition-colors">Status</Link>
+              <Link to="/gallery" className="hover:text-foreground transition-colors">Gallery</Link>
+              <Link to="/stream" className="hover:text-foreground transition-colors">Reels</Link>
+              <Link to="/jersey" className="hover:text-foreground transition-colors">Jersey</Link>
+              <Link to="/memories" className="hover:text-foreground transition-colors">Memories</Link>
+              <Link to="/game" className="hover:text-foreground transition-colors">Games</Link>
+              <Link to="/admin/login" className="text-primary/90 hover:text-primary font-semibold transition-colors">Admin</Link>
+            </nav>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-muted-foreground">
-            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
-            <Link to="/register" className="hover:text-foreground transition-colors">Register</Link>
-            <Link to="/status" className="hover:text-foreground transition-colors">Status & Pass</Link>
-            <Link to="/gallery" className="hover:text-foreground transition-colors">Gallery</Link>
-            <Link to="/stream" className="hover:text-foreground transition-colors">Reels</Link>
-            <Link to="/jersey" className="hover:text-foreground transition-colors">Digital Jersey</Link>
-            <Link to="/memories" className="hover:text-foreground transition-colors">Memories Hub</Link>
-            <Link to="/game" className="hover:text-foreground transition-colors">Game Zone</Link>
-            <Link to="/admin/login" className="hover:text-primary transition-colors font-semibold">Admin Login</Link>
+          <div className="mt-3 pt-3 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-1 text-[10px] text-muted-foreground/80">
+            <p>© 2027 Jahangirnagar University 52nd Batch</p>
+            <p className="flex items-center gap-1">
+              Made with <Heart className="w-2.5 h-2.5 text-rose-500 fill-rose-500 inline" /> for JU-52
+            </p>
           </div>
-        </div>
-        <div className="container max-w-6xl mx-auto mt-8 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted-foreground">
-          <p>© 2027 Jahangirnagar University 52nd Batch. All rights reserved.</p>
-          <p className="flex items-center justify-center gap-1">
-            Made with <Heart className="w-3 h-3 text-red-500 fill-red-500 inline" /> for JU 52nd Batch
-          </p>
         </div>
       </footer>
     </div>
