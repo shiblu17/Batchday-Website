@@ -285,19 +285,19 @@ const INITIAL_STATE: GameState = {
 
 const getBengaliNumber = (num: number): string => {
   const bnNums: Record<number, string> = {
-    15: 'পনেরো', 16: 'ষোলো', 17: 'সতেরো', 18: 'আঠারো', 19: 'উনিশ',
-    20: 'বিশ', 21: 'একুশ', 22: 'বাইশ', 23: 'তেইশ', 24: 'চব্বিশ',
-    25: 'পঁচিশ', 26: 'ছাব্বিশ', 27: 'সাতাশ', 28: 'আটাশ', 29: 'উনত্রিশ'
+    15: 'fifteen', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen',
+    20: 'twenty', 21: 'twenty-one', 22: 'twenty-two', 23: 'twenty-three', 24: 'twenty-four',
+    25: 'twenty-five', 26: 'twenty-six', 27: 'twenty-seven', 28: 'twenty-eight', 29: 'twenty-nine'
   };
   return bnNums[num] || num.toString();
 };
 
 const getBengaliSuitName = (suit: string): string => {
   const bnSuits: Record<string, string> = {
-    hearts: 'হরতন',
-    diamonds: 'রুইতন',
-    clubs: 'চিড়িতন',
-    spades: 'ইস্কাপন'
+    hearts: 'Hearts',
+    diamonds: 'Diamonds',
+    clubs: 'Clubs',
+    spades: 'Spades'
   };
   return bnSuits[suit] || suit;
 };
@@ -2368,33 +2368,33 @@ export const useTwentyNine = () => {
       const newBid = currentBids[currentBids.length - 1];
       if (newBid) {
         const bidderPos = newBid.player;
-        const bidderName = state.players[bidderPos]?.name || 'প্লেয়ার';
+        const bidderName = state.players[bidderPos]?.name || 'Player';
         
         if (bidderPos === 'bottom') {
           // Current user bid
           if (newBid.amount === 'pass') {
-            speakBengaliVoice('আমি পাস দিলাম');
+            speakBengaliVoice('I pass');
           } else if (newBid.amount === 'double') {
-            speakBengaliVoice('আমি ডাবল দিলাম!');
+            speakBengaliVoice('I double!');
           } else if (newBid.amount === 'redouble') {
-            speakBengaliVoice('আমি রিডাবল দিলাম! এবার ঠ্যালা সামলাও!');
+            speakBengaliVoice('Redouble! Bring it on!');
           } else if (newBid.amount === 'single_hand') {
-            speakBengaliVoice('আমি ২৯ খেলবো! একাই একশো!');
+            speakBengaliVoice('I am playing single hand 29!');
           } else if (typeof newBid.amount === 'number') {
-            speakBengaliVoice(`আমি ${getBengaliNumber(newBid.amount)} ডাকলাম`);
+            speakBengaliVoice(`I bid ${getBengaliNumber(newBid.amount)}`);
           }
         } else {
           // AI or Other player bid
           if (newBid.amount === 'pass') {
-            speakBengaliVoice(`${bidderName} পাস দিলো`);
+            speakBengaliVoice(`${bidderName} passed`);
           } else if (newBid.amount === 'double') {
-            speakBengaliVoice(`${bidderName} ডাবল দিয়েছে!`);
+            speakBengaliVoice(`${bidderName} doubled!`);
           } else if (newBid.amount === 'redouble') {
-            speakBengaliVoice(`${bidderName} রিডাবল দিলো! খেলা জমবে এবার!`);
+            speakBengaliVoice(`${bidderName} redoubled! Game on!`);
           } else if (newBid.amount === 'single_hand') {
-            speakBengaliVoice(`${bidderName} ২৯ ডেকেছে! ও একাই খেলবে!`);
+            speakBengaliVoice(`${bidderName} called single hand 29!`);
           } else if (typeof newBid.amount === 'number') {
-            speakBengaliVoice(`${bidderName} ${getBengaliNumber(newBid.amount)} ডেকেছে`);
+            speakBengaliVoice(`${bidderName} bid ${getBengaliNumber(newBid.amount)}`);
           }
         }
       }
@@ -2403,26 +2403,26 @@ export const useTwentyNine = () => {
 
     // 2. Double Decision (Independent check, just in case bids array isn't updated)
     if (state.isDoubled && !prevIsDoubledRef.current) {
-      speakBengaliVoice('খেলা ডাবল হয়েছে! পয়েন্ট কিন্তু দ্বিগুণ!');
+      speakBengaliVoice('The game is doubled! Points count twice!');
     }
     prevIsDoubledRef.current = state.isDoubled;
 
     // 3. Redouble Decision
     if (state.isRedoubled && !prevIsRedoubledRef.current) {
-      speakBengaliVoice('বাপরে বাপ! খেলা রিডাবল হয়ে গেছে! এবার চরম উত্তেজনা!');
+      speakBengaliVoice('Whoa! Redoubled! The stakes just skyrocketed!');
     }
     prevIsRedoubledRef.current = state.isRedoubled;
 
     // 4. Trump Reveal
     if (state.trumpRevealed && !prevTrumpRevealedRef.current) {
       const revealerPos = state.trumpRevealer || 'bottom';
-      const revealerName = state.players[revealerPos]?.name || 'প্লেয়ার';
+      const revealerName = state.players[revealerPos]?.name || 'Player';
       const suitName = getBengaliSuitName(state.trumpSuit || '');
       
       if (revealerPos === 'bottom') {
-        speakBengaliVoice(`আমি ট্রাম্প রিভিল করলাম! রং হলো ${suitName}`);
+        speakBengaliVoice(`I revealed the trump! It is ${suitName}`);
       } else {
-        speakBengaliVoice(`${revealerName} রং দেখিয়েছে! ট্রাম্প হলো ${suitName}`);
+        speakBengaliVoice(`${revealerName} revealed the trump! It is ${suitName}`);
       }
     }
     prevTrumpRevealedRef.current = state.trumpRevealed;
@@ -2430,11 +2430,11 @@ export const useTwentyNine = () => {
     // 5. Marriage Declaration
     if (state.pairPointsAdded && !prevPairPointsAddedRef.current) {
       const playerPos = state.pairRevealedBy || 'bottom';
-      const playerName = state.players[playerPos]?.name || 'প্লেয়ার';
+      const playerName = state.players[playerPos]?.name || 'Player';
       if (playerPos === 'bottom') {
-        speakBengaliVoice('আমার কিন্তু ম্যারিজ আছে!');
+        speakBengaliVoice('I have a marriage pair!');
       } else {
-        speakBengaliVoice(`${playerName} ম্যারিজ ঘোষণা করেছে!`);
+        speakBengaliVoice(`${playerName} declared a marriage pair!`);
       }
     }
     prevPairPointsAddedRef.current = state.pairPointsAdded;
@@ -2442,11 +2442,11 @@ export const useTwentyNine = () => {
     // 6. Single Hand Bid
     if (state.isSingleHand && !prevIsSingleHandRef.current) {
       const bidderPos = state.bidWinner || 'bottom';
-      const bidderName = state.players[bidderPos]?.name || 'প্লেয়ার';
+      const bidderName = state.players[bidderPos]?.name || 'Player';
       if (bidderPos === 'bottom') {
-        speakBengaliVoice('আমি ২৯ খেলবো! এক চালও দিবো না কাউকে!');
+        speakBengaliVoice('I am playing single hand 29! Taking every trick!');
       } else {
-        speakBengaliVoice(`${bidderName} একাই ২৯ খেলবে!`);
+        speakBengaliVoice(`${bidderName} is playing single hand 29!`);
       }
     }
     prevIsSingleHandRef.current = state.isSingleHand;
@@ -2457,16 +2457,16 @@ export const useTwentyNine = () => {
         const team1Won = state.lastRoundResult?.team1Won;
         const isMyTeamWon = team1Won; // Local client team is always team1
         if (isMyTeamWon) {
-          speakBengaliVoice('দুর্দান্ত! এই রাউন্ডে আমরা জিতে গেছি!');
+          speakBengaliVoice('Awesome! We won this round!');
         } else {
-          speakBengaliVoice('ইস! এই রাউন্ডটা হেরে গেলাম! পরেরবার দেখাবো!');
+          speakBengaliVoice('Ouch! We lost this round. Next time!');
         }
       } else if (state.phase === 'game_over') {
         const finalScore1 = state.scores.team1;
         if (finalScore1 >= 6) {
-          speakBengaliVoice('অভিনন্দন! আমরা পুরো টুর্নামেন্ট জিতে গেছি! আমরাই চ্যাম্পিয়ন!');
+          speakBengaliVoice('Congratulations! We won the tournament! Champions!');
         } else {
-          speakBengaliVoice('হায়রে কপাল! পুরো ম্যাচটাই হেরে গেলাম!');
+          speakBengaliVoice('Tough break! We lost the match.');
         }
       }
     }

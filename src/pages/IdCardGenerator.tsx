@@ -10,7 +10,7 @@ export default function IdCardGenerator() {
   const [downloadUrl, setDownloadUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [searchRoll, setSearchRoll] = useState('');
-  const [debugStatus, setDebugStatus] = useState('পছন্দমতো রোল দিয়ে সার্চ দিন...');
+  const [debugStatus, setDebugStatus] = useState('Search by roll or phone number...');
   const { toast } = useToast();
   const [participant, setParticipant] = useState<{
     name: string;
@@ -25,7 +25,7 @@ export default function IdCardGenerator() {
 
     try {
       setLoading(true);
-      setDebugStatus('ডেটা খোঁজা হচ্ছে...');
+      setDebugStatus('Searching records...');
       
       const { data: reg, error } = await supabase
         .from('registrations')
@@ -34,19 +34,19 @@ export default function IdCardGenerator() {
         .maybeSingle();
 
       if (reg) {
-        setDebugStatus('ইউজার ডেটা পাওয়া গেছে');
+        setDebugStatus('Participant record found');
         setParticipant({
           name: reg.name,
           roll: reg.roll,
           department: reg.department,
-          hall: reg.hall || 'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়'
+          hall: reg.hall || 'Jahangirnagar University'
         });
       } else {
-        setDebugStatus('এই রোলে কোনো তথ্য পাওয়া যায়নি');
-        toast({ title: "ভুল রোল নম্বর", description: "আবার চেষ্টা করুন", variant: "destructive" });
+        setDebugStatus('No record found for this roll');
+        toast({ title: "Invalid Roll Number", description: "Please try again", variant: "destructive" });
       }
     } catch (err) {
-      setDebugStatus('এরর: ' + (err as Error).message);
+      setDebugStatus('Error: ' + (err as Error).message);
     } finally {
       setLoading(false);
     }
@@ -142,19 +142,19 @@ export default function IdCardGenerator() {
     ctx.font = 'bold 16px sans-serif';
     ctx.fillText('VERIFIED', 300, 855);
 
-    setDebugStatus('কার্ড তৈরি সম্পন্ন');
+    setDebugStatus('Card ready');
     setDownloadUrl(canvas.toDataURL('image/png', 0.8));
   }, [participant]);
 
   const downloadPDF = async () => {
     if (!canvasRef.current || !participant) {
-      alert("ডেটা লোড হচ্ছে, দয়া করে অপেক্ষা করুন।");
+      alert("Data is still loading, please wait.");
       return;
     }
     
     try {
       setLoading(true);
-      setDebugStatus('PDF জেনারেট হচ্ছে...');
+      setDebugStatus('Generating PDF...');
       
       const pdf = new jsPDF('p', 'mm', 'a4');
       const canvas = canvasRef.current;
@@ -170,12 +170,12 @@ export default function IdCardGenerator() {
       const fileName = `JU52_ID_${participant.roll}.pdf`;
       pdf.save(fileName);
       
-      setDebugStatus('PDF ডাউনলোড শুরু হয়েছে');
-      toast({ title: "PDF ডাউনলোড শুরু হয়েছে ✅" });
+      setDebugStatus('PDF download started');
+      toast({ title: "PDF download started ✅" });
     } catch (err) {
       console.error("PDF Export error:", err);
-      setDebugStatus('PDF এরর: ' + (err as Error).message);
-      alert("PDF ডাউনলোড কাজ করছে না। দয়া করে IMAGE বাটনটি ব্যবহার করুন।");
+      setDebugStatus('PDF Error: ' + (err as Error).message);
+      alert("PDF download failed. Please use the IMAGE button instead.");
     } finally {
       setLoading(false);
     }
@@ -184,7 +184,7 @@ export default function IdCardGenerator() {
   if (loading && !participant) return (
     <div className="flex flex-col items-center justify-center py-40">
       <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-      <p className="font-display font-medium text-slate-500">আইডি কার্ড তৈরি হচ্ছে...</p>
+      <p className="font-display font-medium text-slate-500">Generating ID card...</p>
     </div>
   );
 
@@ -221,27 +221,27 @@ export default function IdCardGenerator() {
                 <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-bold text-xs uppercase tracking-wider">PREMIUM ID CARD</span>
                 <span className="text-[10px] text-slate-400 font-mono">{debugStatus}</span>
               </div>
-              <h2 className="text-5xl font-black text-slate-900 mb-6 leading-tight">আপনার ডিজিটাল আইডি কার্ড জেনারেট করুন।</h2>
+              <h2 className="font-display text-5xl font-black text-slate-900 mb-6 leading-tight">Generate Your Digital ID Card.</h2>
               
               {/* Search Bar */}
               <div className="flex gap-2 mb-8 p-1 bg-white rounded-2xl shadow-lg border border-slate-100">
                 <input 
                   type="text" 
-                  placeholder="রোল নম্বর বা ফোন নম্বর দিন" 
+                  placeholder="Enter roll or phone number" 
                   value={searchRoll}
                   onChange={(e) => setSearchRoll(e.target.value)}
-                  className="flex-1 bg-transparent border-none focus:ring-0 px-6 font-bold text-lg"
+                  className="flex-1 bg-transparent border-none focus:ring-0 px-6 font-bold text-lg font-body"
                 />
                 <button 
                   onClick={() => handleSearch()}
                   disabled={loading}
-                  className="bg-primary text-secondary px-8 py-4 rounded-xl font-bold transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50"
+                  className="font-display bg-primary text-secondary px-8 py-4 rounded-xl font-bold transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50"
                 >
-                  সার্চ দিন
+                  Search
                 </button>
               </div>
 
-              <p className="text-lg text-slate-600 font-medium">এটি আপনার অফিশিয়াল রেজিস্ট্রেশন কার্ড। ইভেন্টের দিন এন্ট্রির সময় এটি ফোনে অথবা প্রিন্ট করে সাথে রাখুন।</p>
+              <p className="font-body text-lg text-slate-600 font-medium">This is your official registration card. Keep it on your phone or print a copy for event entry.</p>
             </div>
 
             <div className="grid grid-cols-1 gap-4">

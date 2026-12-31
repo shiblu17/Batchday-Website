@@ -14,10 +14,10 @@ export default function ErrorFallback({ error, resetErrorBoundary }: { error: Er
             <AlertTriangle className="h-10 w-10" />
           </div>
           
-          <h1 className="font-display text-2xl font-bold mb-3">কিছু একটা সমস্যা হয়েছে!</h1>
+          <h1 className="font-display text-2xl font-bold mb-3">Something went wrong!</h1>
           
           <p className="text-sm text-muted-foreground mb-6">
-            দুঃখিত, পেজটি লোড করার সময় একটি অনাকাঙ্ক্ষিত ত্রুটি দেখা দিয়েছে। দয়া করে আবার চেষ্টা করুন।
+            Sorry, an unexpected error occurred while loading this page. Please try again.
           </p>
 
           <div className="bg-destructive/5 border border-destructive/10 rounded-lg p-3 w-full text-left mb-8 max-h-32 overflow-y-auto">
@@ -30,14 +30,14 @@ export default function ErrorFallback({ error, resetErrorBoundary }: { error: Er
               className="flex-1 flex items-center justify-center gap-2 bg-primary text-primary-foreground font-semibold py-3 rounded-xl transition-all hover:bg-primary/90 active:scale-95 shadow-md"
             >
               <RefreshCcw className="h-4 w-4" />
-              আবার চেষ্টা করুন
+              Try Again
             </button>
             <button
               onClick={() => window.location.href = '/'}
               className="flex-1 flex items-center justify-center gap-2 bg-muted text-muted-foreground font-semibold py-3 rounded-xl transition-all hover:bg-muted/80 active:scale-95"
             >
               <Home className="h-4 w-4" />
-              হোম পেজ
+              Home Page
             </button>
           </div>
         </div>

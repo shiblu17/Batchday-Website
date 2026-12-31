@@ -37,17 +37,17 @@ interface MenuItem {
 }
 
 const items: MenuItem[] = [
-  { title: "ড্যাশবোর্ড", url: "/admin", icon: LayoutDashboard },
-  { title: "পেমেন্ট ভেরিফিকেশন", url: "/admin/payments", icon: CreditCard, sectionKey: "payments" },
-  { title: "শিক্ষার্থী ডেটাবেজ", url: "/admin/students", icon: GraduationCap, sectionKey: "students" },
-  { title: "ডেটা এক্সপোর্ট", url: "/admin/export", icon: Download, sectionKey: "export" },
-  { title: "QR স্ক্যানার", url: "/admin/scanner", icon: QrCode, sectionKey: "scanner" },
-  { title: "গ্যালারি", url: "/admin/gallery", icon: ImageIcon, sectionKey: "gallery" },
-  { title: "রিলস ও স্ট্রিম", url: "/admin/reels", icon: Film, sectionKey: "reels" },
-  { title: "সাইট সেটিংস", url: "/admin/settings", icon: Settings, sectionKey: "settings" },
-  { title: "লিডারবোর্ড", url: "/admin/leaderboard", icon: Trophy, sectionKey: "leaderboard" },
-  { title: "টাইমলাইন", url: "/admin/timeline", icon: CalendarDays, sectionKey: "timeline" },
-  { title: "কনফেশনস", url: "/admin/confessions", icon: MessageCircleHeart, sectionKey: "confessions" },
+  { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
+  { title: "Payment Verification", url: "/admin/payments", icon: CreditCard, sectionKey: "payments" },
+  { title: "Student Database", url: "/admin/students", icon: GraduationCap, sectionKey: "students" },
+  { title: "Data Export", url: "/admin/export", icon: Download, sectionKey: "export" },
+  { title: "QR Scanner", url: "/admin/scanner", icon: QrCode, sectionKey: "scanner" },
+  { title: "Gallery", url: "/admin/gallery", icon: ImageIcon, sectionKey: "gallery" },
+  { title: "Reels & Stream", url: "/admin/reels", icon: Film, sectionKey: "reels" },
+  { title: "Site Settings", url: "/admin/settings", icon: Settings, sectionKey: "settings" },
+  { title: "Leaderboard", url: "/admin/leaderboard", icon: Trophy, sectionKey: "leaderboard" },
+  { title: "Timeline", url: "/admin/timeline", icon: CalendarDays, sectionKey: "timeline" },
+  { title: "Confessions", url: "/admin/confessions", icon: MessageCircleHeart, sectionKey: "confessions" },
 ];
 
 export function AdminSidebar() {
@@ -69,11 +69,11 @@ export function AdminSidebar() {
           <SidebarGroupLabel>
             {!collapsed && (
               <div className="flex flex-col">
-                <span className="font-display font-bold text-primary">অ্যাডমিন প্যানেল</span>
+                <span className="font-display font-bold text-primary">Admin Panel</span>
                 <span className="text-[10px] text-muted-foreground font-sans">
                   {isSuperAdmin
-                    ? "👑 সুপার অ্যাডমিন"
-                    : `🛡️ ${moderatorProfile?.roleTitle || "মডারেটর"}`}
+                    ? "👑 Super Admin"
+                    : `🛡️ ${moderatorProfile?.roleTitle || "Moderator"}`}
                 </span>
               </div>
             )}
@@ -106,7 +106,7 @@ export function AdminSidebar() {
                       activeClassName="bg-amber-500/20 text-amber-400 font-semibold border-amber-500/40"
                     >
                       <Users className="h-4 w-4 shrink-0 text-amber-500" />
-                      {!collapsed && <span>টিম ও পারমিশন</span>}
+                      {!collapsed && <span>Team & Permissions</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -120,7 +120,7 @@ export function AdminSidebar() {
                     className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:bg-muted/50 transition-colors mt-4"
                   >
                     <ArrowLeft className="h-4 w-4 shrink-0" />
-                    {!collapsed && <span>সাইটে ফিরে যাও</span>}
+                    {!collapsed && <span>Back to Site</span>}
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

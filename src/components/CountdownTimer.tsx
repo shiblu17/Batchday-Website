@@ -18,7 +18,7 @@ const AnimatedNumber = ({ value, label }: { value: number, label: string }) => {
             animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
             exit={{ y: -20, opacity: 0, filter: "blur(4px)" }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="absolute inset-0 flex items-center justify-center font-display text-4xl sm:text-5xl font-black text-white tabular-nums tracking-tighter"
+            className="absolute inset-0 flex items-center justify-center font-mono text-4xl sm:text-5xl font-black text-white tabular-nums tracking-tighter"
           >
             {String(value).padStart(2, "0")}
           </motion.span>
@@ -35,13 +35,13 @@ const AnimatedNumber = ({ value, label }: { value: number, label: string }) => {
 export const CountdownTimer = ({ days, hours, minutes, seconds }: CountdownProps) => {
   return (
     <div className="flex justify-center gap-3 sm:gap-6 pt-6 pb-2">
-      <AnimatedNumber value={days} label="দিন" />
+      <AnimatedNumber value={days} label="Days" />
       <span className="text-3xl text-white/30 font-bold self-start mt-4 sm:mt-6 hidden sm:block">:</span>
-      <AnimatedNumber value={hours} label="ঘণ্টা" />
+      <AnimatedNumber value={hours} label="Hours" />
       <span className="text-3xl text-white/30 font-bold self-start mt-4 sm:mt-6 hidden sm:block">:</span>
-      <AnimatedNumber value={minutes} label="মিনিট" />
+      <AnimatedNumber value={minutes} label="Minutes" />
       <span className="text-3xl text-white/30 font-bold self-start mt-4 sm:mt-6 hidden sm:block">:</span>
-      <AnimatedNumber value={seconds} label="সেকেন্ড" />
+      <AnimatedNumber value={seconds} label="Seconds" />
     </div>
   );
 };

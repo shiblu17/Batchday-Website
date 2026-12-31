@@ -358,7 +358,7 @@ export const TwentyNineBoard: React.FC = () => {
       <div className="w-full h-full overflow-y-auto flex flex-col items-center justify-start py-12 px-4 gap-6 text-white max-w-4xl mx-auto scrollbar-thin">
         <div className="text-center mb-4">
           <h1 className="text-5xl md:text-8xl font-black font-display text-amber-500 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)] mb-2 tracking-wide animate-pulse">
-            ২৯ <span className="text-white font-sans">Twenty-Nine</span>
+            29 <span className="text-white font-display">Twenty-Nine</span>
           </h1>
           <p className="text-amber-200/60 text-xs md:text-sm uppercase tracking-[0.2em]">The Ultimate Bengali Card Game</p>
         </div>
@@ -594,7 +594,7 @@ export const TwentyNineBoard: React.FC = () => {
 
             {/* Center Label (29 Logo) */}
             <div className="col-start-2 col-end-3 row-start-2 row-end-3 flex items-center justify-center">
-              <span className="text-2xl font-black text-amber-500 border border-amber-500/20 w-12 h-12 rounded-full flex items-center justify-center shadow-md bg-black/20">২৯</span>
+              <span className="text-2xl font-black text-amber-500 border border-amber-500/20 w-12 h-12 rounded-full flex items-center justify-center shadow-md bg-black/20 font-mono">29</span>
             </div>
 
             {/* Right Seat */}
@@ -885,10 +885,10 @@ export const TwentyNineBoard: React.FC = () => {
             {/* Quick Messages List */}
             <div className="flex flex-col gap-1.5 border-t border-[#d6af84]/20 pt-2">
               {[
-                "দারুণ চাল!",
-                "কেমন খেললেন ভাই?",
-                "আমার কাছে কিন্তু ট্রাম্প আছে!",
-                "মাফ করবেন ভুল হয়ে গেছে!"
+                "Great move!",
+                "How did you like that?",
+                "Careful, I have trump!",
+                "Oops, my bad!"
               ].map(msg => (
                 <button
                   key={msg}
@@ -1615,7 +1615,7 @@ export const TwentyNineBoard: React.FC = () => {
               <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-500 via-amber-300 to-amber-600" />
               
               <h2 className="text-2xl font-black text-amber-300 mb-2 text-center font-display uppercase tracking-wider">
-                খেলোয়াড় প্রোফাইল
+                Player Profile
               </h2>
               
               {/* User Identity Details */}
@@ -1752,7 +1752,7 @@ export const TwentyNineBoard: React.FC = () => {
               
               <h2 className="text-2xl font-black text-amber-300 mb-4 text-center font-display uppercase tracking-wider flex items-center justify-center gap-2">
                 <Trophy className="w-6 h-6 text-amber-400 animate-pulse" />
-                লিডারবোর্ড
+                Leaderboard
               </h2>
 
               {/* Tabs */}
@@ -1766,7 +1766,7 @@ export const TwentyNineBoard: React.FC = () => {
                   }`}
                 >
                   <Award className="w-3.5 h-3.5" />
-                  ৫২ ব্যাচ
+                  Batch 52
                 </button>
                 <button
                   onClick={() => setLeaderboardTab('guest')}
@@ -1777,7 +1777,7 @@ export const TwentyNineBoard: React.FC = () => {
                   }`}
                 >
                   <Crown className="w-3.5 h-3.5" />
-                  গেস্ট
+                  Guest
                 </button>
               </div>
 

@@ -78,8 +78,8 @@ export default function HomePage() {
 
   // Format date for display
   const dateObj = new Date(s.event_date);
-  const dateStr = dateObj.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" });
-  const timeStr = dateObj.toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" });
+  const dateStr = dateObj.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+  const timeStr = dateObj.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
   return (
     <div className="pb-20 md:pb-0">
@@ -94,7 +94,7 @@ export default function HomePage() {
 
         <div className="container mx-auto px-4 relative py-14 md:py-24 text-center">
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-4">
-            <motion.p variants={fadeUp} className="font-body text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-primary-foreground/60">জাহাঙ্গীরনগর বিশ্ববিদ্যালয় · ৫২তম ব্যাচ
+            <motion.p variants={fadeUp} className="font-body text-xs sm:text-sm font-medium tracking-[0.2em] uppercase text-primary-foreground/60">Jahangirnagar University · 52nd Batch
 
             </motion.p>
             <motion.h1 variants={fadeUp} className="font-display text-6xl sm:text-7xl md:text-8xl font-extrabold text-primary-foreground leading-none">
@@ -112,13 +112,13 @@ export default function HomePage() {
             {/* Countdown */}
             <motion.div variants={fadeUp} className="flex justify-center gap-3 sm:gap-4 pt-2">
               {[
-              { val: countdown.days, label: "দিন" },
-              { val: countdown.hours, label: "ঘণ্টা" },
-              { val: countdown.minutes, label: "মিনিট" },
-              { val: countdown.seconds, label: "সেকেন্ড" }].
+              { val: countdown.days, label: "Days" },
+              { val: countdown.hours, label: "Hours" },
+              { val: countdown.minutes, label: "Minutes" },
+              { val: countdown.seconds, label: "Seconds" }].
               map((t) =>
               <div key={t.label} className="flex flex-col items-center">
-                  <span className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-primary-foreground tabular-nums w-16 sm:w-20 text-center drop-shadow-sm">
+                  <span className="font-mono text-4xl sm:text-5xl md:text-6xl font-extrabold text-primary-foreground tabular-nums w-16 sm:w-20 text-center drop-shadow-sm">
                     {String(t.val).padStart(2, "0")}
                   </span>
                   <span className="text-xs sm:text-sm text-primary-foreground/70 uppercase tracking-wider mt-1">{t.label}</span>
@@ -138,7 +138,7 @@ export default function HomePage() {
                 </Link> :
 
               <span className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-muted text-muted-foreground font-display font-bold text-base cursor-not-allowed">
-                  রেজিস্ট্রেশন বন্ধ
+                  Registration Closed
                 </span>
               }
               <Link
@@ -163,8 +163,8 @@ export default function HomePage() {
             className="grid grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto gap-3 md:gap-4">
             
             {[
-            { icon: CalendarDays, label: "তারিখ", value: dateStr, sub: timeStr },
-            { icon: MapPin, label: "স্থান", value: s.event_location.name, sub: s.event_location.detail }].
+            { icon: CalendarDays, label: "Date", value: dateStr, sub: timeStr },
+            { icon: MapPin, label: "Venue", value: s.event_location.name, sub: s.event_location.detail }].
             map((item) =>
             <motion.div
               key={item.label}
@@ -191,15 +191,15 @@ export default function HomePage() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <h2 className="font-display text-4xl font-bold flex items-center justify-center text-gray-800">
               <Sparkles className="inline h-8 w-8 text-accent mr-3" />
-              কেন যোগ দেবে?
+              Why Join?
             </h2>
           </motion.div>
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-            { emoji: "🎶", title: "লাইভ কনসার্ট", desc: "মিউজিক ও পারফরম্যান্স" },
-            { emoji: "🍽️", title: "ফুড ফেস্ট", desc: "ক্যাম্পাসের বিখ্যাত খাবার" },
-            { emoji: "📸", title: "ফটো জোন", desc: "স্মৃতি ধরে রাখো" },
-            { emoji: "🏆", title: "প্রতিযোগিতা", desc: "হল vs হল চ্যালেঞ্জ" }].
+            { emoji: "🎶", title: "Live Concert", desc: "Music & performances" },
+            { emoji: "🍽️", title: "Food Fest", desc: "Iconic campus flavors" },
+            { emoji: "📸", title: "Photo Zone", desc: "Capture every memory" },
+            { emoji: "🏆", title: "Competitions", desc: "Hall vs Hall challenge" }].
             map((item) =>
             <motion.div key={item.title} variants={fadeUp} whileHover={{ y: -8 }} className="rounded-[2rem] border border-gray-100 bg-card p-8 md:p-10 shadow-card text-center hover:shadow-card-hover transition-all">
                 <span className="text-5xl block mb-4">{item.emoji}</span>
@@ -215,15 +215,15 @@ export default function HomePage() {
       <section className="py-16 md:py-24 bg-surface border-t border-gray-200">
         <div className="container max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col text-center md:text-left md:flex-row items-center justify-between mb-10 gap-4">
-            <h2 className="font-display text-3xl md:text-4xl font-black text-primary">🏆 রিয়েল-টাইম লিডারবোর্ড</h2>
+            <h2 className="font-display text-3xl md:text-4xl font-black text-primary">🏆 Real-Time Leaderboard</h2>
             <Link to="/" className="text-base font-bold text-accent hover:underline flex items-center gap-2">
-              সব দেখুন <ArrowRight className="h-5 w-5" />
+              View All <ArrowRight className="h-5 w-5" />
             </Link>
           </motion.div>
           <div className="grid md:grid-cols-2 gap-8 md:gap-10">
             {[
-            { label: "ডিপার্টমেন্ট", data: deptData },
-            { label: "হল", data: hallData }].
+            { label: "Department", data: deptData },
+            { label: "Hall", data: hallData }].
             map((section) =>
             <motion.div key={section.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
                 <h3 className="font-display font-bold text-sm text-gray-400 mb-5 uppercase tracking-widest">{section.label}</h3>
@@ -238,17 +238,17 @@ export default function HomePage() {
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-12 rounded-[2rem] bg-card p-8 md:p-10 shadow-card text-center border border-primary/5 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-3xl" />
-            <h3 className="font-display font-bold text-2xl md:text-3xl text-gray-800 mb-3 relative z-10">তোমার হল কি এগিয়ে আছে? 🤔</h3>
-            <p className="text-gray-500 mb-8 max-w-md mx-auto relative z-10">শেয়ার করে বন্ধুদের রেজিস্ট্রেশন করতে বলো এবং নিজের ডিপার্টমেন্ট বা হলকে লিডারবোর্ডের শীর্ষে নিয়ে যাও!</p>
+            <h3 className="font-display font-bold text-2xl md:text-3xl text-gray-800 mb-3 relative z-10">Is your hall in the lead? 🤔</h3>
+            <p className="text-gray-500 mb-8 max-w-md mx-auto relative z-10">Share this page, get your friends to register, and push your department or hall to the top of the leaderboard!</p>
             <button
               onClick={() => {
                 if (navigator.share) {
-                  navigator.share({ title: "JU-52 ব্যাচ ডে", text: "আমাদের ব্যাচ ডে-তে যোগ দাও! রেজিস্ট্রেশন চলছে।", url: window.location.origin });
+                  navigator.share({ title: "JU-52 Batch Day", text: "Join our Batch Day celebration! Registration is open.", url: window.location.origin });
                 }
               }}
               className="relative z-10 mx-auto inline-flex items-center gap-3 px-8 py-4 rounded-full bg-primary text-primary-foreground font-display font-bold text-lg transition-all hover:scale-105 active:scale-[0.98] shadow-xl shadow-primary/20">
               <Share2 className="h-5 w-5" />
-              শেয়ার করো
+              Share Now
             </button>
           </motion.div>
         </div>

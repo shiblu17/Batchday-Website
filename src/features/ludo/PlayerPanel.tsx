@@ -24,10 +24,10 @@ const PlayerPanel = ({
 
   // Helper for consistent mapping in our project
   const displayNames: Record<PlayerColor, string> = {
-    red: 'লাল',
-    green: 'সবুজ',
-    yellow: 'হলুদ',
-    blue: 'নীল'
+    red: 'Red',
+    green: 'Green',
+    yellow: 'Yellow',
+    blue: 'Blue'
   };
 
   return (

@@ -34,11 +34,11 @@ export default function AdminDashboard() {
   const collection = verified * fee;
 
   const stats = [
-    { label: "মোট রেজিস্ট্রেশন", value: total, icon: Users, color: "bg-primary/10 text-primary" },
-    { label: "ভেরিফাইড", value: verified, icon: CheckCircle, color: "bg-secondary/10 text-secondary" },
-    { label: "পেন্ডিং", value: pending, icon: Clock, color: "bg-accent/10 text-accent" },
-    { label: "মোট কালেকশন", value: `৳${collection}`, icon: CreditCard, color: "bg-primary/10 text-primary" },
-    { label: "উপস্থিতি", value: attended, icon: UserCheck, color: "bg-secondary/10 text-secondary" },
+    { label: "Total Registrations", value: total, icon: Users, color: "bg-primary/10 text-primary" },
+    { label: "Verified", value: verified, icon: CheckCircle, color: "bg-secondary/10 text-secondary" },
+    { label: "Pending", value: pending, icon: Clock, color: "bg-accent/10 text-accent" },
+    { label: "Total Collection", value: `৳${collection}`, icon: CreditCard, color: "bg-primary/10 text-primary" },
+    { label: "Checked In", value: attended, icon: UserCheck, color: "bg-secondary/10 text-secondary" },
   ];
 
   // Process chart data
@@ -61,7 +61,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="pb-10">
-      <h1 className="font-display text-2xl font-bold mb-6">ড্যাশবোর্ড ওভারভিউ</h1>
+      <h1 className="font-display text-2xl font-bold mb-6">Dashboard Overview</h1>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
         {stats.map((s, i) => (
@@ -86,7 +86,7 @@ export default function AdminDashboard() {
         <div className="rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
           <div className="flex items-center gap-2 mb-6">
             <TrendingUp className="h-5 w-5 text-primary" />
-            <h2 className="font-display font-bold text-slate-800">রেজিস্ট্রেশন প্রবণতা</h2>
+            <h2 className="font-display font-bold text-slate-800">Registration Trend</h2>
           </div>
           <div className="h-[280px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -114,7 +114,7 @@ export default function AdminDashboard() {
         <div className="rounded-2xl bg-white p-6 shadow-sm border border-slate-100">
           <div className="flex items-center gap-2 mb-6">
             <BarChartIcon className="h-5 w-5 text-primary" />
-            <h2 className="font-display font-bold text-slate-800">টপ ডিপার্টমেন্ট</h2>
+            <h2 className="font-display font-bold text-slate-800">Top Departments</h2>
           </div>
           <div className="h-[280px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -135,29 +135,29 @@ export default function AdminDashboard() {
 
       <div className="rounded-2xl bg-white shadow-sm border border-slate-100 overflow-hidden">
         <div className="p-5 border-b border-slate-100 bg-slate-50/50">
-          <h2 className="font-display font-bold text-slate-800">সাম্প্রতিক রেজিস্ট্রেশন</h2>
+          <h2 className="font-display font-bold text-slate-800">Recent Registrations</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border bg-surface">
-                <th className="text-left p-3 font-semibold">নাম</th>
-                <th className="text-left p-3 font-semibold">রোল</th>
-                <th className="text-left p-3 font-semibold hidden md:table-cell">ডিপার্টমেন্ট</th>
-                <th className="text-left p-3 font-semibold">স্ট্যাটাস</th>
+                <th className="text-left p-3 font-semibold">Name</th>
+                <th className="text-left p-3 font-semibold">Roll</th>
+                <th className="text-left p-3 font-semibold hidden md:table-cell">Department</th>
+                <th className="text-left p-3 font-semibold">Status</th>
               </tr>
             </thead>
             <tbody>
               {registrations.slice(0, 5).map((r) => (
                 <tr key={r.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                   <td className="p-3 font-medium">{r.name}</td>
-                  <td className="p-3">{r.roll}</td>
+                  <td className="p-3 font-mono">{r.roll}</td>
                   <td className="p-3 hidden md:table-cell text-muted-foreground truncate max-w-[200px]">{r.department}</td>
                   <td className="p-3"><StatusBadge status={r.status} /></td>
                 </tr>
               ))}
               {registrations.length === 0 && (
-                <tr><td colSpan={4} className="p-8 text-center text-muted-foreground">কোনো রেজিস্ট্রেশন নেই</td></tr>
+                <tr><td colSpan={4} className="p-8 text-center text-muted-foreground">No registrations yet</td></tr>
               )}
             </tbody>
           </table>
@@ -174,7 +174,7 @@ function StatusBadge({ status }: { status: string }) {
     verified: "bg-secondary/10 text-secondary",
     rejected: "bg-destructive/10 text-destructive",
   };
-  const labels: Record<string, string> = { pending: "পেন্ডিং", verified: "ভেরিফাইড", rejected: "রিজেক্টেড" };
+  const labels: Record<string, string> = { pending: "Pending", verified: "Verified", rejected: "Rejected" };
   return (
     <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold ${config[status]}`}>
       {labels[status]}

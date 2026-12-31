@@ -13,10 +13,11 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        display: ["'Hind Siliguri'", "sans-serif"],
-        body: ["'Hind Siliguri'", "sans-serif"],
-        serif: ["'Playfair Display'", "'Cormorant Garamond'", "Georgia", "serif"],
+        display: ["'Outfit'", "'Plus Jakarta Sans'", "sans-serif"],
+        body: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
+        serif: ["'Playfair Display'", "Georgia", "serif"],
         cursive: ["'Caveat'", "cursive"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

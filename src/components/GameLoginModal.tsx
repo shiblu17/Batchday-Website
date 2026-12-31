@@ -220,7 +220,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
             <Gamepad2 className="h-6 w-6" />
           </div>
           <h2 className="font-display text-xl sm:text-2xl font-black text-foreground">{gameTitle}</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">খেলতে তোমার পরিচয় নিশ্চিত করো</p>
+          <p className="text-xs text-muted-foreground mt-0.5">Verify your identity to play</p>
         </div>
 
         {/* Scrollable Body */}
@@ -236,7 +236,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
               }`}
             >
               <GraduationCap className="w-4 h-4" />
-              ৫২ ব্যাচ
+              Batch 52
             </button>
             <button
               onClick={() => setActiveTab('guest')}
@@ -247,7 +247,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
               }`}
             >
               <UserCircle2 className="w-4 h-4" />
-              গেস্ট
+              Guest
             </button>
           </div>
 
@@ -261,7 +261,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
                 className="space-y-3"
               >
                 <div>
-                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">ডিপার্টমেন্ট</label>
+                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">Department</label>
                   <select 
                     value={selectedDept}
                     onChange={(e) => {
@@ -272,14 +272,14 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
                     }}
                     className="w-full bg-background text-foreground border border-input rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                   >
-                    <option value="">ডিপার্টমেন্ট সিলেক্ট করো...</option>
+                    <option value="">Select department...</option>
                     {departments.map(d => <option key={d} value={d}>{d}</option>)}
                   </select>
                 </div>
 
                 {selectedDept && (
                   <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }}>
-                    <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">হল</label>
+                    <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">Hall</label>
                     <select 
                       value={selectedHall}
                       onChange={(e) => {
@@ -289,7 +289,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
                       }}
                       className="w-full bg-background text-foreground border border-input rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"
                     >
-                      <option value="">হল সিলেক্ট করো...</option>
+                      <option value="">Select hall...</option>
                       {halls.map(h => <option key={h} value={h}>{h}</option>)}
                     </select>
                   </motion.div>
@@ -297,19 +297,19 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
 
                 {selectedHall && (
                   <motion.div initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }}>
-                    <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">তোমার নাম</label>
+                    <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">Your Name</label>
                     {availableNames.length > 0 ? (
                       <div className="relative">
                         <input 
                           type="text"
-                          placeholder="নাম সার্চ বা সিলেক্ট করো..."
+                          placeholder="Search or select your name..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
                           className="w-full bg-background text-foreground border border-input rounded-t-xl px-3.5 py-2 text-sm outline-none border-b-0"
                         />
                         <div className="max-h-28 overflow-y-auto border border-input rounded-b-xl bg-background divide-y divide-border">
                           {filteredNames.length === 0 ? (
-                            <div className="p-2.5 text-xs text-center text-muted-foreground">কোনো নাম পাওয়া যায়নি</div>
+                            <div className="p-2.5 text-xs text-center text-muted-foreground">No matching names found</div>
                           ) : (
                             filteredNames.map(name => (
                               <button
@@ -332,7 +332,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
                     ) : (
                       <input 
                         type="text"
-                        placeholder="তোমার নাম লেখো..."
+                        placeholder="Enter your name..."
                         value={selectedName}
                         onChange={(e) => {
                           setSelectedName(e.target.value);
@@ -351,7 +351,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
                     className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2 text-emerald-600 text-xs font-bold"
                   >
                     <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
-                    <span>সিলেক্টেড: {selectedName} ✅</span>
+                    <span>Selected: {selectedName} ✅</span>
                   </motion.div>
                 )}
               </motion.div>
@@ -364,13 +364,13 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
                 className="space-y-3 pt-2"
               >
                 <div className="text-center">
-                  <p className="text-xs text-muted-foreground">ব্যাচের বাইরের কেউ হলে একটি প্রিয় নিকনেম দিয়ে শুরু করো।</p>
+                  <p className="text-xs text-muted-foreground">Not from Batch 52? Enter a favorite nickname to jump in.</p>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">নিকনেম</label>
+                  <label className="block text-xs font-bold text-muted-foreground uppercase mb-1 ml-1">Nickname</label>
                   <input 
                     type="text" 
-                    placeholder="যেমন: গেমিং কিং" 
+                    placeholder="e.g., Gaming King" 
                     maxLength={20}
                     value={nickname}
                     onChange={(e) => setNickname(e.target.value)}
@@ -389,7 +389,7 @@ export default function GameLoginModal({ gameTitle, onStart }: GameLoginModalPro
             disabled={!isReadyToStart}
             className="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-indigo-600 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-primary/25 hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-40 disabled:hover:scale-100 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
-            খেলা শুরু করো 🚀
+            Start Game 🚀
           </button>
         </div>
       </motion.div>

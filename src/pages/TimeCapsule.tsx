@@ -195,8 +195,8 @@ export default function TimeCapsule() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     toast({
-      title: "ক্যালেন্ডার রিমাইন্ডার ডাউনলোড হয়েছে! 📅",
-      description: "ফাইলটি ওপেন করে আপনার ক্যালেন্ডারে সেভ করে রাখুন।",
+      title: "Calendar reminder downloaded! 📅",
+      description: "Open the file to save it to your calendar.",
     });
   };
 
@@ -204,7 +204,7 @@ export default function TimeCapsule() {
     e.preventDefault();
     const cleanCode = lookupCode.trim().toUpperCase();
     if (!cleanCode) {
-      toast({ title: "ক্যাপসুল কোড লিখুন", variant: "destructive" });
+      toast({ title: "Enter your capsule code", variant: "destructive" });
       return;
     }
 
@@ -262,7 +262,7 @@ export default function TimeCapsule() {
         });
       }
     } catch {
-      toast({ title: "খোঁজার সময় সমস্যা হয়েছে", variant: "destructive" });
+      toast({ title: "Something went wrong while searching", variant: "destructive" });
     } finally {
       setLookupLoading(false);
     }
@@ -353,7 +353,7 @@ export default function TimeCapsule() {
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#7c2237] hover:bg-[#922841] text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
         >
           <Search className="w-3.5 h-3.5" />
-          <span>আমার ক্যাপসুল খুঁজুন</span>
+          <span>Find My Capsule</span>
         </button>
       </div>
 
@@ -535,7 +535,7 @@ export default function TimeCapsule() {
                                   : "bg-[#f4ebe0] text-[#4a3a34] border-[#d6c7b3] hover:bg-[#ebe0d1]"
                               }`}
                             >
-                              {yr === 1 ? "১ বছর" : yr === 5 ? "৫ বছর" : "১০ বছর"} ({today.getFullYear() + yr})
+                              {yr === 1 ? "1 Year" : yr === 5 ? "5 Years" : "10 Years"} ({today.getFullYear() + yr})
                             </button>
                           ))}
                         </div>
@@ -784,10 +784,10 @@ export default function TimeCapsule() {
             <div className="space-y-1">
               <h3 className="font-serif-vintage text-xl font-bold text-[#7c2237] flex items-center gap-2">
                 <Search className="w-5 h-5" />
-                ক্যাপসুল চেক ও আনলক
+                Check & Unlock Capsule
               </h3>
               <p className="text-xs text-[#69543f]">
-                আপনার সার্টিফিকেটের কোড (যেমন: CAPSULE-XXXXXX) দিয়ে স্ট্যাটাস দেখুন।
+                Enter your certificate code (e.g. CAPSULE-XXXXXX) to check its status.
               </p>
             </div>
 
@@ -804,7 +804,7 @@ export default function TimeCapsule() {
                 type="email"
                 value={lookupEmail}
                 onChange={(e) => setLookupEmail(e.target.value)}
-                placeholder="নিবন্ধিত ইমেইল (আনলক করার জন্য ঐচ্ছিক)"
+                placeholder="Registered email (optional, for unlocking)"
                 className="w-full bg-white border border-[#d9cdbc] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#7c2237]/25"
               />
               <button
@@ -813,7 +813,7 @@ export default function TimeCapsule() {
                 className="w-full bg-[#7c2237] hover:bg-[#922841] text-white py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {lookupLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-                যাচাই করুন
+                Verify Capsule
               </button>
             </form>
 
@@ -821,12 +821,12 @@ export default function TimeCapsule() {
               <div className="rounded-xl border border-[#d9cdbc] bg-white p-4 space-y-2 text-sm">
                 {!lookupResult.found ? (
                   <p className="text-red-700 font-medium text-xs">
-                    এই কোডে কোনো টাইম ক্যাপসুল পাওয়া যায়নি।
+                    No time capsule was found with this code.
                   </p>
                 ) : lookupResult.isUnlocked && lookupResult.message ? (
                   <div className="space-y-2">
                     <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-xs">
-                      <Unlock className="w-4 h-4" /> আনলক হয়েছে ({lookupResult.unlockYear}) — {lookupResult.name}
+                      <Unlock className="w-4 h-4" /> Unlocked ({lookupResult.unlockYear}) — {lookupResult.name}
                     </div>
                     <p className="text-xs leading-relaxed whitespace-pre-wrap bg-[#FAF5E8] p-3 rounded-lg border border-[#e4d8c7] font-serif-vintage">
                       {lookupResult.message}
@@ -835,13 +835,13 @@ export default function TimeCapsule() {
                 ) : (
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 text-[#7c2237] font-bold text-xs">
-                      <Lock className="w-4 h-4" /> সুরক্ষিতভাবে সিল করা আছে 🔒
+                      <Lock className="w-4 h-4" /> Securely Sealed 🔒
                     </div>
                     <p className="text-xs text-[#4a3a34]">
-                      লেখক: <strong>{lookupResult.name}</strong> • আনলক বছর: <strong>{lookupResult.unlockYear}</strong>
+                      Author: <strong>{lookupResult.name}</strong> • Unlock Year: <strong className="font-mono">{lookupResult.unlockYear}</strong>
                     </p>
                     <p className="text-[11px] text-[#8c7768]">
-                      আনলক বছর পূর্ণ হলে আপনার নিবন্ধিত ইমেইল দিয়ে চিঠিটি পড়া যাবে।
+                      Once the unlock year arrives, you can read this letter using your registered email.
                     </p>
                   </div>
                 )}

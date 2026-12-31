@@ -37,28 +37,28 @@ function RestrictedAccessScreen({
         <ShieldAlert className="w-8 h-8" />
       </div>
       <h2 className="text-2xl font-bold font-display text-foreground tracking-tight mb-2">
-        🚫 অ্যাক্সেস সংরক্ষিত (Restricted Area)
+        🚫 Restricted Access
       </h2>
       <p className="text-sm text-muted-foreground mb-4">
-        দুঃখিত! আপনার বর্তমান মডারেটর অ্যাকাউন্টে এই সেকশনে প্রবেশের অনুমতি নেই।
+        Sorry, your moderator account does not have permission to access this section.
       </p>
 
       {moderatorProfile && (
         <div className="w-full bg-card border border-border rounded-xl p-4 text-left mb-6 shadow-sm">
           <div className="flex items-center justify-between mb-3 border-b border-border/50 pb-2">
             <div>
-              <p className="text-xs text-muted-foreground">আপনার প্রোফাইল</p>
+              <p className="text-xs text-muted-foreground">Your Profile</p>
               <p className="text-sm font-semibold text-foreground">
                 {moderatorProfile.name} ({moderatorProfile.email})
               </p>
             </div>
             <span className="px-2.5 py-1 text-xs rounded-full font-medium bg-primary/10 text-primary border border-primary/20">
-              {moderatorProfile.roleTitle || "মডারেটর"}
+              {moderatorProfile.roleTitle || "Moderator"}
             </span>
           </div>
 
           <p className="text-xs font-semibold text-muted-foreground mb-2">
-            আপনার অনুমোদিত সেকশনসমূহ:
+            Your Allowed Sections:
           </p>
           {allowedSectionsMeta.length > 0 ? (
             <div className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ function RestrictedAccessScreen({
             </div>
           ) : (
             <p className="text-xs text-destructive">
-              কোনো সেকশনের অনুমতি পাওয়া যায়নি। সুপার অ্যাডমিনের সহায়তা নিন।
+              No section permissions assigned. Please contact the Super Admin.
             </p>
           )}
         </div>
@@ -85,12 +85,12 @@ function RestrictedAccessScreen({
         <Button asChild className="gap-2">
           <Link to={allowedSectionsMeta[0].url}>
             <ArrowLeft className="w-4 h-4" />
-            অনুমোদিত সেকশনে যান ({allowedSectionsMeta[0].title})
+            Go to Allowed Section ({allowedSectionsMeta[0].title})
           </Link>
         </Button>
       ) : (
         <Button asChild variant="outline">
-          <Link to="/">ওয়েবসাইটে ফিরে যান</Link>
+          <Link to="/">Back to Website</Link>
         </Button>
       )}
     </div>
@@ -145,15 +145,15 @@ export default function AdminLayout() {
             <div className="ml-auto flex items-center gap-2">
               {isSuperAdmin ? (
                 <span className="text-[11px] font-semibold bg-primary/10 text-primary border border-primary/20 px-2.5 py-1 rounded-full hidden sm:inline-flex items-center gap-1">
-                  👑 সুপার অ্যাডমিন
+                  👑 Super Admin
                 </span>
               ) : (
                 <span className="text-[11px] font-semibold bg-secondary/15 text-secondary-foreground border border-secondary/30 px-2.5 py-1 rounded-full hidden sm:inline-flex items-center gap-1">
-                  🛡️ {moderatorProfile?.roleTitle || "মডারেটর"}
+                  🛡️ {moderatorProfile?.roleTitle || "Moderator"}
                 </span>
               )}
               <span className="text-xs text-muted-foreground hidden sm:inline">{user?.email}</span>
-              <Button variant="ghost" size="icon" onClick={signOut} title="লগআউট">
+              <Button variant="ghost" size="icon" onClick={signOut} title="Sign Out">
                 <LogOut className="h-4 w-4" />
               </Button>
             </div>

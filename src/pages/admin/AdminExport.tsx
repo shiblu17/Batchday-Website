@@ -12,7 +12,7 @@ export default function AdminExport() {
   const filtered = filter === "all" ? registrations : registrations.filter((r) => r.status === filter);
 
   const exportCSV = () => {
-    const headers = ["নাম", "রোল", "ফোন", "ডিপার্টমেন্ট", "হল", "টি-শার্ট", "পেমেন্ট মেথড", "TxID", "সেন্ডার নম্বর", "স্ট্যাটাস", "তারিখ"];
+    const headers = ["Name", "Roll", "Phone", "Department", "Hall", "T-Shirt", "Payment Method", "TxID", "Sender Number", "Status", "Date"];
     const rows = filtered.map((r) => [
       r.name, r.roll, r.phone, r.department, r.hall, r.tshirt_size,
       r.payment_method, r.tx_id, r.sender_number, r.status, r.created_at,
@@ -25,7 +25,7 @@ export default function AdminExport() {
     a.download = `ju52-registrations-${filter}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    toast({ title: "CSV ডাউনলোড হচ্ছে 📥" });
+    toast({ title: "Downloading CSV 📥" });
   };
 
   const exportJSON = () => {
@@ -36,7 +36,7 @@ export default function AdminExport() {
     a.download = `ju52-registrations-${filter}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    toast({ title: "JSON ডাউনলোড হচ্ছে 📥" });
+    toast({ title: "Downloading JSON 📥" });
   };
 
   const exportTshirtReport = () => {
@@ -50,7 +50,7 @@ export default function AdminExport() {
     a.download = `ju52-tshirt-report-${filter}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    toast({ title: "টি-শার্ট রিপোর্ট ডাউনলোড হচ্ছে 📥" });
+    toast({ title: "Downloading T-Shirt Report 📥" });
   };
 
   const exportFoodReport = () => {
@@ -71,7 +71,7 @@ export default function AdminExport() {
     a.download = `ju52-food-report-${filter}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    toast({ title: "খাবার রিপোর্ট ডাউনলোড হচ্ছে 📥" });
+    toast({ title: "Downloading Food Report 📥" });
   };
 
   if (isLoading) {
@@ -84,12 +84,12 @@ export default function AdminExport() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold mb-1">ডেটা এক্সপোর্ট</h1>
-      <p className="text-sm text-muted-foreground mb-6">রেজিস্ট্রেশন ডেটা ডাউনলোড করো</p>
+      <h1 className="font-display text-2xl font-bold mb-1">Export Data</h1>
+      <p className="text-sm text-muted-foreground mb-6">Download registration records and summary reports</p>
 
       <div className="flex gap-2 mb-6">
         {(["all", "verified", "pending"] as const).map((f) => {
-          const labels: Record<string, string> = { all: "সব", verified: "ভেরিফাইড", pending: "পেন্ডিং" };
+          const labels: Record<string, string> = { all: "All", verified: "Verified", pending: "Pending" };
           return (
             <button
               key={f}
@@ -104,7 +104,7 @@ export default function AdminExport() {
         })}
       </div>
 
-      <p className="text-sm text-muted-foreground mb-4">{filtered.length}টি রেকর্ড সিলেক্টেড</p>
+      <p className="text-sm text-muted-foreground mb-4"><span className="font-mono font-semibold">{filtered.length}</span> records selected</p>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <motion.button
@@ -118,7 +118,7 @@ export default function AdminExport() {
           </div>
           <div>
             <p className="font-display font-bold text-base">CSV / Excel</p>
-            <p className="text-xs text-muted-foreground mt-0.5">স্প্রেডশীটে ওপেন করা যাবে</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Open in Excel or Google Sheets</p>
           </div>
           <Download className="h-5 w-5 text-muted-foreground ml-auto" />
         </motion.button>
@@ -134,7 +134,7 @@ export default function AdminExport() {
           </div>
           <div>
             <p className="font-display font-bold text-base">JSON</p>
-            <p className="text-xs text-muted-foreground mt-0.5">ডেভেলপার ফ্রেন্ডলি ফরম্যাট</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Developer-friendly format</p>
           </div>
           <Download className="h-5 w-5 text-muted-foreground ml-auto" />
         </motion.button>
@@ -151,8 +151,8 @@ export default function AdminExport() {
             <Shirt className="h-7 w-7 text-indigo-600 dark:text-indigo-400" />
           </div>
           <div>
-            <p className="font-display font-bold text-base text-indigo-950 dark:text-indigo-100">টি-শার্ট রিপোর্ট</p>
-            <p className="text-xs text-indigo-700/70 dark:text-indigo-300/70 mt-0.5">সাইজ ভিত্তিক হিসাব</p>
+            <p className="font-display font-bold text-base text-indigo-950 dark:text-indigo-100">T-Shirt Report</p>
+            <p className="text-xs text-indigo-700/70 dark:text-indigo-300/70 mt-0.5">Breakdown by size</p>
           </div>
           <Download className="h-5 w-5 text-indigo-400 ml-auto" />
         </motion.button>
@@ -167,8 +167,8 @@ export default function AdminExport() {
             <Utensils className="h-7 w-7 text-orange-600 dark:text-orange-400" />
           </div>
           <div>
-            <p className="font-display font-bold text-base text-orange-950 dark:text-orange-100">খাবার রিপোর্ট</p>
-            <p className="text-xs text-orange-700/70 dark:text-orange-300/70 mt-0.5">ডিপার্টমেন্ট ও হল ভিত্তিক</p>
+            <p className="font-display font-bold text-base text-orange-950 dark:text-orange-100">Food Report</p>
+            <p className="text-xs text-orange-700/70 dark:text-orange-300/70 mt-0.5">By department and hall</p>
           </div>
           <Download className="h-5 w-5 text-orange-400 ml-auto" />
         </motion.button>
@@ -176,23 +176,23 @@ export default function AdminExport() {
 
       <div className="mt-6 rounded-xl bg-card shadow-card overflow-hidden">
         <div className="p-4 border-b border-border">
-          <h2 className="font-display font-semibold text-sm">প্রিভিউ</h2>
+          <h2 className="font-display font-semibold text-sm">Preview</h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-border bg-surface">
-                <th className="text-left p-2.5 font-semibold">নাম</th>
-                <th className="text-left p-2.5 font-semibold">রোল</th>
-                <th className="text-left p-2.5 font-semibold hidden sm:table-cell">ডিপার্টমেন্ট</th>
-                <th className="text-left p-2.5 font-semibold">স্ট্যাটাস</th>
+                <th className="text-left p-2.5 font-semibold">Name</th>
+                <th className="text-left p-2.5 font-semibold">Roll</th>
+                <th className="text-left p-2.5 font-semibold hidden sm:table-cell">Department</th>
+                <th className="text-left p-2.5 font-semibold">Status</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((r) => (
                 <tr key={r.id} className="border-b border-border last:border-0">
                   <td className="p-2.5">{r.name}</td>
-                  <td className="p-2.5">{r.roll}</td>
+                  <td className="p-2.5 font-mono">{r.roll}</td>
                   <td className="p-2.5 hidden sm:table-cell truncate max-w-[150px]">{r.department}</td>
                   <td className="p-2.5">
                     <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold ${
@@ -202,7 +202,7 @@ export default function AdminExport() {
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={4} className="p-8 text-center text-muted-foreground">কোনো রেকর্ড নেই</td></tr>
+                <tr><td colSpan={4} className="p-8 text-center text-muted-foreground">No records found</td></tr>
               )}
             </tbody>
           </table>

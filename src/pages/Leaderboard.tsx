@@ -12,9 +12,9 @@ export default function LeaderboardPage() {
         className="max-w-4xl mx-auto"
       >
         <RoyalPageHeader
-          badge="JU-52 লাইভ র‍্যাংকিং"
-          title="🏆 লিডারবোর্ড"
-          subtitle="কোন হল বা ডিপার্টমেন্ট এগিয়ে আছে দেখে নাও!"
+          badge="JU-52 Live Rankings"
+          title="🏆 Leaderboard"
+          subtitle="See which hall or department is leading the board!"
         />
 
         <div className="mb-8 -mx-4 sm:-mx-8 md:-mx-0">

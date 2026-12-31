@@ -64,8 +64,8 @@ export default function MemoryWall() {
           </div>
         ) : images.length === 0 ? (
           <div className="text-center py-24 bg-white/50 backdrop-blur rounded-[2.5rem] border border-gray-100 shadow-sm">
-            <h3 className="text-2xl font-bold text-gray-700 mb-2">এখনো কোনো ছবি আপলোড করা হয়নি</h3>
-            <p className="text-gray-500">রেজিস্ট্রেশনের সময় আপলোড করা ছবিগুলো এখানে দেখা যাবে।</p>
+            <h3 className="font-display text-2xl font-bold text-gray-700 mb-2">No photos uploaded yet</h3>
+            <p className="font-body text-gray-500">Photos uploaded during registration will appear here.</p>
           </div>
         ) : (
           <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 space-y-6">

@@ -114,8 +114,8 @@ export default function AdminReels() {
         });
 
         const parsed: AdminReelItem[] = videoRows.map((row: any) => {
-          let uploaderName = "ব্যাচমেট";
-          let department = "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়";
+          let uploaderName = "Batchmate";
+          let department = "Jahangirnagar University";
           let cleanCaption = "";
           let fileId: string | undefined;
           let filterId: string = "normal";
@@ -180,7 +180,7 @@ export default function AdminReels() {
       }
     } catch (err: any) {
       console.error("Error fetching reels for admin:", err);
-      toast.error("রিলস লোড হতে পারেনি: " + err.message);
+      toast.error("Failed to load reels: " + err.message);
     } finally {
       setLoading(false);
     }
@@ -218,11 +218,11 @@ export default function AdminReels() {
 
     if (!silent) {
       if (exhaustedList.length > 0) {
-        toast.error(`⚠️ সতর্কতা: ${exhaustedList.length}টি সার্ভারের লিমিট/কোটা শেষ হয়েছে! অবিলম্বে নতুন সার্ভার যুক্ত করুন।`);
+        toast.error(`⚠️ Alert: ${exhaustedList.length} server(s) have reached their quota limit! Add a new server immediately.`);
       } else if (degradedList.length > 0) {
-        toast.warning(`⚠️ ${degradedList.length}টি সার্ভারে সংযোগ সমস্যা দেখা দিয়েছে।`);
+        toast.warning(`⚠️ ${degradedList.length} server(s) are experiencing connection issues.`);
       } else {
-        toast.success("✅ সকল ক্লাউডিনারি সার্ভার ১০০% সুস্থ ও আপলোডের জন্য প্রস্তুত!");
+        toast.success("✅ All Cloudinary servers are 100% healthy and ready for uploads!");
       }
     }
   };
@@ -234,7 +234,7 @@ export default function AdminReels() {
 
   const handleTestNewServer = async () => {
     if (!newCloudName.trim() || !newUploadPreset.trim()) {
-      toast.error("দয়া করে Cloud Name এবং Upload Preset উভয়ই লিখুন");
+      toast.error("Please enter both Cloud Name and Upload Preset");
       return;
     }
     setIsTestingNewServer(true);
@@ -247,18 +247,18 @@ export default function AdminReels() {
       if (res.status === "healthy") {
         setNewServerTestResult({
           success: true,
-          message: `সংযোগ সফল! লেটেন্সি: ${res.latencyMs}ms। সার্ভারটি সম্পূর্ণ সচল।`,
+          message: `Connection successful! Latency: ${res.latencyMs}ms. Server is fully operational.`,
         });
       } else {
         setNewServerTestResult({
           success: false,
-          message: res.errorMessage || "সংযোগ ব্যর্থ হয়েছে। দয়া করে ক্লাউড নাম ও আনসাইন্ড প্রিসেট যাচাই করুন।",
+          message: res.errorMessage || "Connection failed. Please verify the cloud name and unsigned upload preset.",
         });
       }
     } catch (err: any) {
       setNewServerTestResult({
         success: false,
-        message: err.message || "সার্ভার রেসপন্স দেয়নি।",
+        message: err.message || "Server did not respond.",
       });
     } finally {
       setIsTestingNewServer(false);
@@ -267,14 +267,14 @@ export default function AdminReels() {
 
   const handleSaveNewServer = () => {
     if (!newCloudName.trim() || !newUploadPreset.trim()) {
-      toast.error("দয়া করে Cloud Name এবং Upload Preset উভয়ই লিখুন");
+      toast.error("Please enter both Cloud Name and Upload Preset");
       return;
     }
     addCustomCloudinaryAccount({
       cloudName: newCloudName.trim(),
       uploadPreset: newUploadPreset.trim(),
     });
-    toast.success(`🎉 সার্ভার '${newCloudName.trim()}' সফলভাবে পুলে যুক্ত হয়েছে!`);
+    toast.success(`🎉 Server '${newCloudName.trim()}' added to the pool successfully!`);
     setNewCloudName("");
     setNewUploadPreset("");
     setNewServerTestResult(null);
@@ -285,16 +285,16 @@ export default function AdminReels() {
   };
 
   const handleRemoveServer = (cloudName: string) => {
-    if (!window.confirm(`আপনি কি নিশ্চিত যে '${cloudName}' সার্ভারটি পুল থেকে মুছে ফেলতে চান?`)) return;
+    if (!window.confirm(`Are you sure you want to remove server '${cloudName}' from the pool?`)) return;
     removeCustomCloudinaryAccount(cloudName);
-    toast.info(`সার্ভার '${cloudName}' পুল থেকে সরানো হয়েছে।`);
+    toast.info(`Server '${cloudName}' removed from the pool.`);
     const updated = getActiveCloudinaryPool();
     setServerPool(updated);
   };
 
   const handleResetExhaustion = (cloudName: string) => {
     clearAccountExhausted(cloudName);
-    toast.success(`'${cloudName}' এর লিমিট ফ্ল্যাগ রিসেট করা হয়েছে।`);
+    toast.success(`Quota flag reset for '${cloudName}'.`);
     setServerHealthMap((prev) => ({
       ...prev,
       [cloudName]: {
@@ -313,7 +313,7 @@ export default function AdminReels() {
 
   // Delete Reel
   const handleDeleteReel = async (id: string, name: string) => {
-    if (!window.confirm(`আপনি কি নিশ্চিত যে @${name} এর এই রিলসটি পুরোপুরি মুছে ফেলতে চান? এটি মুছে ফেললে তা লাইভ ফিড থেকেও অদৃশ্য হয়ে যাবে।`)) {
+    if (!window.confirm(`Are you sure you want to permanently delete this reel by @${name}? It will also disappear from the live feed.`)) {
       return;
     }
 
@@ -322,14 +322,14 @@ export default function AdminReels() {
       const { error } = await supabase.from("gallery_photos").delete().eq("id", id);
       if (error) throw error;
 
-      toast.success("রিলসটি সফলভাবে মুছে ফেলা হয়েছে! 🗑️");
+      toast.success("Reel deleted successfully! 🗑️");
       setReels((prev) => prev.filter((r) => r.id !== id));
       if (previewReel?.id === id) {
         setPreviewReel(null);
       }
     } catch (err: any) {
       console.error("Delete reel failed:", err);
-      toast.error("রিলস মোছা সম্ভব হয়নি: " + err.message);
+      toast.error("Failed to delete reel: " + err.message);
     } finally {
       setDeletingId(null);
     }
@@ -379,13 +379,13 @@ export default function AdminReels() {
           </div>
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-              রিলস মডারেশন ও কন্ট্রোল
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 font-sans font-semibold">
-                লাইভ
+              Reels Moderation & Control
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 font-body font-semibold">
+                Live
               </span>
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-              ব্যাচমেটদের আপলোড করা রিলস পর্যবেক্ষণ, প্রিভিউ ও যেকোনো অপ্রীতিকর কনটেন্ট এক ক্লিকে ডিলিট করার ব্যবস্থা।
+              Monitor, preview, and remove batchmate-uploaded reels with one click.
             </p>
           </div>
         </div>
@@ -399,7 +399,7 @@ export default function AdminReels() {
             className="rounded-full gap-1.5 text-xs"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-            রিফ্রেশ
+            Refresh
           </Button>
 
           <Button
@@ -409,7 +409,7 @@ export default function AdminReels() {
           >
             <a href="/stream" target="_blank" rel="noreferrer">
               <ExternalLink className="w-3.5 h-3.5" />
-              লাইভ ফিড দেখো
+              View Live Feed
             </a>
           </Button>
         </div>
@@ -419,7 +419,7 @@ export default function AdminReels() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
         <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center justify-between">
           <div>
-            <span className="text-xs text-muted-foreground font-medium block">মোট রিলস</span>
+            <span className="text-xs text-muted-foreground font-medium block">Total Reels</span>
             <span className="text-2xl font-bold font-display text-foreground mt-0.5 block">
               {reels.length}
             </span>
@@ -431,7 +431,7 @@ export default function AdminReels() {
 
         <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center justify-between">
           <div>
-            <span className="text-xs text-muted-foreground font-medium block">মোট ক্রিয়েটর</span>
+            <span className="text-xs text-muted-foreground font-medium block">Total Creators</span>
             <span className="text-2xl font-bold font-display text-foreground mt-0.5 block">
               {totalCreators}
             </span>
@@ -443,7 +443,7 @@ export default function AdminReels() {
 
         <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center justify-between">
           <div>
-            <span className="text-xs text-muted-foreground font-medium block">ফায়ার রিঅ্যাকশন</span>
+            <span className="text-xs text-muted-foreground font-medium block">Fire Reactions</span>
             <span className="text-2xl font-bold font-display text-amber-500 mt-0.5 block flex items-center gap-1">
               {totalFireCount} <Flame className="w-4 h-4 fill-amber-500" />
             </span>
@@ -455,15 +455,15 @@ export default function AdminReels() {
 
         <div className="p-4 rounded-2xl bg-card border border-border shadow-sm flex items-center justify-between">
           <div>
-            <span className="text-xs text-muted-foreground font-medium block">সার্ভার পুল হেলথ</span>
+            <span className="text-xs text-muted-foreground font-medium block">Server Pool Health</span>
             <span className={`text-base sm:text-lg font-bold font-display mt-0.5 block flex items-center gap-1.5 ${
               hasExhaustedServers ? "text-rose-500" : "text-emerald-500"
             }`}>
               <span className={`w-2 h-2 rounded-full ${hasExhaustedServers ? "bg-rose-500 animate-ping" : "bg-emerald-500 animate-pulse"}`} />
-              {healthyServersCount}/{serverPool.length} সচল
+              {healthyServersCount}/{serverPool.length} Active
             </span>
             <span className="text-[10px] text-muted-foreground block font-mono">
-              {serverPool.length * 25} GB মোট পুল
+              {serverPool.length * 25} GB total pool
             </span>
           </div>
           <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
@@ -486,7 +486,7 @@ export default function AdminReels() {
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-extrabold text-white tracking-wide">
-                    ⚠️ জরুরি নোটিফিকেশন: রিলস সার্ভারের লিমিট শেষ হয়ে আসছে!
+                    ⚠️ Urgent: Reels Server Quota Running Low!
                   </h3>
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-500 text-white font-bold font-mono uppercase tracking-wider animate-pulse">
                     Action Required
@@ -495,11 +495,11 @@ export default function AdminReels() {
                 <p className="text-xs text-zinc-300 mt-1 max-w-2xl leading-relaxed">
                   {hasExhaustedServers ? (
                     <>
-                      সার্ভার <strong className="text-rose-400 font-mono">[{exhaustedServerNames.join(", ")}]</strong>-এর ক্লাউডিনারি ফ্রি কোটা/ক্রেডিট লিমিট শেষ হয়ে গেছে বা সংযোগ বিচ্ছিন্ন! সাধারণ ব্যবহারকারীদের নিরবচ্ছিন্ন রিলস আপলোড চালু রাখতে অবিলম্বে আরও সার্ভার কানেক্ট করুন।
+                      Server <strong className="text-rose-400 font-mono">[{exhaustedServerNames.join(", ")}]</strong> has exhausted its free Cloudinary quota or lost connection! Connect additional servers immediately to keep reel uploads uninterrupted.
                     </>
                   ) : (
                     <>
-                      পুলে সক্রিয় সার্ভার কমে মাত্র <strong className="text-amber-400 font-mono">{healthyServersCount}</strong> টি রয়েছে! যেকোনো সময় আপলোড ব্যাহত হতে পারে। অবিলম্বে নতুন সার্ভার যুক্ত করুন।
+                      Only <strong className="text-amber-400 font-mono">{healthyServersCount}</strong> active server(s) remain in the pool! Uploads may be interrupted soon. Add a new server immediately.
                     </>
                   )}
                 </p>
@@ -513,7 +513,7 @@ export default function AdminReels() {
                 className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-xs rounded-full px-5 h-9 shadow-lg shadow-rose-600/30 gap-1.5 active:scale-95 transition-all"
               >
                 <Plus className="w-4 h-4" />
-                <span>+ আরও সার্ভার কানেক্ট করো</span>
+                <span>Connect More Servers</span>
               </Button>
               <Button
                 variant="outline"
@@ -523,7 +523,7 @@ export default function AdminReels() {
                 className="border-white/20 hover:bg-white/10 text-zinc-200 rounded-full text-xs h-9"
               >
                 <RefreshCw className={`w-3.5 h-3.5 mr-1 ${isPingingAll ? "animate-spin" : ""}`} />
-                রিচেক
+                Recheck
               </Button>
             </div>
           </div>
@@ -540,19 +540,19 @@ export default function AdminReels() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-foreground">
-                  ক্লাউডিনারি রিলস সার্ভার পুল ও ব্যান্ডউইথ হেলথ
+                <h2 className="text-base sm:text-lg font-bold font-display text-foreground">
+                  Cloudinary Server Pool & Bandwidth Health
                 </h2>
                 <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold border ${
                   hasExhaustedServers
                     ? "bg-rose-500/10 text-rose-500 border-rose-500/20"
                     : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
                 }`}>
-                  {healthyServersCount}/{serverPool.length} সচল ({Math.round((healthyServersCount / Math.max(1, serverPool.length)) * 100)}%)
+                  {healthyServersCount}/{serverPool.length} Active ({Math.round((healthyServersCount / Math.max(1, serverPool.length)) * 100)}%)
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">
-                লোড-ব্যালেন্সিং ক্লাউডিনারি সার্ভারগুলোর রিয়েল-টাইম কোটা, রেসপন্স টাইম ও ভিডিও লোড পর্যবেক্ষণ।
+                Real-time quota, response latency, and video load monitoring across load-balanced Cloudinary servers.
               </p>
             </div>
           </div>
@@ -564,10 +564,10 @@ export default function AdminReels() {
               onClick={() => runDiagnosticPing(false)}
               disabled={isPingingAll}
               className="rounded-full gap-1.5 text-xs h-8"
-              title="সকল ক্লাউডিনারি সার্ভারের লাইভ হেলথ চেক করুন"
+              title="Run live health check on all Cloudinary servers"
             >
               <Activity className={`w-3.5 h-3.5 text-cyan-500 ${isPingingAll ? "animate-spin" : ""}`} />
-              <span>{isPingingAll ? "যাচাই হচ্ছে..." : "ডায়াগনস্টিক টেস্ট (Ping All)"}</span>
+              <span>{isPingingAll ? "Checking..." : "Diagnostic Test (Ping All)"}</span>
             </Button>
 
             <Button
@@ -581,7 +581,7 @@ export default function AdminReels() {
               className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full gap-1.5 text-xs font-semibold h-8 shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>+ নতুন সার্ভার কানেক্ট করো</span>
+              <span>Connect New Server</span>
             </Button>
           </div>
         </div>
@@ -633,32 +633,32 @@ export default function AdminReels() {
                     {isChecking ? (
                       <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-500 border border-cyan-500/20 flex items-center gap-1">
                         <Loader2 className="w-2.5 h-2.5 animate-spin" />
-                        চেক হচ্ছে
+                        Checking
                       </span>
                     ) : isEx ? (
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-500 border border-rose-500/40 flex items-center gap-1 animate-pulse">
                         <XCircle className="w-2.5 h-2.5" />
-                        লিমিট শেষ
+                        Quota Exceeded
                       </span>
                     ) : isDegraded ? (
                       <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-500 border border-amber-500/30 flex items-center gap-1">
                         <AlertTriangle className="w-2.5 h-2.5" />
-                        সংযোগ সমস্যা
+                        Connection Issue
                       </span>
                     ) : (
                       <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        সচল {health?.latencyMs ? `(${health.latencyMs}ms)` : ""}
+                        Active {health?.latencyMs ? `(${health.latencyMs}ms)` : ""}
                       </span>
                     )}
                   </div>
 
                   <div className="text-[11px] text-muted-foreground space-y-0.5">
                     <p className="truncate font-mono">
-                      প্রিসেট: <span className="text-foreground">{account.uploadPreset}</span>
+                      Preset: <span className="text-foreground">{account.uploadPreset}</span>
                     </p>
                     <p className="text-xs font-semibold text-foreground">
-                      {accountReelsCount}টি রিলস হোস্টেড (~{estMbUsed} MB)
+                      {accountReelsCount} reels hosted (~{estMbUsed} MB)
                     </p>
                     {health?.errorMessage && (
                       <p className="text-[10px] text-rose-500 font-medium truncate" title={health.errorMessage}>
@@ -670,8 +670,8 @@ export default function AdminReels() {
                   {/* Quota Usage Bar */}
                   <div className="mt-2.5 space-y-1">
                     <div className="flex justify-between text-[10px] text-muted-foreground">
-                      <span>ব্যবহৃত কোটা</span>
-                      <span className="font-mono">{quotaPercent}% / ২৫ GB</span>
+                      <span>Quota Used</span>
+                      <span className="font-mono">{quotaPercent}% / 25 GB</span>
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-muted overflow-hidden">
                       <div
@@ -699,16 +699,16 @@ export default function AdminReels() {
                       const res = await pingCloudinaryAccount(account);
                       setServerHealthMap((prev) => ({ ...prev, [account.cloudName]: res }));
                       if (res.status === "healthy") {
-                        toast.success(`${account.cloudName} সার্ভার সম্পূর্ণ সচল! (${res.latencyMs}ms)`);
+                        toast.success(`${account.cloudName} is healthy! (${res.latencyMs}ms)`);
                       } else {
-                        toast.error(`${account.cloudName}: ${res.errorMessage || "ত্রুটি পাওয়া গেছে"}`);
+                        toast.error(`${account.cloudName}: ${res.errorMessage || "Error detected"}`);
                       }
                     }}
                     disabled={isChecking}
                     className="text-xs text-primary hover:underline flex items-center gap-1 font-medium"
                   >
                     <Wifi className="w-3 h-3" />
-                    পিং টেস্ট
+                    Ping Test
                   </button>
 
                   <div className="flex items-center gap-2">
@@ -716,18 +716,18 @@ export default function AdminReels() {
                       <button
                         onClick={() => handleResetExhaustion(account.cloudName)}
                         className="text-[10px] text-amber-500 hover:underline"
-                        title="কোটা লিমিট সতর্কবার্তা রিসেট করুন"
+                        title="Reset quota limit warning"
                       >
-                        রিসেট
+                        Reset
                       </button>
                     )}
                     {isCustom && (
                       <button
                         onClick={() => handleRemoveServer(account.cloudName)}
                         className="text-[10px] text-rose-500 hover:underline"
-                        title="এই সার্ভারটি পুল থেকে মুছুন"
+                        title="Remove this server from the pool"
                       >
-                        মুছুন
+                        Remove
                       </button>
                     )}
                   </div>
@@ -743,7 +743,7 @@ export default function AdminReels() {
         <div className="relative flex-1">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="ক্রিয়েটরের নাম, বিভাগ বা ক্যাপশন দিয়ে সার্চ করো..."
+            placeholder="Search by creator name, department, or caption..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 rounded-xl bg-muted/40 border-border text-xs h-9"
@@ -755,7 +755,7 @@ export default function AdminReels() {
           onChange={(e) => setSelectedDept(e.target.value)}
           className="h-9 px-3 text-xs rounded-xl bg-muted/40 border border-border text-foreground font-medium focus:outline-none focus:ring-1 focus:ring-primary"
         >
-          <option value="all">সব ডিপার্টমেন্ট ({reels.length})</option>
+          <option value="all">All Departments ({reels.length})</option>
           {departments.map((dept) => (
             <option key={dept} value={dept}>
               {dept}
@@ -768,14 +768,14 @@ export default function AdminReels() {
       {loading ? (
         <div className="flex flex-col items-center justify-center py-20 gap-3 text-muted-foreground">
           <Loader2 className="w-8 h-8 animate-spin text-primary" />
-          <span className="text-xs font-mono">রিলস ডেটাবেস লোড হচ্ছে...</span>
+          <span className="text-xs font-mono">Loading reels database...</span>
         </div>
       ) : filteredReels.length === 0 ? (
         <div className="text-center py-16 bg-card border border-border rounded-2xl p-6">
           <Film className="w-10 h-10 mx-auto text-muted-foreground/60 mb-2" />
-          <h3 className="text-base font-bold text-foreground">কোনো রিলস পাওয়া যায়নি</h3>
+          <h3 className="text-base font-bold text-foreground">No reels found</h3>
           <p className="text-xs text-muted-foreground mt-1">
-            সার্চ ফিল্টার রিসেট করে আবার চেষ্টা করুন।
+            Reset your search filters and try again.
           </p>
         </div>
       ) : (
@@ -824,7 +824,7 @@ export default function AdminReels() {
                 <button
                   onClick={() => setPreviewReel(reel)}
                   className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/10 transition-colors group/play"
-                  title="সম্পূর্ণ রিলস প্রিভিউ করো"
+                  title="Preview full reel"
                 >
                   <div className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover/play:scale-110 active:scale-95 transition-transform shadow-xl">
                     <Play className="w-5 h-5 fill-white ml-0.5" />
@@ -854,12 +854,12 @@ export default function AdminReels() {
                     {reel.caption}
                   </p>
                 ) : (
-                  <p className="text-xs text-muted-foreground italic">ক্যাপশন নেই</p>
+                  <p className="text-xs text-muted-foreground italic">No caption</p>
                 )}
 
                 <div className="flex items-center justify-between pt-2 border-t border-border/50 text-[11px] text-muted-foreground">
                   <span>
-                    {new Date(reel.created_at).toLocaleDateString("bn-BD", {
+                    {new Date(reel.created_at).toLocaleDateString("en-US", {
                       day: "numeric",
                       month: "short",
                       year: "numeric",
@@ -874,7 +874,7 @@ export default function AdminReels() {
                       className="h-7 px-2.5 text-[11px] rounded-lg gap-1"
                     >
                       <Eye className="w-3 h-3" />
-                      প্রিভিউ
+                      Preview
                     </Button>
 
                     <Button
@@ -889,7 +889,7 @@ export default function AdminReels() {
                       ) : (
                         <Trash2 className="w-3 h-3" />
                       )}
-                      ডিলিট
+                      Delete
                     </Button>
                   </div>
                 </div>
@@ -912,22 +912,22 @@ export default function AdminReels() {
       <Dialog open={showAddServerModal} onOpenChange={setShowAddServerModal}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
+            <DialogTitle className="flex items-center gap-2 font-display">
               <Server className="w-5 h-5 text-primary" />
-              নতুন ক্লাউডিনারি সার্ভার কানেক্ট করুন
+              Connect New Cloudinary Server
             </DialogTitle>
             <DialogDescription className="text-xs">
-              ফ্রি ২৫ GB স্টোরেজ যুক্ত করতে আপনার ক্লাউডিনারি অ্যাকাউন্টের Cloud Name এবং Unsigned Upload Preset লিখুন।
+              Enter your Cloudinary account's Cloud Name and Unsigned Upload Preset to add 25 GB of free storage.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-3.5 py-2">
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-foreground">
-                Cloud Name (ক্লাউড নাম) *
+                Cloud Name *
               </label>
               <Input
-                placeholder="যেমন: batchday8"
+                placeholder="e.g. batchday8"
                 value={newCloudName}
                 onChange={(e) => setNewCloudName(e.target.value.trim())}
                 className="text-xs"
@@ -936,10 +936,10 @@ export default function AdminReels() {
 
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-foreground">
-                Upload Preset (আনসাইন্ড প্রিসেট) *
+                Upload Preset (Unsigned) *
               </label>
               <Input
-                placeholder="যেমন: batchday8"
+                placeholder="e.g. batchday8"
                 value={newUploadPreset}
                 onChange={(e) => setNewUploadPreset(e.target.value.trim())}
                 className="text-xs"
@@ -959,12 +959,12 @@ export default function AdminReels() {
                 {isTestingNewServer ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    সংযোগ পরীক্ষা হচ্ছে...
+                    Testing connection...
                   </>
                 ) : (
                   <>
                     <Wifi className="w-3.5 h-3.5 text-cyan-500" />
-                    সংযোগ পরীক্ষা করুন (Test Connection)
+                    Test Connection
                   </>
                 )}
               </Button>
@@ -991,11 +991,11 @@ export default function AdminReels() {
             <div className="p-3 rounded-xl bg-muted/30 border border-border/60 text-[11px] text-muted-foreground space-y-1">
               <span className="font-semibold text-foreground flex items-center gap-1">
                 <Info className="w-3.5 h-3.5 text-primary" />
-                সহজ নির্দেশিকা:
+                Quick Setup Guide:
               </span>
-              <p>১. cloudinary.com-এ গিয়ে একটি নতুন ফ্রি অ্যাকাউন্ট খুলুন (২৫ GB ফ্রি ব্যান্ডউইথ)।</p>
-              <p>২. Settings ➔ Upload ➔ <strong>Add upload preset</strong>-এ ক্লিক করুন।</p>
-              <p>৩. Signing Mode অপশনটি <strong>Unsigned</strong> নির্বাচন করে সেভ করুন।</p>
+              <p>1. Create a new free account on cloudinary.com (25 GB free bandwidth).</p>
+              <p>2. Go to Settings ➔ Upload ➔ click <strong>Add upload preset</strong>.</p>
+              <p>3. Set Signing Mode to <strong>Unsigned</strong> and save.</p>
             </div>
           </div>
 
@@ -1009,7 +1009,7 @@ export default function AdminReels() {
               }}
               className="text-xs"
             >
-              বাতিল
+              Cancel
             </Button>
             <Button
               size="sm"
@@ -1017,7 +1017,7 @@ export default function AdminReels() {
               disabled={!newCloudName || !newUploadPreset}
               className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold px-4"
             >
-              সেভ ও পুলে যুক্ত করো
+              Save & Add to Pool
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -1077,7 +1077,7 @@ function AdminReelPreviewModal({
               className="h-7 px-2.5 rounded-full text-xs gap-1 bg-rose-600 hover:bg-rose-700"
             >
               <Trash2 className="w-3 h-3" />
-              ডিলিট করো
+              Delete
             </Button>
             <button
               onClick={onClose}

@@ -304,9 +304,9 @@ const LudoGame = () => {
           <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse" />
           <div className="text-8xl mb-6 transform hover:rotate-12 transition-transform cursor-pointer drop-shadow-xl">🎲</div>
           <h1 className="text-6xl font-black text-gray-900 mb-4 tracking-tighter">
-            জাবি লুডু <span className="text-primary italic">কিং</span>
+            JU Ludo <span className="text-primary italic">King</span>
           </h1>
-          <p className="text-gray-500 text-xl font-medium">নিচের মোডগুলো থেকে একটি সিলেক্ট করো</p>
+          <p className="text-gray-500 text-xl font-medium">Choose a game mode below</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-6 w-full max-w-lg">
           {showMultiplayerMenu ? (
@@ -343,14 +343,14 @@ const LudoGame = () => {
                 size="lg" 
                 className="flex-1 py-10 text-2xl font-black rounded-[32px] bg-white text-gray-800 border-4 border-gray-100 hover:border-primary hover:bg-primary/5 transition-all shadow-xl"
               >
-                👥 ২ জন খেলোয়াড়
+                👥 2 Players
               </Button>
               <Button 
                 onClick={() => startGame(4)} 
                 size="lg" 
                 className="flex-1 py-10 text-2xl font-black rounded-[32px] bg-white text-gray-800 border-4 border-gray-100 hover:border-primary hover:bg-primary/5 transition-all shadow-xl"
               >
-                👥👥 ৪ জন খেলোয়াড়
+                👥👥 4 Players
               </Button>
               <Button 
                 onClick={() => setShowMultiplayerMenu(true)} 
@@ -365,7 +365,7 @@ const LudoGame = () => {
         
         <div className="max-w-md text-center px-6">
           <p className="text-sm text-gray-400 font-medium leading-relaxed">
-            বন্ধুদের সাথে বা এআই-এর সাথে মজার লুডু লড়াই শুরু করো। একদম প্রফেশনাল গেমপ্লে আর সাউন্ড ইফেক্ট পেতে এখনই যোগ দাও!
+            Jump into a fun Ludo battle with friends or AI — complete with smooth gameplay and sound effects!
           </p>
         </div>
       </div>
@@ -391,14 +391,14 @@ const LudoGame = () => {
       <div className="w-full max-w-4xl px-4 py-4 flex items-center justify-between mt-4">
         <div className="flex items-center gap-3">
           <div className="bg-white shadow-md w-10 h-10 rounded-xl flex items-center justify-center border border-gray-100 text-xl">🎲</div>
-          <h1 className="text-2xl font-black text-gray-800 tracking-tight">জাবি লুডু কিং</h1>
+          <h1 className="text-2xl font-black text-gray-800 tracking-tight">JU Ludo King</h1>
         </div>
         <Button 
           variant="outline" 
           onClick={restartGame}
           className="rounded-full px-6 font-bold text-gray-600 border-gray-200 hover:bg-gray-50 bg-white"
         >
-          গেম রিসেট করো
+          Reset Game
         </Button>
       </div>
 
@@ -443,7 +443,7 @@ const LudoGame = () => {
           {/* Instruction tooltip */}
           {diceRolled && validMoves.length > 0 && !isMoving && (
             <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 animate-bounce flex items-center gap-2 bg-primary/90 text-white px-5 py-2 rounded-full text-sm font-bold shadow-xl border-2 border-white/20 whitespace-nowrap">
-              চলুন, আপনার গুটি চালুন! ✨
+              Go ahead, move your token! ✨
             </div>
           )}
         </div>
@@ -478,7 +478,7 @@ const LudoGame = () => {
         <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm animate-in fade-in p-4">
           <Scorecard 
             gameName="Ludo" 
-            scoreOrStatus={`${winner === 'green' ? 'সবুজ' : winner === 'red' ? 'লাল' : winner === 'yellow' ? 'হলুদ' : 'নীল'} টিম জয়ী!`} 
+            scoreOrStatus={`${winner === 'green' ? 'Green' : winner === 'red' ? 'Red' : winner === 'yellow' ? 'Yellow' : 'Blue'} Team Wins!`} 
             avatarUrl={`https://api.dicebear.com/7.x/avataaars/svg?seed=${winner}Ludo`}
             playerName="Ludo Champion"
           />
@@ -487,7 +487,7 @@ const LudoGame = () => {
             className="mt-8 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-full font-bold shadow-lg text-xl px-8 py-6"
             onClick={restartGame}
           >
-            <RefreshCw className="w-6 h-6 mr-2" /> আবার খেলুন
+            <RefreshCw className="w-6 h-6 mr-2" /> Play Again
           </Button>
         </div>
       )}

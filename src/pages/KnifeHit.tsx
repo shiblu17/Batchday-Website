@@ -1180,7 +1180,7 @@ export default function KnifeHit() {
               to="/game"
               onClick={(e) => e.stopPropagation()}
               className="w-10 h-10 rounded-2xl bg-black/40 hover:bg-black/70 active:scale-95 backdrop-blur-md border border-white/10 text-white/80 hover:text-white shadow-lg flex items-center justify-center transition-all pointer-events-auto"
-              title="গেম জোন"
+              title="Game Zone"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
@@ -1233,11 +1233,11 @@ export default function KnifeHit() {
             <button
               onClick={(e) => e.stopPropagation()}
               className="group flex flex-col items-center justify-center w-11 h-12 rounded-2xl bg-black/45 hover:bg-black/75 active:scale-95 backdrop-blur-md border border-amber-500/40 hover:border-amber-400 text-amber-400 shadow-xl shadow-amber-500/10 transition-all pointer-events-auto"
-              title="লিডারবোর্ড"
+              title="Leaderboard"
             >
               <Trophy className="w-5 h-5 drop-shadow group-hover:scale-110 transition-transform" />
               <span className="text-[8px] font-black text-amber-300 uppercase tracking-tighter leading-none mt-0.5">
-                লিডারবোর্ড
+                Leaderboard
               </span>
             </button>
           </GameLeaderboard>
@@ -1249,7 +1249,7 @@ export default function KnifeHit() {
               toggleSound();
             }}
             className="flex items-center justify-center w-11 h-11 rounded-2xl bg-black/45 hover:bg-black/75 active:scale-95 backdrop-blur-md border border-white/10 text-white shadow-xl transition-all pointer-events-auto"
-            title={isMuted ? "সাউন্ড অন করুন" : "সাউন্ড মিউট করুন"}
+            title={isMuted ? "Unmute sound" : "Mute sound"}
           >
             {isMuted ? (
               <VolumeX className="w-5 h-5 text-red-400" />
@@ -1265,7 +1265,7 @@ export default function KnifeHit() {
               toggleFullscreen();
             }}
             className="flex items-center justify-center w-11 h-11 rounded-2xl bg-black/45 hover:bg-black/75 active:scale-95 backdrop-blur-md border border-white/10 text-slate-300 hover:text-white shadow-xl transition-all pointer-events-auto"
-            title="ফুলস্ক্রিন"
+            title="Fullscreen"
           >
             {isFullscreen ? (
               <Minimize className="w-5 h-5 text-sky-400" />
@@ -1325,7 +1325,7 @@ export default function KnifeHit() {
               {/* Player Profile Badge */}
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300 pointer-events-auto">
                 <span>
-                  প্লেয়ার: <strong className="text-white">{nickname || "Player"}</strong>
+                  Player: <strong className="text-white">{nickname || "Player"}</strong>
                 </span>
                 <button
                   onClick={(e) => {
@@ -1334,7 +1334,7 @@ export default function KnifeHit() {
                   }}
                   className="text-amber-400 hover:text-amber-300 font-bold underline ml-1"
                 >
-                  পরিবর্তন
+                  Change
                 </button>
               </div>
             </motion.div>
@@ -1353,7 +1353,7 @@ export default function KnifeHit() {
                 GAME OVER
               </h2>
               <p className="text-xs text-slate-400 mb-6 font-medium">
-                আগের ছুরির ফাঁকা জায়গায় নিখুঁত নিশানা করো
+                Aim carefully between the knives already in the log
               </p>
 
               <div className="bg-[#161b26] border border-white/10 rounded-2xl p-5 mb-5 shadow-2xl space-y-3">
@@ -1399,7 +1399,7 @@ export default function KnifeHit() {
                     className="w-full py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 text-amber-400 font-bold text-sm shadow flex items-center justify-center gap-2 transition-all"
                   >
                     <Trophy className="w-4 h-4 text-amber-400" />
-                    লিডারবোর্ড দেখুন
+                    View Leaderboard
                   </button>
                 </GameLeaderboard>
               </div>
@@ -1411,7 +1411,7 @@ export default function KnifeHit() {
       {/* Login / Change Profile Modal */}
       {showLoginModal && (
         <GameLoginModal
-          gameTitle="নাইফ হিট (Knife Hit)"
+          gameTitle="Knife Hit"
           onStart={(name) => {
             const finalName = name.trim().substring(0, 40) || "Player";
             setNickname(finalName);

@@ -96,22 +96,18 @@ export const speakBengaliVoice = (text: string) => {
   if (typeof window === 'undefined' || !window.speechSynthesis) return;
 
   try {
-    const bnVoice = getBengaliVoice();
-    if (!bnVoice) {
-      console.warn(`[SpeechSynthesis] No Bengali voice profile found. Speech output skipped to avoid phonetic language mismatch.`);
-      return;
-    }
+    const voices = window.speechSynthesis.getVoices();
+    const enVoice = voices.find((v) => v.lang.toLowerCase().startsWith('en'));
 
     // Cancel any ongoing speech to avoid overlay queuing delays
     window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'bn-BD';
-    utterance.rate = 1.15; // slightly faster for normal human tempo
+    utterance.lang = enVoice?.lang || 'en-US';
+    utterance.rate = 1.1; // slightly faster for natural tempo
     utterance.pitch = 1.0;
-    utterance.voice = bnVoice;
-    
-    console.log(`[SpeechSynthesis] Speaking Bengali with voice: ${bnVoice.name} (${bnVoice.lang})`);
+    if (enVoice) utterance.voice = enVoice;
+
     window.speechSynthesis.speak(utterance);
   } catch (e) {
     console.error('SpeechSynthesis error:', e);

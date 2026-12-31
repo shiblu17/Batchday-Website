@@ -124,8 +124,8 @@ const FloatingParticles = () => {
 const games = [
   {
     path: "/game/knife-hit",
-    title: "নাইফ হিট (Knife Hit)",
-    description: "ঘূর্ণায়মান কাঠে নিখুঁত লক্ষ্যভেদ করো আর আপেল কাটো!",
+    title: "Knife Hit",
+    description: "Nail the spinning log and slice apples for bonus points!",
     icon: Target,
     color: "bg-rose-100 text-rose-600",
     gradient: "from-rose-500 to-red-600",
@@ -135,8 +135,8 @@ const games = [
   },
   {
     path: "/game/fruit-ninja",
-    title: "ফ্রুট নিনজা (Fruit Ninja)",
-    description: "আঙুলের ছোঁয়ায় ফল স্লাইস করো, বোমা এড়িয়ে চলো!",
+    title: "Fruit Ninja",
+    description: "Swipe to slice flying fruit and dodge the bombs!",
     icon: Apple,
     color: "bg-emerald-100 text-emerald-600",
     gradient: "from-lime-500 to-green-600",
@@ -146,8 +146,8 @@ const games = [
   },
   {
     path: "/game/helix-jump",
-    title: "হেলিক্স জাম্প (Helix Jump)",
-    description: "ঘূর্ণায়মান টাওয়ারের ফাঁক গলে নিচে নেমে যাও!",
+    title: "Helix Jump",
+    description: "Drop through the gaps of the spinning helix tower!",
     icon: Orbit,
     color: "bg-purple-100 text-purple-600",
     gradient: "from-purple-600 to-indigo-700",
@@ -157,8 +157,8 @@ const games = [
   },
   {
     path: "/game/block-blast",
-    title: "ব্লক ব্লাস্ট (Block Blast)",
-    description: "৮x৮ নিওন গ্রিডে ব্লক সাজিয়ে কম্বো ব্লাস্ট করো!",
+    title: "Block Blast",
+    description: "Fit blocks on the 8x8 neon grid and trigger combo blasts!",
     icon: LayoutGrid,
     color: "bg-amber-100 text-amber-600",
     gradient: "from-amber-500 to-yellow-600",
@@ -168,8 +168,8 @@ const games = [
   },
   {
     path: "/game/zigzag",
-    title: "জিগজ্যাগ (ZigZag 3D)",
-    description: "দেয়াল ঘেষে ব্যালান্স রাখো, ক্রিস্টাল সংগ্রহ করো!",
+    title: "ZigZag 3D",
+    description: "Stay balanced along the winding path and collect crystals!",
     icon: Navigation,
     color: "bg-teal-100 text-teal-600",
     gradient: "from-teal-500 to-emerald-700",
@@ -179,8 +179,8 @@ const games = [
   },
   {
     path: "/game/stack",
-    title: "স্ট্যাক ৩ডি (Stack 3D)",
-    description: "আসল কেচাপ (Ketchapp) অফিসিয়াল ৩ডি স্ট্যাক ক্লোন! নিখুঁত টাইমিংয়ে ব্লক স্লাইস করে আকাশছোঁয়া টাওয়ার বানাও!",
+    title: "Stack 3D",
+    description: "Classic 3D stack arcade action! Slice blocks with perfect timing to build a sky-high tower!",
     icon: Layers,
     color: "bg-blue-100 text-blue-600",
     gradient: "from-blue-600 to-indigo-700",
@@ -190,8 +190,8 @@ const games = [
   },
   {
     path: "/game/snake",
-    title: "নিওন স্নেক (Neon Snake)",
-    description: "সাইবারপাঙ্ক নিওন গ্রিডে গতি আর খাদ্যের লড়াই!",
+    title: "Neon Snake",
+    description: "Fast-paced cyberpunk snake action on a glowing neon grid!",
     icon: Zap,
     color: "bg-cyan-100 text-cyan-600",
     gradient: "from-cyan-500 to-teal-600",
@@ -201,24 +201,24 @@ const games = [
   },
   {
     path: "/game/color-switch",
-    title: "কালার সুইচ (Color Switch)",
-    description: "একই রঙের অংশ দিয়ে বল পার করে স্টার জেতো!",
+    title: "Color Switch",
+    description: "Match your ball color with the spinning rings to earn stars!",
     icon: Orbit,
     color: "bg-fuchsia-100 text-fuchsia-600",
     gradient: "from-fuchsia-500 to-pink-600",
   },
   {
     path: "/game/brick-breaker",
-    title: "ব্রিক ব্রেকার (Brick Breaker)",
-    description: "পাওয়ার-আপ আর বল দিয়ে সব ইট চূর্ণ করো!",
+    title: "Brick Breaker",
+    description: "Smash every brick with power-ups and bouncy balls!",
     icon: Sparkles,
     color: "bg-amber-100 text-amber-600",
     gradient: "from-amber-500 to-orange-600",
   },
   {
     path: "/game/piano-tiles",
-    title: "পিয়ানো টাইলস (Piano Tiles)",
-    description: "সঙ্গীতের সুরে সুরে কালো টাইলসে দ্রুত ট্যাপ করো!",
+    title: "Piano Tiles",
+    description: "Tap the black tiles fast in rhythm with the music!",
     icon: Music,
     color: "bg-sky-100 text-sky-600",
     gradient: "from-sky-500 to-indigo-600",
@@ -229,7 +229,7 @@ const games = [
   {
     path: "/game/flappy",
     title: "Flappy Student",
-    description: "বাস বাঁচিয়ে বাধা পার হও!",
+    description: "Dodge the campus buses and beat the obstacles!",
     icon: Gamepad2,
     color: "bg-sky-100 text-sky-600",
     gradient: "from-sky-500 to-blue-600",
@@ -239,8 +239,8 @@ const games = [
   },
   {
     path: "/game/29",
-    title: "Twenty-Nine (২৯)",
-    description: "খাঁটি দেশি ২৯ কার্ড গেম!",
+    title: "Twenty-Nine (29)",
+    description: "The classic South Asian 29 card game!",
     icon: Flame,
     color: "bg-red-100 text-red-600",
     gradient: "from-red-500 to-rose-700",
@@ -250,8 +250,8 @@ const games = [
   },
   {
     path: "/game/ludo",
-    title: "জাবি লুডু কিং",
-    description: "সবাই মিলে লুডু খেলো!",
+    title: "JU Ludo King",
+    description: "Play classic Ludo together!",
     icon: Dices,
     color: "bg-violet-100 text-violet-600",
     gradient: "from-violet-500 to-purple-600",
@@ -361,7 +361,7 @@ const GameCard = ({ game, index }: { game: any; index: number }) => {
           
           <div className="flex items-center text-sm font-bold opacity-70 group-hover:opacity-100 transition-opacity">
             <span className={`bg-clip-text text-transparent bg-gradient-to-r ${game.gradient}`}>
-              খেলতে শুরু করো
+              Play Now
             </span>
             <motion.div
               animate={{ x: [0, 5, 0] }}
@@ -389,18 +389,18 @@ export default function GameHub() {
     const fetchGlobalLeaderboard = async () => {
       setLoadingLeaderboard(true);
       const gamesMap: Record<string, string> = {
-        "knife_hit_v1": "নাইফ হিট",
-        "fruit_ninja_v1": "ফ্রুট নিনজা",
-        "helix_jump_v1": "হেলিক্স জাম্প",
-        "block_blast_v1": "ব্লক ব্লাস্ট",
-        "zigzag_v1": "জিগজ্যাগ 3D",
-        "stack_v1": "স্ট্যাক টাওয়ার",
-        "snake_v1": "নিওন স্নেক",
-        "color_switch_v1": "কালার সুইচ",
-        "brick_breaker_v1": "ব্রিক ব্রেকার",
-        "piano_tiles_v1": "পিয়ানো টাইলস",
+        "knife_hit_v1": "Knife Hit",
+        "fruit_ninja_v1": "Fruit Ninja",
+        "helix_jump_v1": "Helix Jump",
+        "block_blast_v1": "Block Blast",
+        "zigzag_v1": "ZigZag 3D",
+        "stack_v1": "Stack Tower",
+        "snake_v1": "Neon Snake",
+        "color_switch_v1": "Color Switch",
+        "brick_breaker_v1": "Brick Breaker",
+        "piano_tiles_v1": "Piano Tiles",
         "flappy_v3": "Flappy Student",
-        "ludo": "জাবি লুডু কিং"
+        "ludo": "JU Ludo King"
       };
       
       // Run all game leaderboard queries concurrently to prevent N+1 lag
@@ -521,18 +521,18 @@ export default function GameHub() {
         <div className="container max-w-5xl mx-auto mb-8 bg-primary/5 border border-primary/20 rounded-xl p-3 flex items-center overflow-hidden relative shadow-sm">
           <div className="flex-shrink-0 flex items-center gap-2 text-primary font-bold text-sm z-10 bg-gradient-to-r from-primary/10 to-transparent pr-4">
             <Activity className="w-4 h-4 animate-pulse" />
-            লাইভ আপডেট:
+            Live Feed:
           </div>
           <div className="flex flex-1 overflow-hidden">
             <div className="flex whitespace-nowrap animate-marquee gap-8 items-center text-sm">
               {recentActivity.map((activity, idx) => (
                 <span key={idx} className="flex items-center gap-1.5">
                   <span className="font-bold">{activity.nickname}</span>
-                  <span className="text-muted-foreground text-xs">মাত্র</span>
+                  <span className="text-muted-foreground text-xs">just scored</span>
                   <span className="font-semibold text-primary">{activity.gameTitle}</span>
-                  <span className="text-muted-foreground text-xs">গেমটিতে</span>
-                  <span className="font-black text-amber-600 bg-amber-100 px-1.5 rounded text-xs">{activity.score}</span>
-                  <span className="text-muted-foreground text-xs">স্কোর করেছে!</span>
+                  <span className="text-muted-foreground text-xs">—</span>
+                  <span className="font-black text-amber-600 bg-amber-100 px-1.5 rounded text-xs font-mono">{activity.score}</span>
+                  <span className="text-muted-foreground text-xs">pts!</span>
                   <span className="text-primary/40 mx-2">•</span>
                 </span>
               ))}
@@ -576,12 +576,12 @@ export default function GameHub() {
           
           <h1 className="font-display text-5xl md:text-6xl font-black mb-6 tracking-tight">
             <span className={`bg-clip-text text-transparent bg-gradient-to-r ${retroMode ? 'from-green-400 to-green-600' : 'from-primary via-purple-500 to-pink-500'}`}>
-              {retroMode ? 'ARCADE MODE' : 'গেম জোন'} 
+              {retroMode ? 'ARCADE MODE' : 'Game Zone'} 
             </span>
             {retroMode ? ' 🕹️' : ' 🎮'}
           </h1>
           <p className="text-muted-foreground text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-            রেজিস্ট্রেশনের ফাকে একটু বিরতি নাও! জাবি ৫২ ব্যাচ ডে-র এই স্পেশাল গেমগুলো খেলে তোমার বেস্ট স্কোর সেট করো।
+            Take a break from registration! Play these special JU 52nd Batch Day games and set your high score.
           </p>
 
           <div className="-mx-4 sm:-mx-8 md:-mx-0 mb-16 relative">
@@ -618,8 +618,8 @@ export default function GameHub() {
               <Trophy className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold font-display">গ্লোবাল লিডারবোর্ড</h2>
-              <p className="text-sm text-muted-foreground">প্রতিটি গেমের শীর্ষ প্লেয়ার</p>
+              <h2 className="text-2xl font-bold font-display">Global Leaderboard</h2>
+              <p className="text-sm text-muted-foreground">Top player for every game</p>
             </div>
           </div>
 
@@ -631,7 +631,7 @@ export default function GameHub() {
             ) : globalScores.length === 0 ? (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-medium flex-col gap-2">
                 <Trophy className="w-12 h-12 text-muted/30" />
-                এখনো কেউ গেম খেলেনি!
+                No one has played yet!
               </div>
             ) : (
               globalScores.map((player, idx) => (

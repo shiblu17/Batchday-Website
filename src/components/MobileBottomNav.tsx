@@ -36,7 +36,7 @@ interface RadialItem {
 const RADIAL_ITEMS: RadialItem[] = [
   {
     to: "/stream",
-    label: "লাইভ স্ট্রিম",
+    label: "Live Stream",
     icon: Video,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-rose-600 font-semibold",
@@ -46,7 +46,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/jersey",
-    label: "ডিজিটাল জার্সি",
+    label: "Digital Jersey",
     icon: Shirt,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-emerald-700 font-semibold",
@@ -55,7 +55,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/memories",
-    label: "ভাইবস ও স্মৃতি",
+    label: "Vibes & Memories",
     icon: Compass,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-teal-700 font-semibold",
@@ -64,7 +64,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/time-capsule",
-    label: "টাইম ক্যাপসুল",
+    label: "Time Capsule",
     icon: Hourglass,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-amber-700 font-semibold",
@@ -73,7 +73,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/stage-pulse",
-    label: "লাইভ পালস",
+    label: "Live Pulse",
     icon: Zap,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-rose-600 font-semibold",
@@ -83,7 +83,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/leaderboard",
-    label: "লিডারবোর্ড",
+    label: "Leaderboard",
     icon: Trophy,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-amber-600 font-semibold",
@@ -92,7 +92,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/status",
-    label: "স্ট্যাটাস ও পাস",
+    label: "Status & Pass",
     icon: UserCheck,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-indigo-700 font-semibold",
@@ -101,7 +101,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/gallery",
-    label: "গ্যালারি",
+    label: "Gallery",
     icon: ImageIcon,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-pink-700 font-semibold",
@@ -110,7 +110,7 @@ const RADIAL_ITEMS: RadialItem[] = [
   },
   {
     to: "/register",
-    label: "রেজিস্ট্রেশন",
+    label: "Register",
     icon: Sparkles,
     lightBg: "bg-card hover:bg-muted/80 border border-border/80 shadow-sm",
     lightText: "text-primary font-semibold",
@@ -213,8 +213,8 @@ export default function MobileBottomNav() {
     }
     setIsOpen(false);
     toast({
-      title: "JU 52 অ্যাপ ডাউনলোড শুরু হয়েছে! 📥",
-      description: "ডাউনলোড শেষ হলে নোটিফিকেশন থেকে JU-52.apk ফাইলে ট্যাপ করে Install চাপুন।",
+      title: "JU 52 App download started! 📥",
+      description: "Once downloaded, tap JU-52.apk in your notifications and press Install.",
     });
   }, [isInAppBrowser]);
 
@@ -228,8 +228,8 @@ export default function MobileBottomNav() {
 
     if (isRunningStandalone) {
       toast({
-        title: "ইতিমধ্যে ইনস্টল করা আছে! ✨",
-        description: "আপনি এখন সরাসরি JU 52 অ্যাপ থেকেই এটি ব্যবহার করছেন।",
+        title: "Already installed! ✨",
+        description: "You are already using the JU 52 app directly.",
       });
       return;
     }
@@ -254,8 +254,8 @@ export default function MobileBottomNav() {
         const { outcome } = await promptEvent.userChoice;
         if (outcome === "accepted") {
           toast({
-            title: "ইনস্টল সম্পন্ন হচ্ছে! 🎉",
-            description: "JU 52 অ্যাপটি আপনার ডিভাইসে যুক্ত হয়ে গেছে।",
+            title: "Installing! 🎉",
+            description: "The JU 52 app has been added to your device.",
           });
           setDeferredPrompt(null);
           window.__deferredPwaPrompt = null;
@@ -328,7 +328,7 @@ export default function MobileBottomNav() {
     <>
       {/* ===== BOTTOM NAVIGATION BAR ===== */}
       <nav
-        aria-label="মোবাইল নেভিগেশন মেনু"
+        aria-label="Mobile navigation menu"
         className="md:hidden fixed left-0 right-0 bottom-0 z-50 pointer-events-auto select-none"
         style={{
           filter: "drop-shadow(0 -4px 16px rgba(0, 0, 0, 0.14))",
@@ -346,7 +346,7 @@ export default function MobileBottomNav() {
             mask: "radial-gradient(circle 46px at 50% 0px, transparent 96%, #000 100%)",
           }}
         >
-          {/* 1. হোম */}
+          {/* 1. Home */}
           <Link
             to="/"
             aria-current={isHome ? "page" : undefined}
@@ -357,10 +357,10 @@ export default function MobileBottomNav() {
             }`}
           >
             <Home className="w-5 h-5 transition-transform active:scale-90" />
-            <span className="text-[11px] leading-tight font-display">হোম</span>
+            <span className="text-[11px] leading-tight font-display">Home</span>
           </Link>
 
-          {/* 2. লাইভ স্ট্রিম */}
+          {/* 2. Live Stream */}
           <Link
             to="/stream"
             aria-current={isStream ? "page" : undefined}
@@ -371,13 +371,13 @@ export default function MobileBottomNav() {
             }`}
           >
             <Video className="w-5 h-5 transition-transform active:scale-90" />
-            <span className="text-[11px] leading-tight font-display">স্ট্রিম</span>
+            <span className="text-[11px] leading-tight font-display">Stream</span>
           </Link>
 
           {/* 3. Center Slot (Reserved for Notch) */}
           <div aria-hidden="true" className="w-[88px]" />
 
-          {/* 4. কনফেশন */}
+          {/* 4. Confessions */}
           <Link
             to="/confessions"
             aria-current={isConfession ? "page" : undefined}
@@ -388,10 +388,10 @@ export default function MobileBottomNav() {
             }`}
           >
             <MessageCircleHeart className="w-5 h-5 transition-transform active:scale-90" />
-            <span className="text-[11px] leading-tight font-display">কনফেশন</span>
+            <span className="text-[11px] leading-tight font-display">Confessions</span>
           </Link>
 
-          {/* 5. গেম জোন */}
+          {/* 5. Game Zone */}
           <Link
             to="/game"
             aria-current={isGame ? "page" : undefined}
@@ -402,7 +402,7 @@ export default function MobileBottomNav() {
             }`}
           >
             <Gamepad2 className="w-5 h-5 transition-transform active:scale-90" />
-            <span className="text-[11px] leading-tight font-display">গেম জোন</span>
+            <span className="text-[11px] leading-tight font-display">Games</span>
           </Link>
         </div>
 
@@ -414,7 +414,7 @@ export default function MobileBottomNav() {
           <motion.button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "মেনু বন্ধ করুন" : "সব ফিচার মেনু খুলুন"}
+            aria-label={isOpen ? "Close menu" : "Open all features menu"}
             aria-expanded={isOpen}
             whileTap={{ scale: 0.92 }}
             className={`relative flex items-center justify-center w-16 h-16 rounded-full border-[5px] border-background dark:border-[#0f0f17] shadow-xl text-white transition-all cursor-pointer ${
@@ -460,15 +460,15 @@ export default function MobileBottomNav() {
               className="font-display font-extrabold text-amber-300 hover:text-amber-200 active:scale-95 transition-transform flex items-center gap-1.5 cursor-pointer"
             >
               <Smartphone className="w-3.5 h-3.5 text-amber-400" />
-              <span>{isIOS ? "JU 52 অ্যাপ ইনস্টল করুন" : "JU 52 অ্যাপ ডাউনলোড করুন"}</span>
+              <span>{isIOS ? "Install JU 52 App" : "Download JU 52 App"}</span>
               <Download className="w-3 h-3 text-amber-400" />
             </button>
             <button
               type="button"
               onClick={() => setIsFloatingDismissed(true)}
               className="text-white/60 hover:text-white p-1 rounded-full cursor-pointer ml-0.5 transition-colors"
-              aria-label="বিজ্ঞপ্তি বন্ধ করুন"
-              title="বন্ধ করুন"
+              aria-label="Dismiss notification"
+              title="Close"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -482,7 +482,7 @@ export default function MobileBottomNav() {
           className="md:hidden fixed inset-0 z-[100] flex flex-col items-center justify-center select-none px-4"
           role="dialog"
           aria-modal="true"
-          aria-label="সকল ফিচার ও শর্টকাট মেনু"
+          aria-label="All features and shortcuts menu"
         >
           {/* Backdrop Blur - tap to close */}
           <div
@@ -570,7 +570,7 @@ export default function MobileBottomNav() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className="relative z-20 flex flex-col items-center justify-center w-16 h-16 rounded-full bg-primary text-white shadow-xl shadow-primary/40 cursor-pointer border-2 border-white/20 active:scale-90 hover:bg-primary/90 transition-all"
-                aria-label="মেনু বন্ধ করুন"
+                aria-label="Close menu"
               >
                 <X className="w-6 h-6 stroke-[2.5]" />
                 <span className="text-[9px] font-bold tracking-wider uppercase font-display mt-0.5">
@@ -593,13 +593,13 @@ export default function MobileBottomNav() {
                   className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-stone-950 font-display font-extrabold text-xs shadow-lg shadow-amber-500/25 border border-white/40 active:scale-95 transition-all cursor-pointer"
                 >
                   <Smartphone className="w-4 h-4 text-stone-900" />
-                  <span>{isIOS ? "JU 52 অ্যাপ ফোনে ইনস্টল করুন" : "JU 52 অ্যাপ ডাউনলোড করুন (APK)"}</span>
+                  <span>{isIOS ? "Install JU 52 App on iPhone" : "Download JU 52 App (APK)"}</span>
                   <Download className="w-3.5 h-3.5 text-stone-900" />
                 </button>
                 <span className="text-[11px] text-white/75 font-medium">
                   {isIOS
-                    ? "প্লে-স্টোর ছাড়াই সরাসরি হোমস্ক্রিনে সেভ হবে"
-                    : "ক্লিক করলেই সরাসরি ফোনে অ্যাপ ডাউনলোড শুরু হবে"}
+                    ? "Save directly to your home screen — no App Store needed"
+                    : "Tap to start downloading the app directly to your phone"}
                 </span>
               </motion.div>
             )}
@@ -622,20 +622,20 @@ export default function MobileBottomNav() {
             </div>
 
             <h3 className="font-display font-bold text-lg text-foreground mb-1">
-              আইফোনে JU 52 অ্যাপ ইনস্টল করুন
+              Install JU 52 App on iPhone
             </h3>
             <p className="text-xs text-muted-foreground mb-4">
-              কোনো অ্যাপ স্টোর ছাড়াই মাত্র ২ ক্লিকে হোমস্ক্রিনে সেভ করুন
+              Save to your home screen in 2 quick taps — no App Store required
             </p>
 
             <div className="space-y-3 text-left bg-muted/60 rounded-2xl p-4 text-xs font-medium text-foreground mb-4">
               <div className="flex items-center gap-3">
-                <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0">১</span>
-                <span>Safari ব্রাউজারের নিচে <strong>Share (শেয়ার)</strong> আইকনে চাপ দিন</span>
+                <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0">1</span>
+                <span>Tap the <strong>Share</strong> icon at the bottom of Safari</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0">২</span>
-                <span>মেনু থেকে <strong>"Add to Home Screen" (+)</strong> এ ট্যাপ করুন</span>
+                <span className="w-6 h-6 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0">2</span>
+                <span>Select <strong>"Add to Home Screen" (+)</strong> from the menu</span>
               </div>
             </div>
 
@@ -643,7 +643,7 @@ export default function MobileBottomNav() {
               onClick={() => setShowIOSModal(false)}
               className="w-full py-2.5 rounded-xl bg-primary text-white font-bold text-xs cursor-pointer hover:bg-primary/90 transition-all shadow-md"
             >
-              ঠিক আছে ✕
+              Got it ✕
             </button>
           </div>
         </div>

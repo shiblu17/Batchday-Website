@@ -79,7 +79,7 @@ const LoadingFallback = () => (
            <span className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">52nd Batch Day</span>
          </div>
          <div className="flex items-center gap-2 bg-muted/60 px-5 py-2 rounded-full border border-border/50">
-           <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">লোড হচ্ছে</span>
+           <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Loading</span>
            <span className="flex items-center gap-1 pt-1">
              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:-0.3s]"></span>
              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:-0.15s]"></span>

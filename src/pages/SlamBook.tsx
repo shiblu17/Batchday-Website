@@ -23,14 +23,14 @@ interface SlamEntry {
 }
 
 const BADGES = [
-  { label: "চা পার্টনার", emoji: "☕" },
-  { label: "চিরদিনের দোস্ত", emoji: "❤️" },
-  { label: "নোট সাপ্লায়ার", emoji: "📚" },
-  { label: "রাতজাগা আড্ডাবাজ", emoji: "🌙" },
-  { label: "ক্যাম্পাস রকস্টার", emoji: "🎸" },
-  { label: "চিরন্তন ঘুমকাতুরে", emoji: "😴" },
-  { label: "বটতলার ভোজনরসিক", emoji: "🍽️" },
-  { label: "আগামীর বিসিএস বস", emoji: "💼" },
+  { label: "Tea Buddy", emoji: "☕" },
+  { label: "Forever Friend", emoji: "❤️" },
+  { label: "Note Supplier", emoji: "📚" },
+  { label: "Night Owl", emoji: "🌙" },
+  { label: "Campus Rockstar", emoji: "🎸" },
+  { label: "Forever Sleepy", emoji: "😴" },
+  { label: "Bottola Foodie", emoji: "🍽️" },
+  { label: "Future BCS Boss", emoji: "💼" },
 ];
 
 const LOCAL_STORAGE_KEY = "ju52_slambook_entries";
@@ -67,7 +67,7 @@ export default function SlamBook() {
       } else {
         setSelectedStudent({
           name: decodedName.toUpperCase(),
-          dept: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+          dept: "Jahangirnagar University",
           hall: "JU-52",
         });
       }
@@ -100,7 +100,7 @@ export default function SlamBook() {
             author_name: row.author_name,
             author_dept: row.author_dept,
             nickname: row.nickname || "",
-            badge: row.badge || "চিরদিনের দোস্ত",
+            badge: row.badge || "Forever Friend",
             memory: row.memory || "",
             wish: row.wish || "",
             created_at: row.created_at,
@@ -191,7 +191,7 @@ export default function SlamBook() {
       // Allow custom name
       setSelectedStudent({
         name: searchRoll.trim().toUpperCase(),
-        dept: "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+        dept: "Jahangirnagar University",
         hall: "JU-52",
       });
     }
@@ -200,7 +200,7 @@ export default function SlamBook() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedStudent || !authorName.trim() || !wish.trim()) {
-      toast({ title: "নাম এবং চিরকুট বার্তা দেওয়া আবশ্যক", variant: "destructive" });
+      toast({ title: "Name and note message are required", variant: "destructive" });
       return;
     }
 
@@ -250,8 +250,8 @@ export default function SlamBook() {
     setIsSubmitting(false);
 
     toast({
-      title: "🎉 চিরকুট ডায়েরিতে যুক্ত হয়েছে!",
-      description: "তোমার বার্তাটি সফলভাবে সংরক্ষিত হয়েছে।",
+      title: "🎉 Note added to diary!",
+      description: "Your message has been saved successfully.",
     });
 
     // Reset form
@@ -262,8 +262,8 @@ export default function SlamBook() {
     setWish("");
 
     toast({
-      title: "চিরকুট জমা দেওয়া হয়েছে! 💌",
-      description: "বন্ধুর স্ল্যাম বুকে আপনার স্মৃতি চিরস্থায়ী হয়ে রইল।",
+      title: "Note submitted! 💌",
+      description: "Your memory is now preserved in your friend's slam book.",
     });
   };
 
@@ -275,9 +275,9 @@ export default function SlamBook() {
       link.download = `${selectedStudent?.name || "JU52"}_SlamBook_Memories.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
-      toast({ title: "স্ল্যাম বুক মেমোরি কার্ড সেভ হয়েছে! 🎉" });
+      toast({ title: "Slam book memory card saved! 🎉" });
     } catch {
-      toast({ title: "ডাউনলোড ব্যর্থ হয়েছে", variant: "destructive" });
+      toast({ title: "Download failed", variant: "destructive" });
     }
   };
 
@@ -288,13 +288,13 @@ export default function SlamBook() {
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-semibold">
             <BookOpen className="w-4 h-4" />
-            JU-52 ডিজিটাল ফ্রেন্ডশিপ ডায়েরি
+            JU-52 Digital Friendship Diary
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-foreground">
-            ফ্রেন্ডশিপ স্ল্যাম বুক ও চিরকুট
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-foreground">
+            Friendship Slam Book & Notes
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-            ক্যাম্পাসের শেষ মুহূর্তের চিরকুট আর না-বলা কথাগুলো লিখে রাখো বন্ধুদের ডায়রিতে। আজীবনের জন্য থেকে যাবে এই বন্ধন।
+          <p className="font-body text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
+            Write your last-day notes and unspoken words in your friends' diaries. A bond that stays forever.
           </p>
         </div>
 
@@ -307,20 +307,20 @@ export default function SlamBook() {
                 <Input
                   value={searchRoll}
                   onChange={(e) => setSearchRoll(e.target.value)}
-                  placeholder="বন্ধুর নাম বা বিভাগ দিয়ে খুঁজুন..."
+                  placeholder="Search by friend's name or department..."
                   className="pl-10"
                 />
               </div>
-              <Button type="submit" className="gap-2">
+              <Button type="submit" className="gap-2 font-display">
                 <Search className="w-4 h-4" />
-                ডায়েরি খুলুন
+                Open Diary
               </Button>
             </form>
 
             {/* Quick Suggestions from voter sample */}
             {!selectedStudent && (
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="text-xs text-muted-foreground">উদাহরণ:</span>
+                <span className="text-xs text-muted-foreground">Examples:</span>
                 {votersData.slice(0, 5).map((v, i) => (
                   <button
                     key={i}
@@ -344,9 +344,9 @@ export default function SlamBook() {
             <div className="lg:col-span-5 space-y-6">
               <Card className="border border-primary/20 shadow-xl bg-card">
                 <CardHeader>
-                  <CardTitle className="text-lg flex items-center gap-2">
+                  <CardTitle className="font-display text-lg flex items-center gap-2">
                     <PenLine className="w-5 h-5 text-primary" />
-                    {selectedStudent.name}-এর জন্য চিরকুট লিখুন
+                    Write a note for {selectedStudent.name}
                   </CardTitle>
                   <CardDescription>
                     {selectedStudent.dept} • {selectedStudent.hall}
@@ -356,35 +356,35 @@ export default function SlamBook() {
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold">আপনার নাম *</label>
+                        <label className="text-xs font-semibold">Your Name *</label>
                         <Input
                           value={authorName}
                           onChange={(e) => setAuthorName(e.target.value)}
-                          placeholder="আপনার নাম"
+                          placeholder="Your name"
                           required
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold">আপনার বিভাগ</label>
+                        <label className="text-xs font-semibold">Your Department</label>
                         <Input
                           value={authorDept}
                           onChange={(e) => setAuthorDept(e.target.value)}
-                          placeholder="বিভাগের নাম"
+                          placeholder="Department name"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold">তাকে যে গোপন নামে ডাকতেন (ডাকনাম)</label>
+                      <label className="text-xs font-semibold">Secret Nickname You Called Them</label>
                       <Input
                         value={nickname}
                         onChange={(e) => setNickname(e.target.value)}
-                        placeholder="যেমন: ফিলোসফার, চা-খোর..."
+                        placeholder="e.g. Philosopher, Tea Addict..."
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold">স্পেশাল ফ্রেন্ডশিপ ব্যাজ</label>
+                      <label className="text-xs font-semibold">Special Friendship Badge</label>
                       <div className="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto p-1 border rounded-lg bg-muted/20">
                         {BADGES.map((b) => (
                           <button
@@ -405,28 +405,28 @@ export default function SlamBook() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold">তার সাথে সেরা ক্যাম্পাসের স্মৃতি</label>
+                      <label className="text-xs font-semibold">Best Campus Memory Together</label>
                       <Input
                         value={memory}
                         onChange={(e) => setMemory(e.target.value)}
-                        placeholder="বটতলার আড্ডা, কনসার্ট বা বৃষ্টির কোনো মুহূর্ত..."
+                        placeholder="Bottola hangout, concert night, or a rainy day..."
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold">চিরকুট / শেষ কথা *</label>
+                      <label className="text-xs font-semibold">Note / Final Words *</label>
                       <Textarea
                         value={wish}
                         onChange={(e) => setWish(e.target.value)}
-                        placeholder="ভবিষ্যতের জন্য শুভকামনা বা মনের কোনো কথা..."
+                        placeholder="Best wishes for the future or something from the heart..."
                         rows={3}
                         required
                       />
                     </div>
 
-                    <Button type="submit" className="w-full gap-2" disabled={isSubmitting}>
+                    <Button type="submit" className="w-full gap-2 font-display" disabled={isSubmitting}>
                       <Send className="w-4 h-4" />
-                      {isSubmitting ? "জমা হচ্ছে..." : "ডায়েরিতে জমা দিন"}
+                      {isSubmitting ? "Submitting..." : "Add to Diary"}
                     </Button>
                   </form>
                 </CardContent>
@@ -438,11 +438,11 @@ export default function SlamBook() {
               {/* Header with actions */}
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-display font-bold text-xl text-foreground">
-                    {selectedStudent.name}-এর ডায়েরির পাতা
+                  <h3 className="font-serif font-bold text-xl text-foreground">
+                    {selectedStudent.name}&apos;s Diary Page
                   </h3>
-                  <p className="text-xs text-muted-foreground">
-                    মোট {entries.length} টি চিরকুট জমা পড়েছে
+                  <p className="text-xs text-muted-foreground font-mono">
+                    {entries.length} {entries.length === 1 ? "note" : "notes"} collected
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -456,19 +456,19 @@ export default function SlamBook() {
                       )}`;
                       navigator.clipboard.writeText(shareUrl);
                       toast({
-                        title: "ডায়েরি লিংক কপি হয়েছে! 🔗",
-                        description: "বন্ধুদের পাঠিয়ে চিরকুট লিখতে বলুন।",
+                        title: "Diary link copied! 🔗",
+                        description: "Send it to friends so they can leave a note.",
                       });
                     }}
                     className="gap-1.5"
                   >
                     <Share2 className="w-3.5 h-3.5" />
-                    লিংক শেয়ার
+                    Share Link
                   </Button>
                   {entries.length > 0 && (
                     <Button variant="outline" size="sm" onClick={handleDownloadPostcard} className="gap-2">
                       <Download className="w-3.5 h-3.5" />
-                      মেমোরি কার্ড সেভ
+                      Save Memory Card
                     </Button>
                   )}
                 </div>
@@ -477,8 +477,8 @@ export default function SlamBook() {
               {/* Printable / Renderable Postcard Container */}
               <div ref={postcardRef} className="space-y-4 p-2 rounded-2xl bg-muted/10">
                 {isLoading ? (
-                  <div className="text-center py-12 text-muted-foreground text-sm">
-                    চিরকুটগুলো লোড হচ্ছে...
+                  <div className="text-center py-12 text-muted-foreground text-sm font-body">
+                    Loading notes...
                   </div>
                 ) : entries.length === 0 ? (
                   <Card className="border border-dashed border-border bg-card/40 text-center py-12">
@@ -486,9 +486,9 @@ export default function SlamBook() {
                       <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto text-primary">
                         <MessageSquare className="w-6 h-6" />
                       </div>
-                      <h4 className="font-semibold text-base">এখনো কোনো চিরকুট নেই!</h4>
-                      <p className="text-xs text-muted-foreground max-w-sm mx-auto">
-                        প্রথম বন্ধু হিসেবে এখনই {selectedStudent.name}-এর ডায়েরিতে প্রথম চিরকুটটি লিখে ফেলুন!
+                      <h4 className="font-display font-semibold text-base">No notes yet!</h4>
+                      <p className="text-xs text-muted-foreground max-w-sm mx-auto font-body">
+                        Be the first friend to write a note in {selectedStudent.name}&apos;s diary!
                       </p>
                     </CardContent>
                   </Card>
@@ -515,22 +515,22 @@ export default function SlamBook() {
                           {entry.nickname && (
                             <div className="text-xs text-primary font-medium flex items-center gap-1">
                               <Sparkles className="w-3.5 h-3.5" />
-                              ডাকনাম: &ldquo;{entry.nickname}&rdquo;
+                              Nickname: &ldquo;{entry.nickname}&rdquo;
                             </div>
                           )}
 
                           {entry.memory && (
                             <div className="text-xs text-muted-foreground bg-muted/30 p-2.5 rounded-lg border border-border/50">
-                              <strong className="text-foreground">প্রিয় স্মৃতি:</strong> {entry.memory}
+                              <strong className="text-foreground">Favorite Memory:</strong> {entry.memory}
                             </div>
                           )}
 
-                          <blockquote className="text-sm text-foreground/90 font-serif italic border-l-2 border-primary pl-3 py-1">
+                          <blockquote className="text-lg text-foreground/90 font-handwriting border-l-2 border-primary pl-3 py-1">
                             &ldquo;{entry.wish}&rdquo;
                           </blockquote>
 
-                          <div className="text-[10px] text-muted-foreground text-right">
-                            {new Date(entry.created_at).toLocaleDateString("bn-BD")}
+                          <div className="text-[10px] font-mono text-muted-foreground text-right">
+                            {new Date(entry.created_at).toLocaleDateString("en-US")}
                           </div>
                         </CardContent>
                       </Card>

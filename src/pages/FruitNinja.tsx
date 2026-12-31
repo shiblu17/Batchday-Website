@@ -1574,7 +1574,7 @@ export default function FruitNinja() {
                 to="/game"
                 onClick={(e) => e.stopPropagation()}
                 className="w-10 h-10 rounded-2xl bg-[#140a05]/75 hover:bg-[#140a05]/95 active:scale-95 backdrop-blur-md border border-white/10 text-white/80 hover:text-white shadow-lg flex items-center justify-center transition-all pointer-events-auto"
-                title="গেম জোন"
+                title="Game Zone"
               >
                 <ArrowLeft className="w-5 h-5" />
               </Link>
@@ -1619,16 +1619,16 @@ export default function FruitNinja() {
 
           {/* Floating Action Column (Right Side of Screen) */}
           <div className="absolute top-20 right-4 flex flex-col items-center gap-2.5 pointer-events-none">
-            {/* Leaderboard Button with dedicated 'লিডারবোর্ড' label icon */}
+            {/* Leaderboard Button with dedicated 'Leaderboard' label icon */}
             <GameLeaderboard gameName="fruit_ninja_v1">
               <button
                 onClick={(e) => e.stopPropagation()}
                 className="group flex flex-col items-center justify-center w-11 h-12 rounded-2xl bg-[#140a05]/80 hover:bg-[#140a05]/95 active:scale-95 backdrop-blur-md border border-amber-500/40 hover:border-amber-400 text-amber-400 shadow-xl shadow-amber-500/10 transition-all pointer-events-auto"
-                title="লিডারবোর্ড"
+                title="Leaderboard"
               >
                 <Trophy className="w-5 h-5 drop-shadow group-hover:scale-110 transition-transform" />
                 <span className="text-[8px] font-black text-amber-300 uppercase tracking-tighter leading-none mt-0.5">
-                  লিডারবোর্ড
+                  Leaderboard
                 </span>
               </button>
             </GameLeaderboard>
@@ -1640,7 +1640,7 @@ export default function FruitNinja() {
                 toggleSound();
               }}
               className="flex items-center justify-center w-11 h-11 rounded-2xl bg-[#140a05]/80 hover:bg-[#140a05]/95 active:scale-95 backdrop-blur-md border border-white/10 text-white shadow-xl transition-all pointer-events-auto"
-              title={isMuted ? "সাউন্ড অন করুন" : "সাউন্ড মিউট করুন"}
+              title={isMuted ? "Unmute sound" : "Mute sound"}
             >
               {isMuted ? <VolumeX className="w-5 h-5 text-red-400" /> : <Volume2 className="w-5 h-5 text-emerald-400" />}
             </button>
@@ -1652,7 +1652,7 @@ export default function FruitNinja() {
                 toggleFullscreen();
               }}
               className="flex items-center justify-center w-11 h-11 rounded-2xl bg-[#140a05]/80 hover:bg-[#140a05]/95 active:scale-95 backdrop-blur-md border border-white/10 text-slate-300 hover:text-white shadow-xl transition-all pointer-events-auto"
-              title="ফুলস্ক্রিন"
+              title="Fullscreen"
             >
               {isFullscreen ? <Minimize className="w-5 h-5 text-sky-400" /> : <Maximize className="w-5 h-5 text-sky-400" />}
             </button>
@@ -1692,7 +1692,7 @@ export default function FruitNinja() {
                 {/* Player Profile Badge */}
                 <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
                   <span>
-                    প্লেয়ার: <strong className="text-white">{nickname || "Player"}</strong>
+                    Player: <strong className="text-white">{nickname || "Player"}</strong>
                   </span>
                   <button
                     onClick={(e) => {
@@ -1701,7 +1701,7 @@ export default function FruitNinja() {
                     }}
                     className="text-amber-400 hover:text-amber-300 font-bold underline ml-1"
                   >
-                    পরিবর্তন
+                    Change
                   </button>
                 </div>
               </motion.div>
@@ -1755,7 +1755,7 @@ export default function FruitNinja() {
                       className="w-full py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 text-amber-400 font-bold text-sm shadow flex items-center justify-center gap-2 transition-all"
                     >
                       <Trophy className="w-4 h-4 text-amber-400" />
-                      লিডারবোর্ড দেখুন
+                      View Leaderboard
                     </button>
                   </GameLeaderboard>
                 </div>
@@ -1767,7 +1767,7 @@ export default function FruitNinja() {
         {/* Login / Change Profile Modal */}
         {showLoginModal && (
           <GameLoginModal
-            gameTitle="ফ্রুট নিনজা ৩ডি (Fruit Ninja 3D)"
+            gameTitle="Fruit Ninja 3D"
             onStart={(name) => {
               const finalName = name.trim().substring(0, 40) || "Player";
               setNickname(finalName);

@@ -610,27 +610,27 @@ export default function FlappyJU() {
           <Link
             to="/game"
             className="p-2 rounded-xl bg-card border border-border hover:border-primary/40 text-foreground transition-colors"
-            title="গেম হাবে ফিরে যান"
+            title="Back to Game Hub"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
             <h1 className="font-display text-xl font-extrabold leading-tight">Flappy Student</h1>
-            <p className="text-xs text-muted-foreground">জাবি ক্যাম্পাস আর্কেড</p>
+            <p className="text-xs text-muted-foreground">JU Campus Arcade</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           <div className="px-3 py-1.5 rounded-xl bg-card border border-border text-right">
             <p className="text-[10px] font-bold text-muted-foreground uppercase flex items-center justify-end gap-1">
-              <Trophy className="h-3 w-3 text-amber-500" /> সেরা স্কোর
+              <Trophy className="h-3 w-3 text-amber-500" /> Best Score
             </p>
             <p className="font-display text-base font-black text-primary leading-none">{highScore}</p>
           </div>
           <button
             type="button"
             onClick={() => setMuted((m) => !m)}
-            aria-label={muted ? "সাউন্ড চালু করুন" : "সাউন্ড বন্ধ করুন"}
+            aria-label={muted ? "Unmute sound" : "Mute sound"}
             className="p-2.5 rounded-xl bg-card border border-border hover:border-primary/40 text-foreground transition-colors cursor-pointer"
           >
             {muted ? <VolumeX className="h-4 w-4 text-muted-foreground" /> : <Volume2 className="h-4 w-4 text-primary" />}
@@ -662,9 +662,9 @@ export default function FlappyJU() {
                 <div className="inline-flex px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold tracking-wide">
                   JU-52 SPECIAL EDITION
                 </div>
-                <h2 className="font-display text-2xl font-black text-white">উড়ে চলো ক্যাম্পাসে!</h2>
+                <h2 className="font-display text-2xl font-black text-white">Fly Across Campus!</h2>
                 <p className="text-xs text-white/80 leading-relaxed">
-                  স্ক্রিনে ট্যাপ অথবা <kbd className="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[11px]">Space</kbd> চেপে বাধা পেরিয়ে এগিয়ে যাও।
+                  Tap the screen or press <kbd className="px-1.5 py-0.5 rounded bg-white/15 font-mono text-[11px]">Space</kbd> to dodge the obstacles.
                 </p>
                 {nickname ? (
                   <button
@@ -672,10 +672,10 @@ export default function FlappyJU() {
                     onClick={startGame}
                     className="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer transition-transform active:scale-95"
                   >
-                    <Play className="h-4 w-4 fill-current" /> খেলা শুরু করুন
+                    <Play className="h-4 w-4 fill-current" /> Start Game
                   </button>
                 ) : (
-                  <p className="text-xs text-amber-300 font-semibold">খেলা শুরু করতে নিচে নাম দাও</p>
+                  <p className="text-xs text-amber-300 font-semibold">Enter your name below to start</p>
                 )}
               </div>
             </motion.div>
@@ -694,18 +694,18 @@ export default function FlappyJU() {
               <div className="bg-card text-foreground border border-border rounded-3xl p-6 shadow-2xl w-full max-w-[290px] text-center space-y-4">
                 {isNewBest && (
                   <span className="inline-flex px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-[11px] font-black">
-                    🏆 নতুন সেরা রেকর্ড!
+                    🏆 New Best Score!
                   </span>
                 )}
-                <h2 className="font-display text-2xl font-black">গেম ওভার!</h2>
+                <h2 className="font-display text-2xl font-black">Game Over!</h2>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-2xl bg-muted/70 border border-border p-3">
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase">স্কোর</p>
+                    <p className="text-[10px] font-bold text-muted-foreground uppercase">Score</p>
                     <p className="font-display text-3xl font-black text-primary">{score}</p>
                   </div>
                   <div className="rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3">
-                    <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase">সেরা</p>
+                    <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase">Best</p>
                     <p className="font-display text-3xl font-black text-amber-600 dark:text-amber-400">{highScore}</p>
                   </div>
                 </div>
@@ -715,7 +715,7 @@ export default function FlappyJU() {
                   onClick={startGame}
                   className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#7C1232] to-[#590C22] hover:from-[#8F163A] hover:to-[#69102A] text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer transition-transform active:scale-95"
                 >
-                  <RotateCcw className="h-4 w-4" /> আবার খেলুন
+                  <RotateCcw className="h-4 w-4" /> Play Again
                 </button>
               </div>
             </motion.div>

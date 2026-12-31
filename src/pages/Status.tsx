@@ -17,10 +17,10 @@ import {
 type Status = "idle" | "pending" | "verified" | "rejected" | "not_found" | "loading";
 
 const statusConfig: Record<string, { icon: React.ElementType; label: string; color: string; bg: string }> = {
-  pending: { icon: Clock, label: "পেমেন্ট পেন্ডিং", color: "text-amber-500", bg: "bg-amber-50" },
-  verified: { icon: CheckCircle, label: "পেমেন্ট ভেরিফাইড ✅", color: "text-emerald-500", bg: "bg-emerald-50" },
-  rejected: { icon: XCircle, label: "পেমেন্ট রিজেক্টেড", color: "text-red-500", bg: "bg-red-50" },
-  not_found: { icon: Search, label: "এই রোলে কোনো তথ্য পাওয়া যায়নি", color: "text-slate-400", bg: "bg-slate-50" },
+  pending: { icon: Clock, label: "Payment Pending", color: "text-amber-500", bg: "bg-amber-50" },
+  verified: { icon: CheckCircle, label: "Payment Verified ✅", color: "text-emerald-500", bg: "bg-emerald-50" },
+  rejected: { icon: XCircle, label: "Payment Rejected", color: "text-red-500", bg: "bg-red-50" },
+  not_found: { icon: Search, label: "No Record Found", color: "text-slate-400", bg: "bg-slate-50" },
 };
 
 export default function StatusPage() {
@@ -65,7 +65,7 @@ export default function StatusPage() {
       setPreviewUrl("");
       setIsOfflinePreview(false);
     }
-    toast({ title: "সংরক্ষিত পাস মুছে ফেলা হয়েছে" });
+    toast({ title: "Saved pass removed" });
   };
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -74,11 +74,11 @@ export default function StatusPage() {
     const cleanPhone = phone.trim();
 
     if (!cleanRoll) {
-      toast({ title: "রোল নম্বর লিখুন", variant: "destructive" });
+      toast({ title: "Please enter your roll number", variant: "destructive" });
       return;
     }
     if (!cleanPhone) {
-      toast({ title: "নিরাপত্তার স্বার্থে ফোন নম্বর দিন", variant: "destructive" });
+      toast({ title: "Please enter your phone number for verification", variant: "destructive" });
       return;
     }
 
@@ -87,8 +87,8 @@ export default function StatusPage() {
     try {
       if (cleanPhone.replace(/\D/g, "").length < 4) {
         toast({
-          title: "ফোন নম্বর লিখুন",
-          description: "নিরাপত্তার স্বার্থে রেজিস্ট্রেশনের সময় দেওয়া সঠিক ফোন নম্বর লিখুন (কমপক্ষে শেষ ৪ ডিজিট)।",
+          title: "Invalid Phone Number",
+          description: "For security, enter the registered phone number (at least the last 4 digits).",
           variant: "destructive",
         });
         setStatus("idle");
@@ -106,7 +106,7 @@ export default function StatusPage() {
         // Offline fallback if network query fails and matches saved pass
         if (savedPass && savedPass.roll === cleanRoll) {
           handleOpenSavedPass();
-          toast({ title: "অফলাইন পাস দেখানো হচ্ছে", description: "ইন্টারনেট সংযোগ না থাকায় সেভ করা কার্ড খোলা হয়েছে।" });
+          toast({ title: "Showing Offline Pass", description: "No internet connection detected. Opened your saved pass." });
           return;
         }
         throw error;
@@ -118,8 +118,8 @@ export default function StatusPage() {
         setPreviewUrl('');
         setIsOfflinePreview(false);
         toast({
-          title: "তথ্য পাওয়া যায়নি",
-          description: "দেওয়া রোল ও ফোন নম্বরের সাথে কোনো রেজিস্ট্রেশন মেলেনি। অনুগ্রহ করে সঠিক তথ্য দিন।",
+          title: "Record Not Found",
+          description: "No registration matched this roll and phone number. Please double-check your details.",
           variant: "destructive",
         });
         return;
@@ -168,8 +168,8 @@ export default function StatusPage() {
               setSavedPass(loadOfflinePass());
             }
             toast({
-              title: "তথ্য আপডেট হয়েছে! ✨",
-              description: "অ্যাডমিন প্যানেল থেকে আপনার তথ্য রিয়েল-টাইমে আপডেট করা হয়েছে।",
+              title: "Details Updated! ✨",
+              description: "Your information was updated in real time by the admin.",
             });
           }
         }
@@ -336,10 +336,10 @@ export default function StatusPage() {
       pdf.addImage(imgData, 'JPEG', x, y, imgW, imgH);
       pdf.save(`JU52_ID_${targetRoll}.pdf`);
 
-      toast({ title: "PDF ডাউনলোড শুরু হয়েছে ✅" });
+      toast({ title: "PDF download started ✅" });
     } catch (err: unknown) {
       console.error("PDF error:", err);
-      toast({ title: "ডাউনলোড ব্যর্থ হয়েছে", variant: "destructive" });
+      toast({ title: "Download failed", variant: "destructive" });
     } finally {
       setDownloadLoading(false);
     }
@@ -351,30 +351,30 @@ export default function StatusPage() {
         
         {/* Unified Royal Maroon + Alpona Header */}
         <RoyalPageHeader
-          badge="JU-52 ডিজিটাল পাস"
-          title="স্ট্যাটাস ও এন্ট্রি পাস"
-          subtitle="নিরাপত্তার স্বার্থে রোল ও নিবন্ধিত ফোন নম্বর দিয়ে যাচাই করুন"
+          badge="JU-52 Digital Pass"
+          title="Status & Entry Pass"
+          subtitle="Verify using your roll number and registered phone number"
         />
 
         {/* Secure Search Bar */}
         <form onSubmit={handleSearch} className="bg-card p-4 sm:p-5 rounded-3xl border border-border shadow-xl shadow-black/5 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="relative">
-              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block px-1">রোল নম্বর *</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block px-1">Roll Number *</label>
               <input
-                className="w-full bg-muted/50 focus:bg-background border border-border focus:border-primary/60 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-bold text-foreground placeholder:text-muted-foreground/70 text-sm transition-all"
-                placeholder="যেমন: 89"
+                className="w-full bg-muted/50 focus:bg-background border border-border focus:border-primary/60 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-mono font-bold text-foreground placeholder:text-muted-foreground/70 placeholder:font-body text-sm transition-all"
+                placeholder="e.g., 89"
                 value={roll}
                 onChange={(e) => setRoll(e.target.value)}
                 required
               />
             </div>
             <div className="relative">
-              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block px-1">নিবন্ধিত ফোন নম্বর *</label>
+              <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1 block px-1">Registered Phone *</label>
               <input
                 type="tel"
-                className="w-full bg-muted/50 focus:bg-background border border-border focus:border-primary/60 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-bold text-foreground placeholder:text-muted-foreground/70 text-sm transition-all"
-                placeholder="যেমন: 017XXXXXXXX"
+                className="w-full bg-muted/50 focus:bg-background border border-border focus:border-primary/60 focus:ring-4 focus:ring-primary/10 rounded-2xl outline-none px-4 py-2.5 sm:py-3 font-mono font-bold text-foreground placeholder:text-muted-foreground/70 placeholder:font-body text-sm transition-all"
+                placeholder="e.g., 017XXXXXXXX"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required
@@ -387,7 +387,7 @@ export default function StatusPage() {
             className="w-full bg-gradient-to-r from-[#7F1130] to-[#540A20] hover:from-[#96153A] hover:to-[#690D27] text-white py-3.5 rounded-2xl font-display font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-50 text-sm sm:text-base shadow-lg shadow-primary/25 cursor-pointer"
           >
             {status === "loading" ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
-            টিকিট ও স্ট্যাটাস যাচাই করুন
+            Verify Ticket & Status
           </button>
         </form>
 
@@ -398,7 +398,7 @@ export default function StatusPage() {
               <WifiOff className="h-4 w-4 text-emerald-700 shrink-0" />
               <div className="min-w-0">
                 <p className="text-xs font-bold text-emerald-900 truncate">
-                  অফলাইন ডিজিটাল পাস সংরক্ষিত (রোল: {savedPass.roll})
+                  Offline pass saved (<span className="font-mono">Roll: {savedPass.roll}</span>)
                 </p>
                 <p className="text-[11px] text-emerald-700 truncate">{savedPass.userData.name}</p>
               </div>
@@ -409,12 +409,13 @@ export default function StatusPage() {
                 onClick={handleOpenSavedPass}
                 className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer transition-colors"
               >
-                পাস দেখুন
+                View Pass
               </button>
               <button
                 type="button"
                 onClick={handleClearSavedPass}
-                title="সংরক্ষিত পাস মুছুন"
+                title="Remove saved pass"
+                aria-label="Remove saved pass"
                 className="p-1.5 rounded-xl text-emerald-700 hover:bg-emerald-100 cursor-pointer transition-colors"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -446,12 +447,12 @@ export default function StatusPage() {
                     </span>
                     {isOfflinePreview && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-emerald-800 border border-emerald-200">
-                        <WifiOff className="h-3 w-3" /> অফলাইন পাস
+                        <WifiOff className="h-3 w-3" /> Offline Pass
                       </span>
                     )}
                     {userData.attended && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
-                        গেট এন্ট্রি সম্পন্ন ✓
+                        Checked In ✓
                       </span>
                     )}
                   </div>
@@ -483,7 +484,7 @@ export default function StatusPage() {
                           className="w-full bg-gradient-to-r from-[#7F1130] to-[#540A20] hover:from-[#96153A] hover:to-[#690D27] text-white py-4 rounded-2xl font-display font-bold flex items-center justify-center gap-3 shadow-lg transition-all active:scale-95 disabled:opacity-75 cursor-pointer"
                         >
                           {downloadLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
-                          অফিসিয়াল PDF ডাউনলোড করুন
+                          Download Official PDF
                         </button>
                         
                         <a 
@@ -492,15 +493,15 @@ export default function StatusPage() {
                           className="w-full bg-primary/10 hover:bg-primary/15 text-primary py-4 rounded-2xl font-display font-bold flex items-center justify-center gap-3 transition-all active:scale-95 border border-primary/20"
                         >
                           <CreditCard className="h-5 w-5" />
-                          ছবি হিসেবে ডাউনলোড করুন
+                          Download as Image
                         </a>
                       </div>
                     </motion.div>
                   ) : (
                     /* Non-verified Info */
                     <div className="bg-card p-8 rounded-[2rem] shadow-xl border border-border text-center space-y-2">
-                      <p className="text-muted-foreground font-medium">আপনার রেজিস্ট্রেশন তথ্য পাওয়া গেছে কিন্তু পেমেন্ট এখনো ভেরিফাই করা হয়নি।</p>
-                      <p className="font-bold text-foreground">নাম: {userData.name}</p>
+                      <p className="text-muted-foreground font-medium">Your registration was found, but your payment has not been verified yet.</p>
+                      <p className="font-bold text-foreground">Name: {userData.name}</p>
                     </div>
                   )}
                 </div>
@@ -509,10 +510,10 @@ export default function StatusPage() {
                 <div className="bg-destructive/10 p-10 rounded-[2rem] border border-destructive/25 text-center space-y-4">
                   <XCircle className="w-16 h-16 text-destructive mx-auto" />
                   <div>
-                    <h3 className="text-xl font-bold text-foreground">রেজিস্ট্রেশন পাওয়া যায়নি</h3>
-                    <p className="text-muted-foreground font-medium">দয়া করে সঠিক রোল ও ফোন নম্বরটি পুনরায় পরীক্ষা করুন</p>
+                    <h3 className="text-xl font-bold text-foreground font-display">Registration Not Found</h3>
+                    <p className="text-muted-foreground font-medium">Please double-check your roll and phone number</p>
                   </div>
-                  <button onClick={() => setStatus("idle")} className="text-primary font-bold underline underline-offset-4 cursor-pointer">আবার চেষ্টা করুন</button>
+                  <button onClick={() => setStatus("idle")} className="text-primary font-bold underline underline-offset-4 cursor-pointer">Try Again</button>
                 </div>
               )}
             </motion.div>

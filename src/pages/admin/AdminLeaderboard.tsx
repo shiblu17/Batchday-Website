@@ -35,14 +35,14 @@ export default function AdminLeaderboard() {
       }
       
       toast({
-        title: "লিডারবোর্ড কন্ট্রোল আপডেট সম্পন্ন",
-        description: "নতুন লিমিটগুলো সেভ করা হয়েছে!",
+        title: "Leaderboard limits updated",
+        description: "New capacity limits have been saved!",
       });
     } catch (err) {
       console.error(err);
       toast({
         variant: "destructive",
-        title: "সেভ করতে ব্যর্থ",
+        title: "Failed to save changes",
       });
     }
   };
@@ -73,16 +73,16 @@ export default function AdminLeaderboard() {
         <div>
           <h1 className="font-display text-3xl font-bold flex items-center gap-2">
             <Trophy className="h-8 w-8 text-primary" />
-            লিডারবোর্ড কন্ট্রোল
+            Leaderboard Control
           </h1>
-          <p className="text-muted-foreground mt-1">ডিপার্টমেন্ট এবং হলের রেজিস্ট্রেশন লিমিট পরিবর্তন করুন</p>
+          <p className="text-muted-foreground mt-1">Manage registration limits for departments and halls</p>
         </div>
         <button
           onClick={handleSave}
           className="bg-primary hover:bg-[#600000] text-primary-foreground font-bold py-2.5 px-6 rounded-xl flex items-center gap-2 transition-all shadow-md active:scale-95"
         >
           <Save className="h-5 w-5" />
-          সেভ করুন
+          Save Changes
         </button>
       </div>
 
@@ -90,7 +90,7 @@ export default function AdminLeaderboard() {
         {/* Departments */}
         <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
           <div className="bg-muted px-6 py-4 border-b border-border">
-            <h2 className="font-display font-semibold text-lg text-foreground">ডিপার্টমেন্ট লিমিট</h2>
+            <h2 className="font-display font-semibold text-lg text-foreground">Department Limits</h2>
           </div>
           <div className="p-6 space-y-4">
             {deptData.map((d, i) => (
@@ -103,7 +103,7 @@ export default function AdminLeaderboard() {
                       type="number"
                       value={d.total}
                       onChange={(e) => handleChange('dept', i, 'total', e.target.value)}
-                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 outline-none"
+                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-primary/20 outline-none"
                     />
                   </div>
                 </div>
@@ -115,7 +115,7 @@ export default function AdminLeaderboard() {
         {/* Halls */}
         <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-sm">
           <div className="bg-muted px-6 py-4 border-b border-border">
-            <h2 className="font-display font-semibold text-lg text-foreground">হল লিমিট</h2>
+            <h2 className="font-display font-semibold text-lg text-foreground">Hall Limits</h2>
           </div>
           <div className="p-6 space-y-4">
             {hallData.map((h, i) => (
@@ -128,7 +128,7 @@ export default function AdminLeaderboard() {
                       type="number"
                       value={h.total}
                       onChange={(e) => handleChange('hall', i, 'total', e.target.value)}
-                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary/20 outline-none"
+                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-sm font-mono focus:ring-2 focus:ring-primary/20 outline-none"
                     />
                   </div>
                 </div>

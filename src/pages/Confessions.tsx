@@ -163,7 +163,7 @@ export default function Confessions() {
     if (!cleanContent) return;
 
     if (cleanContent.length > 1500) {
-      toast.error("কনফেশন সর্বোচ্চ ১৫০০ অক্ষরের মধ্যে হতে হবে।");
+      toast.error("Confessions must be 1,500 characters or fewer.");
       return;
     }
 
@@ -171,25 +171,25 @@ export default function Confessions() {
     const lastSent = Number(localStorage.getItem(COOLDOWN_KEY) || "0");
     const elapsedSec = Math.floor((Date.now() - lastSent) / 1000);
     if (lastSent > 0 && elapsedSec < 60) {
-      toast.error(`অনুগ্রহ করে ${60 - elapsedSec} সেকেন্ড পর আবার চেষ্টা করুন।`);
+      toast.error(`Please try again in ${60 - elapsedSec} seconds.`);
       return;
     }
 
     setSubmitting(true);
     const { error } = await (supabase.from("confessions") as any).insert({
       content: cleanContent,
-      author_nickname: nickname.trim().slice(0, 60) || "অজ্ঞাত",
+      author_nickname: nickname.trim().slice(0, 60) || "Anonymous",
       to_name: toName.trim().slice(0, 60),
       song_info: selectedSong
     });
     
     setSubmitting(false);
     if (error) {
-      toast.error(`পাঠাতে সমস্যা হয়েছে! Error: ${error.message}`);
+      toast.error(`Failed to send! Error: ${error.message}`);
       console.error(error);
     } else {
       localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
-      toast.success("সফলভাবে পাঠানো হয়েছে! অ্যাডমিন অ্যাপ্রুভ করলে এখানে দেখা যাবে।");
+      toast.success("Submitted! It will appear here once approved by an admin.");
       setOpen(false);
       setContent("");
       setNickname("");
@@ -261,9 +261,9 @@ export default function Confessions() {
     <div className="min-h-screen bg-background text-foreground">
       <div className="container max-w-6xl py-8 min-h-[90vh] pb-24 px-4">
         <RoyalPageHeader
-          badge="JU-52 বেনামী মনের কথা"
-          title="💌 কনফেশন ওয়াল"
-          subtitle="মনের না বলা কথা, ব্যাচের মজার স্মৃতি বা সিক্রেট শেয়ার করো সবার সাথে! (তোমার পরিচয় সম্পূর্ণ গোপন থাকবে)"
+          badge="JU-52 Anonymous Thoughts"
+          title="💌 Confession Wall"
+          subtitle="Share unspoken words, funny batch memories, or secrets! (Your identity stays completely anonymous)"
         />
       <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center mb-8 gap-3">
         
@@ -272,7 +272,7 @@ export default function Confessions() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary pointer-events-none" />
             <input
               type="text"
-              placeholder="নিজের নাম খুঁজুন..."
+              placeholder="Search by name or keyword..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-11 pr-4 py-3 sm:py-2.5 bg-card border border-border rounded-full text-sm font-medium placeholder:text-muted-foreground text-foreground focus:outline-none focus:ring-2 focus:ring-primary/35 shadow-sm transition-all"
@@ -283,14 +283,14 @@ export default function Confessions() {
             <DialogTrigger asChild>
               <button className="flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 rounded-full bg-gradient-to-r from-[#7F1130] to-[#540A20] hover:from-[#96153A] hover:to-[#690D27] text-white font-display font-bold hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all shadow-md shrink-0 cursor-pointer">
                 <MessageSquarePlus className="w-5 h-5" />
-                নতুন কনফেশন যুক্ত করো
+                Post a Confession
               </button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-md bg-card rounded-3xl p-6 w-[95vw]">
             <DialogHeader>
               <DialogTitle className="font-display text-2xl font-bold flex items-center justify-center gap-2 text-rose-600 mb-4">
                 <Sparkles className="w-6 h-6" />
-                মনের কথা শেয়ার করো
+                Share What's on Your Mind
               </DialogTitle>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -298,8 +298,8 @@ export default function Confessions() {
                 <textarea
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="তোমার কনফেশন বা মজার স্মৃতি এখানে লেখো..."
-                  className="w-full h-32 p-4 rounded-xl border border-input bg-background resize-none focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-foreground"
+                  placeholder="Write your confession or a funny memory here..."
+                  className="w-full h-32 p-4 rounded-xl border border-input bg-background resize-none focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-foreground font-body"
                   required
                 />
               </div>
@@ -308,8 +308,8 @@ export default function Confessions() {
                   type="text"
                   value={toName}
                   onChange={(e) => setToName(e.target.value)}
-                  placeholder="কার উদ্দেশ্যে? (যেমন: মীরা, ক-৫২)"
-                  className="w-full p-4 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-foreground"
+                  placeholder="To whom? (e.g. Mira, Batch 52)"
+                  className="w-full p-4 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-foreground font-body"
                   maxLength={30}
                 />
               </div>
@@ -322,8 +322,8 @@ export default function Confessions() {
                         type="text"
                         value={songSearch}
                         onChange={(e) => setSongSearch(e.target.value)}
-                        placeholder="একটি গান খুঁজে ব্যাকগ্রাউন্ডে দাও..."
-                        className="w-full pl-10 p-4 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-sm"
+                        placeholder="Search a song for the background..."
+                        className="w-full pl-10 p-4 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-sm font-body"
                       />
                       {isSearching && <Loader2 className="absolute right-3 top-4 h-4 w-4 animate-spin text-muted-foreground" />}
                     </div>
@@ -368,21 +368,21 @@ export default function Confessions() {
                   type="text"
                   value={nickname}
                   onChange={(e) => setNickname(e.target.value)}
-                  placeholder="তোমার নাম/নিকনেম (ফাঁকা রাখলে 'অজ্ঞাত' দেখাবে)"
-                  className="w-full p-4 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-foreground"
+                  placeholder="Your name/nickname (leave blank for 'Anonymous')"
+                  className="w-full p-4 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-rose-500/50 text-foreground font-body"
                   maxLength={30}
                 />
               </div>
-              <p className="text-xs text-muted-foreground text-center">
-                *পোস্টটি অ্যাডমিন প্যানেল থেকে ভেরিফাই হওয়ার পর পাবলিক ওয়ালে দেখা যাবে।
+              <p className="text-xs text-muted-foreground text-center font-body">
+                *Posts appear on the public wall after admin verification.
               </p>
               <button
                 type="submit"
                 disabled={submitting || !content.trim()}
-                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white font-bold hover:opacity-90 disabled:opacity-50 transition-opacity"
+                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white font-display font-bold hover:opacity-90 disabled:opacity-50 transition-opacity"
               >
                 {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
-                {submitting ? "পাঠানো হচ্ছে..." : "পোস্ট করে দাও"}
+                {submitting ? "Sending..." : "Post Confession"}
               </button>
             </form>
           </DialogContent>
@@ -402,14 +402,14 @@ export default function Confessions() {
       ) : confessions.length === 0 ? (
         <div className="text-center py-24 bg-card/60 backdrop-blur rounded-[2.5rem] border border-border mt-8 mx-2 shadow-sm">
           <MessageCircleHeart className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
-          <h3 className="font-display text-2xl font-bold text-foreground mb-2">এখনো কোনো কনফেশন আসেনি!</h3>
-          <p className="text-muted-foreground text-sm">তুমিই প্রথম মনের কথা শেয়ার করো।</p>
+          <h3 className="font-display text-2xl font-bold text-foreground mb-2">No confessions yet!</h3>
+          <p className="text-muted-foreground text-sm font-body">Be the first to share what's on your mind.</p>
         </div>
       ) : filteredConfessions.length === 0 ? (
         <div className="text-center py-24 bg-white/50 backdrop-blur-sm rounded-[2.5rem] mt-8 mx-2 shadow-sm">
           <Search className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4 -scale-x-100" />
-          <h3 className="font-display text-xl font-bold text-foreground mb-2">কোনো ফলাফল পাওয়া যায়নি</h3>
-          <p className="text-muted-foreground text-sm">অন্য কোনো নাম দিয়ে চেষ্টা করো।</p>
+          <h3 className="font-display text-xl font-bold text-foreground mb-2">No results found</h3>
+          <p className="text-muted-foreground text-sm font-body">Try searching with a different name or keyword.</p>
         </div>
       ) : (
         <div className="px-2 mt-12 pb-8">
@@ -431,13 +431,13 @@ export default function Confessions() {
                         To: {confession.to_name}
                       </div>
                     )}
-                    <span className="text-[11px] font-bold text-slate-400 bg-slate-100/50 px-3 py-1 rounded-full uppercase tracking-widest">
-                     {new Date(confession.created_at).toLocaleDateString('bn-BD', { month: 'short', day: 'numeric' })}
+                    <span className="text-[11px] font-mono font-bold text-slate-400 bg-slate-100/50 px-3 py-1 rounded-full uppercase tracking-widest">
+                     {new Date(confession.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                     </span>
                   </div>
 
                   <div className="p-8 pt-4 flex-1">
-                    <p className={`font-handwriting text-lg md:text-xl text-slate-800 leading-relaxed font-semibold transition-all duration-300 ${expandedCards[confession.id] ? "" : "line-clamp-4"}`}>
+                    <p className={`font-handwriting text-xl md:text-2xl text-slate-800 leading-relaxed font-semibold transition-all duration-300 ${expandedCards[confession.id] ? "" : "line-clamp-4"}`}>
                       {confession.content}
                     </p>
                     {confession.content.length > 150 && (
@@ -529,9 +529,9 @@ export default function Confessions() {
             <div className="flex justify-center mt-12 mb-16">
               <button
                 onClick={() => fetchConfessions(page + 1)}
-                className="px-8 py-3 bg-white/80 backdrop-blur-md border border-rose-200 text-rose-600 font-bold rounded-full shadow-sm hover:shadow-md hover:bg-white transition-all active:scale-95 flex items-center gap-2"
+                className="px-8 py-3 bg-white/80 backdrop-blur-md border border-rose-200 text-rose-600 font-display font-bold rounded-full shadow-sm hover:shadow-md hover:bg-white transition-all active:scale-95 flex items-center gap-2"
               >
-                আরো দেখুন
+                Load More
               </button>
             </div>
           )}

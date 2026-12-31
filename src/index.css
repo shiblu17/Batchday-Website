@@ -4,19 +4,25 @@
 
 @layer utilities {
   .font-handwriting {
-    font-family: 'Hind Siliguri', sans-serif;
-    font-style: italic;
-    font-weight: 400;
+    font-family: 'Caveat', cursive;
+    font-weight: 500;
   }
   .font-display-hand {
-    font-family: 'Hind Siliguri', sans-serif;
+    font-family: 'Caveat', cursive;
     font-weight: 700;
   }
   .font-serif-vintage {
-    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Playfair Display', Georgia, serif;
   }
   .font-cursive {
     font-family: 'Caveat', cursive;
+  }
+  .font-display-clean {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+  .font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
   }
 }
 

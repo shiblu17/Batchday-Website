@@ -38,7 +38,7 @@ export default function AdminScanner() {
       .maybeSingle();
 
     if (error) {
-      toast({ title: "ডেটাবেস এরর", variant: "destructive" });
+      toast({ title: "Database error", variant: "destructive" });
       setLoading(false);
       return;
     }
@@ -65,7 +65,7 @@ export default function AdminScanner() {
       if (typeof navigator !== "undefined" && navigator.vibrate) {
         navigator.vibrate(reg.attended ? [60, 40, 60] : 120);
       }
-      toast({ title: `✅ ${reg.name} — এন্ট্রি কনফার্মড!` });
+      toast({ title: `✅ ${reg.name} — Entry confirmed!` });
     } else if (reg) {
       setResult({
         found: true,
@@ -78,10 +78,10 @@ export default function AdminScanner() {
         foodClaimed: Boolean(reg.food_claimed),
         status: "not_verified",
       });
-      toast({ title: "❌ পেমেন্ট ভেরিফাই হয়নি", variant: "destructive" });
+      toast({ title: "❌ Payment not verified", variant: "destructive" });
     } else {
       setResult({ found: false });
-      toast({ title: "❌ রেজিস্ট্রেশন পাওয়া যায়নি", variant: "destructive" });
+      toast({ title: "❌ Registration not found", variant: "destructive" });
     }
   }, [toast]);
 
@@ -99,7 +99,7 @@ export default function AdminScanner() {
     setUpdatingToken(null);
 
     if (error) {
-      toast({ title: "টোকেন আপডেট ব্যর্থ হয়েছে", variant: "destructive" });
+      toast({ title: "Failed to update token", variant: "destructive" });
       return;
     }
 
@@ -115,11 +115,11 @@ export default function AdminScanner() {
     toast({
       title: isTshirt
         ? nextValue
-          ? `টি-শার্ট (${result.tshirtSize}) দেওয়া হয়েছে ✅`
-          : "টি-শার্ট টোকেন আনমার্ক করা হয়েছে"
+          ? `T-Shirt (${result.tshirtSize}) issued ✅`
+          : "T-Shirt token unmarked"
         : nextValue
-          ? "খাবার টোকেন দেওয়া হয়েছে ✅"
-          : "খাবার টোকেন আনমার্ক করা হয়েছে",
+          ? "Food token issued ✅"
+          : "Food token unmarked",
     });
   };
 
@@ -166,7 +166,7 @@ export default function AdminScanner() {
       setIsScanning(true);
     } catch (err) {
       console.error("Scanner failed:", err);
-      toast({ title: "ক্যামেরা চালু করা যায়নি", description: "পারমিশন চেক করুন", variant: "destructive" });
+      toast({ title: "Unable to start camera", description: "Please check camera permissions", variant: "destructive" });
     }
   }, [lookupQR, stopScanner, toast]);
 
@@ -188,10 +188,10 @@ export default function AdminScanner() {
     <div className="max-w-lg mx-auto p-4">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="font-display text-3xl font-bold text-primary">QR স্ক্যানার</h1>
+          <h1 className="font-display text-3xl font-bold text-primary">QR Scanner</h1>
           {scanCount > 0 && (
             <p className="text-xs font-semibold text-emerald-700 mt-1">
-              এই সেশনে এন্ট্রি সম্পন্ন: {scanCount} জন
+              Check-ins this session: <span className="font-mono">{scanCount}</span>
             </p>
           )}
         </div>
@@ -231,7 +231,7 @@ export default function AdminScanner() {
               onClick={startScanner}
               className="bg-primary text-secondary px-8 py-3 rounded-xl font-bold flex items-center gap-2"
             >
-              <Camera className="h-5 w-5" /> ক্যামেরা চালু করুন
+              <Camera className="h-5 w-5" /> Start Camera
             </button>
           </div>
         )}
@@ -242,7 +242,7 @@ export default function AdminScanner() {
           <ScanLine className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <input
             className="w-full rounded-2xl border-2 border-border bg-card pl-12 pr-4 py-4 text-sm font-semibold focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all shadow-sm"
-            placeholder="রোল নম্বর দিয়ে চেক করুন"
+            placeholder="Check by roll number"
             value={manualInput}
             onChange={(e) => setManualInput(e.target.value)}
           />
@@ -252,7 +252,7 @@ export default function AdminScanner() {
           disabled={loading}
           className="px-8 rounded-2xl bg-primary text-secondary font-display font-bold text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 shadow-lg shadow-primary/20"
         >
-          {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "চেক"}
+          {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : "Check"}
         </button>
       </form>
 
@@ -285,28 +285,28 @@ export default function AdminScanner() {
                   {result.status === 'success' || result.status === 'already' ? <CheckCircle className="h-8 w-8" /> : <XCircle className="h-8 w-8" />}
                 </div>
                 <div>
-                  <p className="font-display font-black text-xl text-slate-900">{result.name || "অজানা"}</p>
+                  <p className="font-display font-black text-xl text-slate-900">{result.name || "Unknown"}</p>
                   {result.found ? (
                     <>
-                      <p className="text-sm font-bold text-slate-600">Roll: {result.roll} — {result.dept}</p>
+                      <p className="text-sm font-bold text-slate-600">Roll: <span className="font-mono">{result.roll}</span> — {result.dept}</p>
                       {(result.hall || result.tshirtSize) && (
                         <p className="text-xs font-semibold text-slate-500 mt-0.5">
-                          {result.hall ? `হল: ${result.hall}` : ""}{result.hall && result.tshirtSize ? " • " : ""}{result.tshirtSize ? `টি-শার্ট: ${result.tshirtSize}` : ""}
+                          {result.hall ? `Hall: ${result.hall}` : ""}{result.hall && result.tshirtSize ? " • " : ""}{result.tshirtSize ? `T-Shirt: ${result.tshirtSize}` : ""}
                         </p>
                       )}
                     </>
                   ) : (
-                    <p className="text-sm font-semibold text-red-700">এই রোল নম্বরে কোনো রেজিস্ট্রেশন নেই</p>
+                    <p className="text-sm font-semibold text-red-700">No registration found for this roll number</p>
                   )}
                   <p className={`mt-2 font-bold inline-block px-3 py-1 rounded-lg text-sm ${
                     result.status === "success" ? "bg-green-600 text-white" :
                     result.status === "already" ? "bg-amber-500 text-white" :
                     "bg-red-600 text-white"
                   }`}>
-                    {result.status === "success" && "এন্ট্রি অনুমোদিত ✅"}
-                    {result.status === "already" && "ইতিমধ্যে উপস্থিত ⚠️"}
-                    {result.status === "not_verified" && "পেমেন্ট পেন্ডিং ❌"}
-                    {!result.found && "তথ্য পাওয়া যায়নি ❌"}
+                    {result.status === "success" && "Entry Approved ✅"}
+                    {result.status === "already" && "Already Checked In ⚠️"}
+                    {result.status === "not_verified" && "Payment Pending ❌"}
+                    {!result.found && "Not Found ❌"}
                   </p>
                 </div>
               </div>
@@ -324,7 +324,7 @@ export default function AdminScanner() {
                     }`}
                   >
                     <Shirt className="h-4 w-4" />
-                    <span>{result.tshirtClaimed ? `টি-শার্ট দেওয়া ✓ (${result.tshirtSize})` : `টি-শার্ট দিন (${result.tshirtSize})`}</span>
+                    <span>{result.tshirtClaimed ? `T-Shirt Given ✓ (${result.tshirtSize})` : `Issue T-Shirt (${result.tshirtSize})`}</span>
                   </button>
                   <button
                     type="button"
@@ -337,7 +337,7 @@ export default function AdminScanner() {
                     }`}
                   >
                     <Utensils className="h-4 w-4" />
-                    <span>{result.foodClaimed ? "খাবার টোকেন দেওয়া ✓" : "খাবার টোকেন দিন"}</span>
+                    <span>{result.foodClaimed ? "Food Token Given ✓" : "Issue Food Token"}</span>
                   </button>
                 </div>
               )}

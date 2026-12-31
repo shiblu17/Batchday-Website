@@ -86,7 +86,7 @@ export default function AdminPayments() {
   const copyToClipboard = (text: string, keyName: string) => {
     navigator.clipboard.writeText(text);
     setCopiedKey(keyName);
-    toast({ title: "ক্লিপবোর্ডে কপি করা হয়েছে!" });
+    toast({ title: "Copied to clipboard!" });
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
@@ -104,13 +104,13 @@ export default function AdminPayments() {
 
       if (!rpcError && rpcData) {
         setSimulatorResult(rpcData);
-        toast({ title: "এসএমএস সফলভাবে পার্স ও সেভ হয়েছে! 🎉" });
+        toast({ title: "SMS parsed and saved successfully! 🎉" });
       } else {
         // Fallback: Client-side parser + direct table insert
         const parsed = parsePaymentSMS(simulatorSms);
         if (!parsed.trxId) {
           toast({
-            title: "এসএমএস থেকে TrxID খুঁজে পাওয়া যায়নি",
+            title: "No TrxID found in SMS",
             variant: "destructive",
           });
           setSimulating(false);
@@ -131,7 +131,7 @@ export default function AdminPayments() {
           .single();
 
         if (insertError) {
-          toast({ title: "সেভ ব্যর্থ", description: insertError.message, variant: "destructive" });
+          toast({ title: "Save failed", description: insertError.message, variant: "destructive" });
         } else {
           setSimulatorResult({
             success: true,
@@ -140,14 +140,14 @@ export default function AdminPayments() {
             sender: parsed.senderNumber,
             status: insertData?.status || "unclaimed",
           });
-          toast({ title: "এসএমএস টেস্ট ডাটাবেজে যুক্ত হয়েছে! ✅" });
+          toast({ title: "SMS added to test database! ✅" });
         }
       }
 
       refetchTx();
       queryClient.invalidateQueries({ queryKey: ["registrations"] });
     } catch (err: any) {
-      toast({ title: "সিমুলেশন ত্রুটি", description: err.message, variant: "destructive" });
+      toast({ title: "Simulation error", description: err.message, variant: "destructive" });
     } finally {
       setSimulating(false);
     }
@@ -243,12 +243,12 @@ export default function AdminPayments() {
       }
 
       toast({
-        title: "মার্চেন্ট সেটিংস সেভ হয়েছে! ✅",
-        description: "এখন নিচের 'এপিআই কানেকশন টেস্ট' বাটনে চাপ দিয়ে যাচাই করতে পারেন।",
+        title: "Merchant settings saved! ✅",
+        description: "You can now click 'Test API Connection' below to verify.",
       });
     } catch (err: any) {
       toast({
-        title: "সেভ ব্যর্থ",
+        title: "Save failed",
         description: err.message,
         variant: "destructive",
       });
@@ -260,8 +260,8 @@ export default function AdminPayments() {
   const handleTestGateway = async () => {
     if (!gatewayConfig.app_key.trim() || !gatewayConfig.app_secret.trim()) {
       toast({
-        title: "App Key এবং App Secret প্রয়োজন",
-        description: "টেস্ট করার জন্য এগুলো পূরণ করা আবশ্যক।",
+        title: "App Key and App Secret are required",
+        description: "Both fields are required to run the connection test.",
         variant: "destructive",
       });
       return;
@@ -327,31 +327,31 @@ export default function AdminPayments() {
       }
 
       setTestResult({
-        timestamp: new Date().toLocaleTimeString("bn-BD"),
+        timestamp: new Date().toLocaleTimeString("en-US"),
         ...resData,
       });
 
       if (resData.statusCode === "0000" || resData.id_token) {
         toast({
-          title: "🎉 এপিআই কানেকশন সফল!",
-          description: "বিকাশ সার্ভার থেকে অথরাইজেশন টোকেন সফলভাবে ইস্যু হয়েছে।",
+          title: "🎉 API Connection Successful!",
+          description: "Authorization token issued successfully from the bKash server.",
         });
       } else {
         toast({
-          title: "⚠️ এপিআই এরর",
-          description: resData.statusMessage || "বিকাশ সার্ভার ক্রেডেনশিয়াল গ্রহণ করেনি।",
+          title: "⚠️ API Error",
+          description: resData.statusMessage || "The bKash server did not accept the credentials.",
           variant: "destructive",
         });
       }
     } catch (err: any) {
       setTestResult({
-        timestamp: new Date().toLocaleTimeString("bn-BD"),
+        timestamp: new Date().toLocaleTimeString("en-US"),
         statusCode: "NETWORK_OR_CORS",
-        statusMessage: `ব্রাউজার কানেকশন এরর: ${err.message}`,
-        hint: "ব্রাউজার সিকিউরিটি পলিসির কারণে ক্লায়েন্ট থেকে সরাসরি রিকোয়েস্ট ব্লক হতে পারে। আমাদের ক্লাউড এজ সার্ভার এটি প্রক্সি করে যাচাই করতে পারবে।",
+        statusMessage: `Browser connection error: ${err.message}`,
+        hint: "Direct client requests may be blocked by browser security policies. Our cloud edge server can proxy and verify this request.",
       });
       toast({
-        title: "টেস্ট এরর",
+        title: "Test Error",
         description: err.message,
         variant: "destructive",
       });
@@ -393,7 +393,7 @@ export default function AdminPayments() {
     if (!updateSuccessful) {
       const { error } = await supabase.from("registrations").update({ status }).eq("id", id);
       if (error) {
-        toast({ title: "আপডেট ব্যর্থ হয়েছে", variant: "destructive" });
+        toast({ title: "Update failed", variant: "destructive" });
         return;
       }
     }
@@ -401,7 +401,7 @@ export default function AdminPayments() {
     queryClient.invalidateQueries({ queryKey: ["registrations"] });
     setSelected(null);
     toast({
-      title: status === "verified" ? "পেমেন্ট অ্যাপ্রুভ হয়েছে ✅" : "পেমেন্ট রিজেক্ট হয়েছে ❌",
+      title: status === "verified" ? "Payment approved ✅" : "Payment rejected ❌",
     });
   };
 
@@ -425,7 +425,7 @@ export default function AdminPayments() {
       .eq("id", editing.id);
 
     if (error) {
-      toast({ title: "সেভ ব্যর্থ হয়েছে", variant: "destructive" });
+      toast({ title: "Save failed", variant: "destructive" });
     } else {
       // Sync back to batch52_students master table
       try {
@@ -445,21 +445,21 @@ export default function AdminPayments() {
 
       queryClient.invalidateQueries({ queryKey: ["registrations"] });
       setEditing(null);
-      toast({ title: "তথ্য আপডেট করা হয়েছে ✅" });
+      toast({ title: "Details updated successfully ✅" });
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("আপনি কি নিশ্চিতভাবে এই রেজিস্ট্রেশনটি মুছে ফেলতে চান? এটি আর ফিরিয়ে আনা সম্ভব নয়।"))
+    if (!confirm("Are you sure you want to delete this registration? This action cannot be undone."))
       return;
 
     const { error } = await supabase.from("registrations").delete().eq("id", id);
 
     if (error) {
-      toast({ title: "মুছে ফেলা ব্যর্থ হয়েছে", variant: "destructive" });
+      toast({ title: "Delete failed", variant: "destructive" });
     } else {
       queryClient.invalidateQueries({ queryKey: ["registrations"] });
-      toast({ title: "রেজিস্ট্রেশন মুছে ফেলা হয়েছে 🗑️" });
+      toast({ title: "Registration deleted 🗑️" });
     }
   };
 
@@ -484,10 +484,10 @@ export default function AdminPayments() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-black flex items-center gap-2">
-            পেমেন্ট ম্যানেজমেন্ট ও অটোমেশন <Zap className="h-6 w-6 text-amber-500 fill-amber-500" />
+            Payment Management & Automation <Zap className="h-6 w-6 text-amber-500 fill-amber-500" />
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            বিকাশ মার্চেন্ট এসএমএস লাইভ ট্র্যাকিং এবং স্টুডেন্ট রেজিস্ট্রেশন ভেরিফিকেশন
+            Live bKash merchant SMS tracking and student registration verification
           </p>
         </div>
       </div>
@@ -495,24 +495,24 @@ export default function AdminPayments() {
       {/* Quick Summary Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 rounded-2xl bg-card border border-border shadow-sm">
-          <p className="text-xs font-semibold text-muted-foreground">মোট রেজিস্ট্রেশন</p>
-          <p className="text-2xl font-black mt-1">{registrations.length}</p>
+          <p className="text-xs font-semibold text-muted-foreground">Total Registrations</p>
+          <p className="text-2xl font-black mt-1 font-mono">{registrations.length}</p>
         </div>
         <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 shadow-sm">
-          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">পেন্ডিং পেমেন্ট</p>
-          <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">{pendingCount}</p>
+          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400">Pending Payments</p>
+          <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1 font-mono">{pendingCount}</p>
         </div>
         <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 shadow-sm">
-          <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">ভেরিফাইড পেমেন্ট</p>
-          <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">{verifiedCount}</p>
+          <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Verified Payments</p>
+          <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1 font-mono">{verifiedCount}</p>
         </div>
         <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 shadow-sm">
           <p className="text-xs font-semibold text-blue-700 dark:text-blue-400 flex items-center gap-1">
-            <Radio className="h-3 w-3 animate-pulse text-blue-500" /> বিকাশ রিসিভড এসএমএস
+            <Radio className="h-3 w-3 animate-pulse text-blue-500" /> bKash Received SMS
           </p>
-          <p className="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">
+          <p className="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1 font-mono">
             {bkashTransactions.length}{" "}
-            <span className="text-xs font-normal text-muted-foreground">({matchedTxCount} ম্যাচড)</span>
+            <span className="text-xs font-body font-normal text-muted-foreground">({matchedTxCount} matched)</span>
           </p>
         </div>
       </div>
@@ -521,16 +521,16 @@ export default function AdminPayments() {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <TabsList className="bg-muted p-1 rounded-2xl h-auto flex flex-wrap sm:flex-nowrap">
           <TabsTrigger value="registrations" className="flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm">
-            📋 রেজিস্ট্রেশন তালিকা ({registrations.length})
+            📋 Registrations ({registrations.length})
           </TabsTrigger>
           <TabsTrigger value="live_feed" className="flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-            <Radio className="h-3.5 w-3.5 text-rose-500" /> বিকাশ লাইভ এসএমএস ({bkashTransactions.length})
+            <Radio className="h-3.5 w-3.5 text-rose-500" /> bKash Live SMS ({bkashTransactions.length})
           </TabsTrigger>
           <TabsTrigger value="automation_guide" className="flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-            <Smartphone className="h-3.5 w-3.5 text-primary" /> অটোমেশন ও সিমুলেটর
+            <Smartphone className="h-3.5 w-3.5 text-primary" /> Automation & Simulator
           </TabsTrigger>
           <TabsTrigger value="merchant_gateway" className="flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-            <KeyRound className="h-3.5 w-3.5 text-amber-500" /> মার্চেন্ট গেটওয়ে এপিআই
+            <KeyRound className="h-3.5 w-3.5 text-amber-500" /> Merchant Gateway API
           </TabsTrigger>
         </TabsList>
 
@@ -541,7 +541,7 @@ export default function AdminPayments() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <input
                 className="w-full rounded-xl border border-input bg-card pl-10 pr-4 py-2.5 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-                placeholder="নাম, রোল বা TxID দিয়ে খোঁজো"
+                placeholder="Search by name, roll, or TxID..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -549,10 +549,10 @@ export default function AdminPayments() {
             <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0">
               {(["all", "pending", "verified", "rejected"] as const).map((f) => {
                 const labels: Record<string, string> = {
-                  all: "সব",
-                  pending: "পেন্ডিং",
-                  verified: "ভেরিফাইড",
-                  rejected: "রিজেক্টেড",
+                  all: "All",
+                  pending: "Pending",
+                  verified: "Verified",
+                  rejected: "Rejected",
                 };
                 return (
                   <button
@@ -576,12 +576,12 @@ export default function AdminPayments() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
-                    <th className="text-left p-3 font-semibold">নাম</th>
-                    <th className="text-left p-3 font-semibold">রোল</th>
+                    <th className="text-left p-3 font-semibold">Name</th>
+                    <th className="text-left p-3 font-semibold">Roll</th>
                     <th className="text-left p-3 font-semibold hidden md:table-cell">TxID</th>
-                    <th className="text-left p-3 font-semibold hidden lg:table-cell">মেথড</th>
-                    <th className="text-left p-3 font-semibold">স্ট্যাটাস</th>
-                    <th className="text-right p-3 font-semibold">অ্যাকশন</th>
+                    <th className="text-left p-3 font-semibold hidden lg:table-cell">Method</th>
+                    <th className="text-left p-3 font-semibold">Status</th>
+                    <th className="text-right p-3 font-semibold">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -590,7 +590,7 @@ export default function AdminPayments() {
                       <td className="p-3 font-medium">{r.name}</td>
                       <td className="p-3 font-mono text-xs">{r.roll}</td>
                       <td className="p-3 hidden md:table-cell font-mono text-xs font-bold text-primary">{r.tx_id}</td>
-                      <td className="p-3 hidden lg:table-cell">{r.payment_method === "bkash" ? "বিকাশ" : "নগদ"}</td>
+                      <td className="p-3 hidden lg:table-cell">{r.payment_method === "bkash" ? "bKash" : "Nagad"}</td>
                       <td className="p-3">
                         <StatusBadge status={r.status} />
                       </td>
@@ -599,21 +599,21 @@ export default function AdminPayments() {
                           <button
                             onClick={() => setSelected(r)}
                             className="p-2 rounded-lg hover:bg-muted transition-colors"
-                            title="বিস্তারিত"
+                            title="Details"
                           >
                             <Eye className="h-4 w-4 text-muted-foreground" />
                           </button>
                           <button
                             onClick={() => setEditing(r)}
                             className="p-2 rounded-lg hover:bg-muted transition-colors"
-                            title="এডিট"
+                            title="Edit"
                           >
                             <Edit className="h-4 w-4 text-primary" />
                           </button>
                           <button
                             onClick={() => handleDelete(r.id)}
                             className="p-2 rounded-lg hover:bg-destructive/10 transition-colors"
-                            title="ডিলিট"
+                            title="Delete"
                           >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </button>
@@ -622,14 +622,14 @@ export default function AdminPayments() {
                               <button
                                 onClick={() => updateStatus(r.id, "verified")}
                                 className="p-2 rounded-lg hover:bg-secondary/10 transition-colors"
-                                title="অ্যাপ্রুভ"
+                                title="Approve"
                               >
                                 <CheckCircle className="h-4 w-4 text-secondary" />
                               </button>
                               <button
                                 onClick={() => updateStatus(r.id, "rejected")}
                                 className="p-2 rounded-lg hover:bg-destructive/10 transition-colors"
-                                title="রিজেক্ট"
+                                title="Reject"
                               >
                                 <XCircle className="h-4 w-4 text-destructive" />
                               </button>
@@ -639,7 +639,7 @@ export default function AdminPayments() {
                             <button
                               onClick={() => {
                                 const msg = encodeURIComponent(
-                                  `অভিনন্দন ${r.name}! তোমার JU 52 Batch Day রেজিস্ট্রেশন সফল হয়েছে। ওয়েবসাইট থেকে তোমার ডিজিটাল আইডি কার্ডটি ডাউনলোড করে নাও।`
+                                  `Congratulations ${r.name}! Your JU 52 Batch Day registration is confirmed. Download your digital ID card from the website.`
                                 );
                                 window.open(`https://wa.me/88${r.phone}?text=${msg}`, "_blank");
                               }}
@@ -657,7 +657,7 @@ export default function AdminPayments() {
               </table>
             </div>
             {filtered.length === 0 && (
-              <div className="p-8 text-center text-muted-foreground text-sm">কোনো রেজিস্ট্রেশন পাওয়া যায়নি</div>
+              <div className="p-8 text-center text-muted-foreground text-sm">No registrations found</div>
             )}
           </div>
         </TabsContent>
@@ -667,10 +667,10 @@ export default function AdminPayments() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-display font-bold text-lg flex items-center gap-2">
-                মার্চেন্ট সিমে আসা রিয়েল-টাইম এসএমএস
+                Real-Time Merchant SMS Feed
               </h3>
               <p className="text-xs text-muted-foreground">
-                ফোন থেকে এসএমএস পৌঁছানো মাত্রই এখানে প্রদর্শিত হবে এবং স্বয়ংক্রিয়ভাবে স্টুডেন্টের সাথে মিলে যাবে।
+                SMS messages appear here the instant they arrive and automatically match with student registrations.
               </p>
             </div>
             <button
@@ -679,7 +679,7 @@ export default function AdminPayments() {
               className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-muted text-xs font-bold hover:bg-muted/80 transition-colors"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefetchingTx ? "animate-spin" : ""}`} />
-              রিফ্রেশ
+              Refresh
             </button>
           </div>
 
@@ -689,40 +689,40 @@ export default function AdminPayments() {
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
                     <th className="text-left p-3 font-semibold">TrxID</th>
-                    <th className="text-left p-3 font-semibold">টাকা</th>
-                    <th className="text-left p-3 font-semibold">প্রেরক নম্বর</th>
-                    <th className="text-left p-3 font-semibold hidden md:table-cell">রেফারেন্স</th>
-                    <th className="text-left p-3 font-semibold">অটো-ম্যাচ স্ট্যাটাস</th>
-                    <th className="text-left p-3 font-semibold hidden sm:table-cell">সময়</th>
-                    <th className="text-right p-3 font-semibold">ভিউ</th>
+                    <th className="text-left p-3 font-semibold">Amount</th>
+                    <th className="text-left p-3 font-semibold">Sender Number</th>
+                    <th className="text-left p-3 font-semibold hidden md:table-cell">Reference</th>
+                    <th className="text-left p-3 font-semibold">Auto-Match Status</th>
+                    <th className="text-left p-3 font-semibold hidden sm:table-cell">Time</th>
+                    <th className="text-right p-3 font-semibold">View</th>
                   </tr>
                 </thead>
                 <tbody>
                   {bkashTransactions.map((tx: any) => (
                     <tr key={tx.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
                       <td className="p-3 font-mono font-bold text-primary">{tx.trx_id}</td>
-                      <td className="p-3 font-bold">৳{tx.amount}</td>
-                      <td className="p-3 font-mono text-xs">{tx.sender_number || "অজানা"}</td>
+                      <td className="p-3 font-bold font-mono">৳{tx.amount}</td>
+                      <td className="p-3 font-mono text-xs">{tx.sender_number || "Unknown"}</td>
                       <td className="p-3 hidden md:table-cell text-xs">{tx.reference || "-"}</td>
                       <td className="p-3">
                         {tx.status === "matched" ? (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                            <CheckCircle className="h-3 w-3" /> রোল: {tx.matched_roll || "ম্যাচড"}
+                            <CheckCircle className="h-3 w-3" /> Roll: {tx.matched_roll || "Matched"}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                            ⏳ অপূর্ণ (Unclaimed)
+                            ⏳ Unclaimed
                           </span>
                         )}
                       </td>
-                      <td className="p-3 hidden sm:table-cell text-xs text-muted-foreground">
-                        {new Date(tx.created_at).toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })}
+                      <td className="p-3 hidden sm:table-cell text-xs text-muted-foreground font-mono">
+                        {new Date(tx.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
                       </td>
                       <td className="p-3 text-right">
                         <button
                           onClick={() => setSelectedTx(tx)}
                           className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground"
-                          title="র এসএমএস দেখুন"
+                          title="View raw SMS"
                         >
                           <Eye className="h-4 w-4" />
                         </button>
@@ -735,7 +735,7 @@ export default function AdminPayments() {
             {bkashTransactions.length === 0 && (
               <div className="p-12 text-center text-muted-foreground text-sm">
                 <Radio className="h-8 w-8 mx-auto mb-2 text-muted-foreground/40" />
-                এখনো কোনো বিকাশ এসএমএস পৌঁছায়নি। নিচের "অটোমেশন সেটআপ ও সিমুলেটর" ট্যাব থেকে টেস্ট এসএমএস পাঠিয়ে পরীক্ষা করুন।
+                No bKash SMS received yet. Test it by sending a sample SMS from the "Automation & Simulator" tab.
               </div>
             )}
           </div>
@@ -750,9 +750,9 @@ export default function AdminPayments() {
                 📱
               </div>
               <div>
-                <h3 className="font-display font-bold text-lg">অ্যান্ড্রয়েড ফোন এসএমএস ফরওয়ার্ডার সেটআপ (২ মিনিটে)</h3>
+                <h3 className="font-display font-bold text-lg">Android SMS Forwarder Setup (2 Minutes)</h3>
                 <p className="text-xs text-muted-foreground">
-                  বিকাশ মার্চেন্ট সিমটি যেকোনো সাধারণ অ্যান্ড্রয়েড ফোনে রেখে এই ৩টি সহজ স্টেপ সম্পন্ন করুন।
+                  Insert the bKash merchant SIM into any Android phone and complete these 3 simple steps.
                 </p>
               </div>
             </div>
@@ -760,31 +760,31 @@ export default function AdminPayments() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
               <div className="p-4 rounded-xl bg-muted/40 border border-border space-y-2">
                 <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center">
-                  ১
+                  1
                 </span>
-                <h4 className="font-bold text-sm">অ্যাপ ডাউনলোড করুন</h4>
+                <h4 className="font-bold text-sm">Download the App</h4>
                 <p className="text-xs text-muted-foreground">
-                  Google Play Store থেকে <strong>"SMS Forwarder"</strong> (বা <strong>"MacroDroid"</strong>) অ্যাপটি ফ্রি ইন্সটল করুন।
+                  Install <strong>"SMS Forwarder"</strong> (or <strong>"MacroDroid"</strong>) for free from the Google Play Store.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-muted/40 border border-border space-y-2">
                 <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center">
-                  ২
+                  2
                 </span>
-                <h4 className="font-bold text-sm">ফিল্টার রুল যোগ করুন</h4>
+                <h4 className="font-bold text-sm">Add a Filter Rule</h4>
                 <p className="text-xs text-muted-foreground">
-                  প্রেরক ফিল্টারে <strong>bKash</strong> অথবা <strong>16247</strong> লিখে দিন, যাতে কেবল বিকাশের মেসেজগুলোই ফরোয়ার্ড হয়।
+                  Set the sender filter to <strong>bKash</strong> or <strong>16247</strong> so only bKash messages are forwarded.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-muted/40 border border-border space-y-2">
                 <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center">
-                  ৩
+                  3
                 </span>
-                <h4 className="font-bold text-sm">Webhook লিংক সেভ করুন</h4>
+                <h4 className="font-bold text-sm">Save Webhook URL</h4>
                 <p className="text-xs text-muted-foreground">
-                  টার্গেট মেথড হিসেবে <strong>POST Webhook</strong> নির্বাচন করে নিচের URL ও Headers পেস্ট করে দিন।
+                  Choose <strong>POST Webhook</strong> as the target method and paste the URL and headers below.
                 </p>
               </div>
             </div>
@@ -799,7 +799,7 @@ export default function AdminPayments() {
                     className="text-xs text-primary font-bold flex items-center gap-1 hover:underline"
                   >
                     {copiedKey === "url" ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                    কপি করুন
+                    Copy
                   </button>
                 </div>
                 <div className="p-2.5 rounded-lg bg-card border font-mono text-xs break-all select-all">
@@ -815,7 +815,7 @@ export default function AdminPayments() {
                     className="text-xs text-primary font-bold flex items-center gap-1 hover:underline"
                   >
                     {copiedKey === "key" ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                    কপি করুন
+                    Copy
                   </button>
                 </div>
                 <div className="p-2.5 rounded-lg bg-card border font-mono text-xs break-all select-all">
@@ -839,10 +839,10 @@ export default function AdminPayments() {
           <div className="rounded-2xl bg-gradient-to-br from-card to-muted/50 border border-primary/20 p-5 sm:p-6 space-y-4 shadow-sm">
             <div className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
-              <h3 className="font-display font-bold text-lg">টেস্ট এসএমএস সিমুলেটর</h3>
+              <h3 className="font-display font-bold text-lg">Test SMS Simulator</h3>
             </div>
             <p className="text-xs text-muted-foreground">
-              ফোনে সিম ঢুকানোর আগেই নিচে যেকোনো বিকাশ মেসেজ পেস্ট করে পরীক্ষা করুন কীভাবে ট্রানজ্যাকশন আইডি পার্স হয়ে অটোমেটিক রেজিস্ট্রেশনের সাথে ম্যাচ করে।
+              Paste any bKash SMS below to test how the transaction ID is parsed and automatically matched with registrations before inserting the SIM into a phone.
             </p>
 
             <div className="space-y-2">
@@ -850,7 +850,7 @@ export default function AdminPayments() {
                 className="w-full rounded-xl border border-input bg-card p-3 font-mono text-xs h-24 focus:ring-2 focus:ring-primary/30 outline-none"
                 value={simulatorSms}
                 onChange={(e) => setSimulatorSms(e.target.value)}
-                placeholder="এখানে বিকাশের এসএমএস পেস্ট করুন..."
+                placeholder="Paste a bKash SMS here..."
               />
 
               <div className="flex flex-wrap gap-2">
@@ -863,7 +863,7 @@ export default function AdminPayments() {
                   }
                   className="px-2.5 py-1 rounded-lg bg-muted text-[11px] font-semibold hover:bg-muted/80"
                 >
-                  স্যাম্পল ১ (মার্চেন্ট পেমেন্ট)
+                  Sample 1 (Merchant Payment)
                 </button>
                 <button
                   type="button"
@@ -874,7 +874,7 @@ export default function AdminPayments() {
                   }
                   className="px-2.5 py-1 rounded-lg bg-muted text-[11px] font-semibold hover:bg-muted/80"
                 >
-                  স্যাম্পল ২ (কাউন্টার পেমেন্ট)
+                  Sample 2 (Counter Payment)
                 </button>
               </div>
             </div>
@@ -885,7 +885,7 @@ export default function AdminPayments() {
               className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-display font-bold text-sm transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 shadow-md disabled:opacity-50"
             >
               {simulating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Zap className="h-4 w-4 fill-current" />}
-              টেস্ট সিমুলেট ও সেভ করুন 🚀
+              Simulate & Save Test SMS 🚀
             </button>
 
             {simulatorResult && (
@@ -895,17 +895,17 @@ export default function AdminPayments() {
                 className="p-4 rounded-xl bg-card border border-emerald-500/40 text-xs space-y-1.5"
               >
                 <p className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle className="h-4 w-4" /> পার্স সফল হয়েছে!
+                  <CheckCircle className="h-4 w-4" /> Parsed Successfully!
                 </p>
                 <div className="grid grid-cols-2 gap-2 pt-1 font-mono">
                   <div>TrxID: <span className="font-bold text-primary">{simulatorResult.trx_id}</span></div>
-                  <div>টাকা: <span className="font-bold">৳{simulatorResult.amount}</span></div>
-                  <div>প্রেরক: <span>{simulatorResult.sender || "N/A"}</span></div>
-                  <div>স্ট্যাটাস: <span className="font-bold uppercase text-emerald-600">{simulatorResult.status}</span></div>
+                  <div>Amount: <span className="font-bold">৳{simulatorResult.amount}</span></div>
+                  <div>Sender: <span>{simulatorResult.sender || "N/A"}</span></div>
+                  <div>Status: <span className="font-bold uppercase text-emerald-600">{simulatorResult.status}</span></div>
                 </div>
                 {simulatorResult.matched_roll && (
                   <p className="font-bold text-primary pt-1">
-                    🎯 রোল {simulatorResult.matched_roll}-এর পেন্ডিং রেজিস্ট্রেশনের সাথে সাথে সাথে মিলে গেছে!
+                    🎯 Instantly matched with pending registration for Roll {simulatorResult.matched_roll}!
                   </p>
                 )}
               </motion.div>
@@ -924,13 +924,13 @@ export default function AdminPayments() {
                 </div>
                 <div>
                   <h3 className="font-display font-bold text-base sm:text-lg flex items-center gap-2">
-                    বিকাশ মার্চেন্ট গেটওয়ে সেটআপ ও লাইভ টেস্ট
-                    <span className="text-[10px] px-2 py-0.5 rounded-full font-sans bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30">
+                    bKash Merchant Gateway Setup & Live Test
+                    <span className="text-[10px] px-2 py-0.5 rounded-full font-body bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/30">
                       PGW Tokenized API
                     </span>
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    আপনার এপিআই প্রোভাইডারের দেওয়া বিকাশ ক্রেডেনশিয়াল এখানে ইনপুট করে সেভ করুন এবং নিচের বাটন দিয়ে সরাসরি বিকাশ সার্ভারের সাথে টেস্ট করুন।
+                    Enter the bKash credentials provided by your API provider, save them, and test directly against the bKash server below.
                   </p>
                 </div>
               </div>
@@ -938,9 +938,9 @@ export default function AdminPayments() {
               {/* Status & Active Toggle */}
               <div className="flex items-center gap-3 bg-card px-4 py-2.5 rounded-xl border border-border shadow-sm shrink-0">
                 <div className="text-right">
-                  <p className="text-xs font-bold leading-tight">গেটওয়ে স্ট্যাটাস</p>
+                  <p className="text-xs font-bold leading-tight">Gateway Status</p>
                   <p className={`text-[11px] font-semibold ${gatewayConfig.is_enabled ? "text-emerald-500" : "text-muted-foreground"}`}>
-                    {gatewayConfig.is_enabled ? "● সক্রিয় (Live)" : "○ নিষ্ক্রিয় (Off)"}
+                    {gatewayConfig.is_enabled ? "● Active (Live)" : "○ Inactive (Off)"}
                   </p>
                 </div>
                 <Switch
@@ -960,7 +960,7 @@ export default function AdminPayments() {
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <div className="flex items-center gap-2">
                     <Server className="h-4 w-4 text-primary" />
-                    <h4 className="font-display font-bold text-sm">গেটওয়ে এপিআই ক্রেডেনশিয়াল</h4>
+                    <h4 className="font-display font-bold text-sm">Gateway API Credentials</h4>
                   </div>
                   {/* Environment Selector */}
                   <div className="flex items-center bg-muted p-1 rounded-xl text-xs font-bold">
@@ -979,7 +979,7 @@ export default function AdminPayments() {
                           : "text-muted-foreground hover:text-foreground"
                       }`}
                     >
-                      🧪 Sandbox (টেস্ট)
+                      🧪 Sandbox (Test)
                     </button>
                     <button
                       type="button"
@@ -1007,7 +1007,7 @@ export default function AdminPayments() {
                   <div className="space-y-1.5">
                     <label className="font-semibold text-foreground flex items-center justify-between">
                       <span>App Key <span className="text-destructive">*</span></span>
-                      <span className="text-[10px] text-muted-foreground">বিকাশ পোর্টাল থেকে প্রাপ্ত কী</span>
+                      <span className="text-[10px] text-muted-foreground">Key from bKash developer portal</span>
                     </label>
                     <input
                       type="text"
@@ -1094,7 +1094,7 @@ export default function AdminPayments() {
                       ) : (
                         <Check className="h-4 w-4" />
                       )}
-                      ক্রেডেনশিয়াল সেভ করুন 💾
+                      Save Credentials 💾
                     </button>
 
                     <button
@@ -1108,7 +1108,7 @@ export default function AdminPayments() {
                       ) : (
                         <Zap className="h-4 w-4 fill-current" />
                       )}
-                      ⚡ এপিআই কানেকশন টেস্ট করুন
+                      ⚡ Test API Connection
                     </button>
                   </div>
                 </div>
@@ -1134,12 +1134,12 @@ export default function AdminPayments() {
                       )}
                       <h4 className="font-display font-bold text-sm">
                         {testResult.statusCode === "0000" || testResult.id_token
-                          ? "🎉 এপিআই সংযোগ সফল! (Token Granted)"
-                          : "⚠️ বিকাশ এপিআই কানেকশন ত্রুটি"}
+                          ? "🎉 API Connection Successful! (Token Granted)"
+                          : "⚠️ bKash API Connection Error"}
                       </h4>
                     </div>
                     <span className="text-[11px] font-mono text-muted-foreground">
-                      টেস্ট সময়: {testResult.timestamp}
+                      Tested at: {testResult.timestamp}
                     </span>
                   </div>
 
@@ -1167,21 +1167,21 @@ export default function AdminPayments() {
 
                   {testResult.statusMessage && (
                     <div className="p-3 rounded-xl bg-card/80 border border-border/50 text-xs">
-                      <span className="font-bold">সার্ভার মেসেজ: </span>
+                      <span className="font-bold">Server Message: </span>
                       <span>{testResult.statusMessage}</span>
                     </div>
                   )}
 
                   {testResult.hint && (
                     <p className="text-xs text-muted-foreground italic">
-                      💡 পরামর্শ: {testResult.hint}
+                      💡 Hint: {testResult.hint}
                     </p>
                   )}
 
                   {/* Raw JSON Accordion */}
                   <details className="text-[11px] font-mono bg-black/10 dark:bg-black/40 rounded-xl p-3 border border-border/40">
                     <summary className="cursor-pointer font-bold select-none text-muted-foreground hover:text-foreground">
-                      সার্ভার থেকে প্রাপ্ত Raw Response (JSON)
+                      Raw Server Response (JSON)
                     </summary>
                     <pre className="mt-2 overflow-x-auto p-2 bg-background/50 rounded-lg text-[10px] leading-tight">
                       {JSON.stringify(testResult, null, 2)}
@@ -1197,13 +1197,13 @@ export default function AdminPayments() {
               <div className="rounded-2xl bg-card border border-border p-5 shadow-card space-y-4">
                 <div className="flex items-center gap-2 border-b border-border pb-3">
                   <Globe className="h-4 w-4 text-primary" />
-                  <h4 className="font-display font-bold text-sm">বিকাশ পোর্টাল কনফিগারেশন</h4>
+                  <h4 className="font-display font-bold text-sm">bKash Portal Configuration</h4>
                 </div>
 
                 <div className="space-y-3 text-xs">
                   {/* Callback URL */}
                   <div className="space-y-1">
-                    <label className="font-semibold text-foreground">Callback URL (ফরওয়ার্ডিং):</label>
+                    <label className="font-semibold text-foreground">Callback URL (Forwarding):</label>
                     <div className="flex items-center gap-1.5">
                       <input
                         readOnly
@@ -1214,7 +1214,7 @@ export default function AdminPayments() {
                         type="button"
                         onClick={() => copyToClipboard(gatewayConfig.callback_url, "callback_url")}
                         className="p-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors shrink-0"
-                        title="কপি করুন"
+                        title="Copy"
                       >
                         {copiedKey === "callback_url" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                       </button>
@@ -1223,7 +1223,7 @@ export default function AdminPayments() {
 
                   {/* Whitelisted Domain */}
                   <div className="space-y-1">
-                    <label className="font-semibold text-foreground">হোয়াইটলিস্টেড ডোমেইন:</label>
+                    <label className="font-semibold text-foreground">Whitelisted Domain:</label>
                     <div className="flex items-center gap-1.5">
                       <span className="flex-1 rounded-lg border border-input bg-muted px-2.5 py-1.5 font-mono text-[11px] font-bold text-foreground">
                         batchday52ju.xyz
@@ -1232,7 +1232,7 @@ export default function AdminPayments() {
                         type="button"
                         onClick={() => copyToClipboard("batchday52ju.xyz", "domain")}
                         className="p-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors shrink-0"
-                        title="কপি করুন"
+                        title="Copy"
                       >
                         {copiedKey === "domain" ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                       </button>
@@ -1245,26 +1245,26 @@ export default function AdminPayments() {
               <div className="rounded-2xl bg-card border border-border p-5 shadow-card space-y-3 text-xs leading-relaxed">
                 <div className="flex items-center gap-2 border-b border-border pb-2.5">
                   <ShieldAlert className="h-4 w-4 text-amber-500" />
-                  <h4 className="font-display font-bold text-sm">এপিআই সরবরাহকারীর করণীয়</h4>
+                  <h4 className="font-display font-bold text-sm">API Provider Setup Checklist</h4>
                 </div>
 
                 <ol className="list-decimal list-inside space-y-2 text-muted-foreground">
                   <li>
-                    <span className="font-bold text-foreground">ক্রেডেনশিয়াল ইনপুট:</span> আপনার বিকাশ পোর্টাল বা ড্যাশবোর্ড থেকে <code className="bg-muted px-1 rounded text-primary">App Key</code>, <code className="bg-muted px-1 rounded text-primary">App Secret</code>, <code className="bg-muted px-1 rounded text-primary">Username</code> ও <code className="bg-muted px-1 rounded text-primary">Password</code> ইনপুট দিন।
+                    <span className="font-bold text-foreground">Enter Credentials:</span> Input your <code className="bg-muted px-1 rounded text-primary">App Key</code>, <code className="bg-muted px-1 rounded text-primary">App Secret</code>, <code className="bg-muted px-1 rounded text-primary">Username</code>, and <code className="bg-muted px-1 rounded text-primary">Password</code> from your bKash portal.
                   </li>
                   <li>
-                    <span className="font-bold text-foreground">এনভায়রনমেন্ট নির্বাচন:</span> যদি টেস্ট অ্যাকাউন্ট হয় তবে <strong>Sandbox</strong>, আর লাইভ অ্যাকাউন্ট হলে <strong>Production</strong> সিলেক্ট করুন।
+                    <span className="font-bold text-foreground">Select Environment:</span> Choose <strong>Sandbox</strong> for test accounts or <strong>Production</strong> for live accounts.
                   </li>
                   <li>
-                    <span className="font-bold text-foreground">ডোমেইন হোয়াইটলিস্ট:</span> বিকাশ টিমের কাছে <code className="bg-muted px-1 rounded text-foreground font-mono">batchday52ju.xyz</code> ডোমেইনটি হোয়াইটলিস্ট করানো থাকতে হবে।
+                    <span className="font-bold text-foreground">Domain Whitelisting:</span> Ensure <code className="bg-muted px-1 rounded text-foreground font-mono">batchday52ju.xyz</code> is whitelisted with the bKash team.
                   </li>
                   <li>
-                    <span className="font-bold text-foreground">সেভ ও টেস্ট:</span> "ক্রেডেনশিয়াল সেভ করুন" চাপুন, এরপর "এপিআই কানেকশন টেস্ট করুন" বাটনে ক্লিক করে সরাসরি গ্রিন ভেরিফিকেশন নিশ্চিত করুন।
+                    <span className="font-bold text-foreground">Save & Test:</span> Click "Save Credentials", then click "Test API Connection" to confirm a green verified status.
                   </li>
                 </ol>
 
                 <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-800 dark:text-amber-200 mt-2">
-                  🔒 <strong>নিরাপত্তা গ্যারান্টি:</strong> আপনার <code className="font-mono">App Secret</code> ও <code className="font-mono">Password</code> ডাটাবেজে রো-লেভেল সিকিউরিটি (RLS) দ্বারা সংরক্ষিত থাকে এবং সাধারণ ভিজিটরদের কাছে কখনো উন্মুক্ত হবে না।
+                  🔒 <strong>Security Guarantee:</strong> Your <code className="font-mono">App Secret</code> and <code className="font-mono">Password</code> are protected by Row-Level Security (RLS) in the database and are never exposed to regular visitors.
                 </div>
               </div>
             </div>
@@ -1276,7 +1276,7 @@ export default function AdminPayments() {
       <Dialog open={!!selected} onOpenChange={() => setSelected(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-display">রেজিস্ট্রেশন বিস্তারিত</DialogTitle>
+            <DialogTitle className="font-display">Registration Details</DialogTitle>
           </DialogHeader>
           {selected && (
             <div className="space-y-3 text-sm">
@@ -1284,22 +1284,22 @@ export default function AdminPayments() {
                 <div className="rounded-lg overflow-hidden border border-border">
                   <img
                     src={selected.photo_url}
-                    alt="পেমেন্ট ছবি"
+                    alt="Payment screenshot"
                     className="w-full max-h-48 object-contain bg-muted"
                   />
                 </div>
               )}
               {[
-                ["নাম", selected.name],
-                ["রোল", selected.roll],
-                ["ফোন", selected.phone],
-                ["ডিপার্টমেন্ট", selected.department],
-                ["হল", selected.hall],
-                ["টি-শার্ট", selected.tshirt_size],
-                ["পেমেন্ট মেথড", selected.payment_method === "bkash" ? "বিকাশ" : "নগদ"],
+                ["Name", selected.name],
+                ["Roll", selected.roll],
+                ["Phone", selected.phone],
+                ["Department", selected.department],
+                ["Hall", selected.hall],
+                ["T-Shirt", selected.tshirt_size],
+                ["Payment Method", selected.payment_method === "bkash" ? "bKash" : "Nagad"],
                 ["TxID", selected.tx_id],
-                ["সেন্ডার নম্বর", selected.sender_number],
-                ["তারিখ", new Date(selected.created_at).toLocaleDateString("bn-BD")],
+                ["Sender Number", selected.sender_number],
+                ["Date", new Date(selected.created_at).toLocaleDateString("en-US")],
               ].map(([label, value]) => (
                 <div key={label} className="flex justify-between py-1.5 border-b border-border last:border-0">
                   <span className="text-muted-foreground">{label}</span>
@@ -1307,7 +1307,7 @@ export default function AdminPayments() {
                 </div>
               ))}
               <div className="flex justify-between items-center pt-2">
-                <span className="text-muted-foreground">স্ট্যাটাস</span>
+                <span className="text-muted-foreground">Status</span>
                 <StatusBadge status={selected.status} />
               </div>
               {selected.status === "pending" && (
@@ -1316,13 +1316,13 @@ export default function AdminPayments() {
                     onClick={() => updateStatus(selected.id, "verified")}
                     className="flex-1 py-2.5 rounded-xl bg-secondary text-secondary-foreground font-display font-bold text-sm transition-transform hover:scale-[1.02]"
                   >
-                    ✅ অ্যাপ্রুভ
+                    ✅ Approve
                   </button>
                   <button
                     onClick={() => updateStatus(selected.id, "rejected")}
                     className="flex-1 py-2.5 rounded-xl bg-destructive text-destructive-foreground font-display font-bold text-sm transition-transform hover:scale-[1.02]"
                   >
-                    ❌ রিজেক্ট
+                    ❌ Reject
                   </button>
                 </div>
               )}
@@ -1335,13 +1335,13 @@ export default function AdminPayments() {
       <Dialog open={!!editing} onOpenChange={() => setEditing(null)}>
         <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="font-display">তথ্য এডিট করুন</DialogTitle>
+            <DialogTitle className="font-display">Edit Registration</DialogTitle>
           </DialogHeader>
           {editing && (
             <form onSubmit={handleEdit} className="space-y-4 pt-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-muted-foreground">নাম</label>
+                  <label className="text-xs font-bold text-muted-foreground">Name</label>
                   <input
                     className="w-full rounded-lg border p-2 text-sm"
                     value={editing.name}
@@ -1349,23 +1349,23 @@ export default function AdminPayments() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-muted-foreground">রোল</label>
+                  <label className="text-xs font-bold text-muted-foreground">Roll</label>
                   <input
-                    className="w-full rounded-lg border p-2 text-sm"
+                    className="w-full rounded-lg border p-2 text-sm font-mono"
                     value={editing.roll}
                     onChange={(e) => setEditing({ ...editing, roll: e.target.value })}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-muted-foreground">ফোন</label>
+                  <label className="text-xs font-bold text-muted-foreground">Phone</label>
                   <input
-                    className="w-full rounded-lg border p-2 text-sm"
+                    className="w-full rounded-lg border p-2 text-sm font-mono"
                     value={editing.phone}
                     onChange={(e) => setEditing({ ...editing, phone: e.target.value })}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-muted-foreground">ডিপার্টমেন্ট</label>
+                  <label className="text-xs font-bold text-muted-foreground">Department</label>
                   <input
                     className="w-full rounded-lg border p-2 text-sm"
                     value={editing.department}
@@ -1373,7 +1373,7 @@ export default function AdminPayments() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-muted-foreground">হল</label>
+                  <label className="text-xs font-bold text-muted-foreground">Hall</label>
                   <input
                     className="w-full rounded-lg border p-2 text-sm"
                     value={editing.hall}
@@ -1389,23 +1389,23 @@ export default function AdminPayments() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-muted-foreground">সেন্ডার নম্বর</label>
+                  <label className="text-xs font-bold text-muted-foreground">Sender Number</label>
                   <input
-                    className="w-full rounded-lg border p-2 text-sm"
+                    className="w-full rounded-lg border p-2 text-sm font-mono"
                     value={editing.sender_number}
                     onChange={(e) => setEditing({ ...editing, sender_number: e.target.value })}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-muted-foreground">স্ট্যাটাস</label>
+                  <label className="text-xs font-bold text-muted-foreground">Status</label>
                   <select
                     className="w-full rounded-lg border p-2 text-sm bg-background"
                     value={editing.status}
                     onChange={(e) => setEditing({ ...editing, status: e.target.value as any })}
                   >
-                    <option value="pending">পেন্ডিং</option>
-                    <option value="verified">ভেরিফাইড</option>
-                    <option value="rejected">রিজেক্টেড</option>
+                    <option value="pending">Pending</option>
+                    <option value="verified">Verified</option>
+                    <option value="rejected">Rejected</option>
                   </select>
                 </div>
               </div>
@@ -1414,14 +1414,14 @@ export default function AdminPayments() {
                   type="submit"
                   className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground font-display font-bold text-sm"
                 >
-                  সেভ করুন
+                  Save Changes
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditing(null)}
                   className="px-6 py-2.5 rounded-xl bg-muted font-display font-bold text-sm"
                 >
-                  বাতিল
+                  Cancel
                 </button>
               </div>
             </form>
@@ -1433,20 +1433,20 @@ export default function AdminPayments() {
       <Dialog open={!!selectedTx} onOpenChange={() => setSelectedTx(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="font-display">বিকাশ র এসএমএস বিস্তারিত</DialogTitle>
+            <DialogTitle className="font-display">bKash Raw SMS Details</DialogTitle>
           </DialogHeader>
           {selectedTx && (
             <div className="space-y-3 text-sm">
               <div className="p-3 rounded-xl bg-muted font-mono text-xs whitespace-pre-wrap break-words border">
-                {selectedTx.raw_sms || "কোনো র এসএমএস সংরক্ষণ করা হয়নি"}
+                {selectedTx.raw_sms || "No raw SMS saved"}
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div>TrxID: <span className="font-bold text-primary">{selectedTx.trx_id}</span></div>
-                <div>টাকা: <span className="font-bold">৳{selectedTx.amount}</span></div>
-                <div>প্রেরক: <span>{selectedTx.sender_number || "N/A"}</span></div>
-                <div>রেফারেন্স: <span>{selectedTx.reference || "N/A"}</span></div>
-                <div>স্ট্যাটাস: <span className="font-bold uppercase text-emerald-600">{selectedTx.status}</span></div>
-                <div>ম্যাচড রোল: <span className="font-bold">{selectedTx.matched_roll || "নেই"}</span></div>
+                <div>TrxID: <span className="font-bold font-mono text-primary">{selectedTx.trx_id}</span></div>
+                <div>Amount: <span className="font-bold font-mono">৳{selectedTx.amount}</span></div>
+                <div>Sender: <span className="font-mono">{selectedTx.sender_number || "N/A"}</span></div>
+                <div>Reference: <span>{selectedTx.reference || "N/A"}</span></div>
+                <div>Status: <span className="font-bold uppercase text-emerald-600">{selectedTx.status}</span></div>
+                <div>Matched Roll: <span className="font-bold font-mono">{selectedTx.matched_roll || "None"}</span></div>
               </div>
             </div>
           )}
@@ -1463,9 +1463,9 @@ function StatusBadge({ status }: { status: string }) {
     rejected: "bg-destructive/10 text-destructive",
   };
   const labels: Record<string, string> = {
-    pending: "পেন্ডিং",
-    verified: "ভেরিফাইড",
-    rejected: "রিজেক্টেড",
+    pending: "Pending",
+    verified: "Verified",
+    rejected: "Rejected",
   };
   return (
     <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold ${config[status]}`}>

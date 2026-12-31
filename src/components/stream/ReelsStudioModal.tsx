@@ -185,7 +185,7 @@ export default function ReelsStudioModal({
       setStep(2);
     } catch (err: any) {
       toast({
-        title: "ভিডিওর দৈর্ঘ্যে সমস্যা",
+        title: "Video length issue",
         description: err.message,
         variant: "destructive",
       });
@@ -231,8 +231,8 @@ export default function ReelsStudioModal({
 
     if (!name.trim()) {
       toast({
-        title: "তোমার নাম লিখো",
-        description: "রিলসে তোমার নাম থাকা আবশ্যক।",
+        title: "Enter your name",
+        description: "Your name is required to post a reel.",
         variant: "destructive",
       });
       setActiveTab("details");
@@ -241,7 +241,7 @@ export default function ReelsStudioModal({
 
     if (!dept.trim()) {
       toast({
-        title: "ডিপার্টমেন্ট নির্বাচন করো",
+        title: "Select your department",
         variant: "destructive",
       });
       setActiveTab("details");
@@ -307,9 +307,9 @@ export default function ReelsStudioModal({
       if (error) throw error;
 
       toast({
-        title: "🎉 রিলস ড্রপ সফল হয়েছে!",
+        title: "🎉 Reel dropped successfully!",
         description:
-          "তোমার রিলসটি হাই-স্পিড ক্লাউড সিডিএন ও মিউজিকসহ সরাসরি ফিডে লাইভ হয়েছে!",
+          "Your reel is now live on the feed via high-speed cloud CDN!",
       });
 
       if (bgAudioRef.current) {
@@ -320,7 +320,7 @@ export default function ReelsStudioModal({
     } catch (err: any) {
       console.error("Upload failed:", err);
       toast({
-        title: "আপলোড ব্যর্থ হয়েছে",
+        title: "Upload failed",
         description: err.message,
         variant: "destructive",
       });
@@ -342,7 +342,7 @@ export default function ReelsStudioModal({
               <button
                 onClick={() => setStep(1)}
                 className="p-1 -ml-1 text-zinc-400 hover:text-white rounded-full hover:bg-white/10 transition-colors"
-                title="ফিরে যান"
+                title="Go back"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -363,7 +363,7 @@ export default function ReelsStudioModal({
                 onClick={handlePublish}
                 className="bg-gradient-to-r from-amber-500 via-rose-600 to-pink-600 hover:from-amber-400 hover:to-pink-500 text-white font-semibold text-xs px-3.5 rounded-full shadow-lg shadow-amber-600/30 gap-1"
               >
-                <span>শেয়ার করো</span>
+                <span>Share</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Button>
             )}
@@ -384,12 +384,12 @@ export default function ReelsStudioModal({
               <Video className="w-10 h-10 animate-bounce" />
             </div>
 
-            <h2 className="text-xl font-bold mb-2">
-              তোমার ব্যাচ-ডে রিলস ড্রপ করো
+            <h2 className="text-xl font-display font-bold mb-2">
+              Drop Your Batch Day Reel
             </h2>
-            <p className="text-xs text-zinc-400 max-w-xs mb-8 leading-relaxed">
-              সর্বোচ্চ ৪৫ সেকেন্ডের ভিডিও সিলেক্ট করো। সিনেমাটিক ফিল্টার ও
-              ট্রেন্ডিং ব্যাকগ্রাউন্ড মিউজিক যুক্ত করতে পারবে!
+            <p className="text-xs text-zinc-400 max-w-xs mb-8 leading-relaxed font-body">
+              Select a video up to 45 seconds long. Add cinematic filters and
+              trending background music!
             </p>
 
             <label className="cursor-pointer group">
@@ -399,24 +399,24 @@ export default function ReelsStudioModal({
                 onChange={handleFileSelect}
                 className="hidden"
               />
-              <div className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-rose-600 to-pink-600 text-white font-bold text-sm shadow-xl shadow-amber-600/30 group-hover:scale-105 active:scale-95 transition-all">
+              <div className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-rose-600 to-pink-600 text-white font-display font-bold text-sm shadow-xl shadow-amber-600/30 group-hover:scale-105 active:scale-95 transition-all">
                 <Upload className="w-4 h-4" />
-                <span>ভিডিও বেছে নাও</span>
+                <span>Choose Video</span>
               </div>
             </label>
 
             <div className="mt-8 grid grid-cols-2 gap-3 text-left max-w-xs w-full text-[11px] text-zinc-400">
               <div className="p-2.5 rounded-xl bg-white/5 border border-white/5">
                 <span className="text-amber-400 font-bold block mb-0.5">
-                  ✨ লাইভ ফিল্টার
+                  ✨ Live Filters
                 </span>
-                Golden Hour, Vintage ও 700 Acres
+                Golden Hour, Vintage &amp; 700 Acres
               </div>
               <div className="p-2.5 rounded-xl bg-white/5 border border-white/5">
                 <span className="text-pink-400 font-bold block mb-0.5">
-                  🎵 ট্রেন্ডিং মিউজিক
+                  🎵 Trending Music
                 </span>
-                শিরোনামহীন, অরিজিৎ ও যেকোনো গান
+                Shironamhin, Arijit &amp; any track
               </div>
             </div>
           </div>
@@ -517,7 +517,7 @@ export default function ReelsStudioModal({
                     {uploadProgress.message}
                   </p>
                   <p className="text-xs text-zinc-400 mb-4">
-                    ভিডিও এনকোডিং ও ঢাকা এজ সিডিএন-এ প্রসেস হচ্ছে...
+                    Encoding video and processing on Dhaka Edge CDN...
                   </p>
                   <div className="w-56 h-2 bg-white/10 rounded-full overflow-hidden">
                     <div
@@ -545,7 +545,7 @@ export default function ReelsStudioModal({
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>ফিল্টার ({REEL_FILTERS.length})</span>
+                  <span>Filters ({REEL_FILTERS.length})</span>
                 </button>
 
                 <button
@@ -557,7 +557,7 @@ export default function ReelsStudioModal({
                   }`}
                 >
                   <Music2 className="w-3.5 h-3.5" />
-                  <span>মিউজিক ট্র্যাক</span>
+                  <span>Music Track</span>
                 </button>
 
                 <button
@@ -569,7 +569,7 @@ export default function ReelsStudioModal({
                   }`}
                 >
                   <Sliders className="w-3.5 h-3.5" />
-                  <span>ক্যাপশন ও নাম</span>
+                  <span>Caption &amp; Info</span>
                 </button>
               </div>
 
@@ -624,7 +624,7 @@ export default function ReelsStudioModal({
                     <Input
                       value={musicSearchQuery}
                       onChange={(e) => setMusicSearchQuery(e.target.value)}
-                      placeholder="যেকোনো গান বা শিল্পী খুঁজুন (যেমন: শিরোনামহীন, অরিজিৎ...)"
+                      placeholder="Search any song or artist (e.g. Shironamhin, Arijit...)"
                       className="h-8 pl-8 pr-7 text-xs bg-white/5 border-white/10 text-white placeholder:text-zinc-500 rounded-xl"
                     />
                     {isSearchingMusic ? (
@@ -669,10 +669,10 @@ export default function ReelsStudioModal({
                       </div>
                       <div>
                         <p className="text-xs font-bold leading-tight">
-                          শুধু আসল ভিডিও সাউন্ড
+                          Original Video Audio Only
                         </p>
                         <p className="text-[10px] text-zinc-400">
-                          কোনো ব্যাকগ্রাউন্ড মিউজিক ছাড়া
+                          No background music
                         </p>
                       </div>
                     </div>
@@ -685,8 +685,8 @@ export default function ReelsStudioModal({
                   <div className="flex flex-col gap-1.5">
                     <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider px-1">
                       {musicSearchQuery
-                        ? `খোঁজার ফলাফল (${searchResults.length})`
-                        : "🔥 ট্রেন্ডিং ও ক্যাম্পাস ফেভারিট গান"}
+                        ? `Search Results (${searchResults.length})`
+                        : "🔥 Trending & Campus Favorites"}
                     </p>
 
                     {(musicSearchQuery ? searchResults : recommendations).map(
@@ -721,11 +721,11 @@ export default function ReelsStudioModal({
                             <div className="flex items-center gap-2 flex-shrink-0">
                               {isSelected ? (
                                 <span className="flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/30">
-                                  <Check className="w-3 h-3" /> সিলেক্টেড
+                                  <Check className="w-3 h-3" /> Selected
                                 </span>
                               ) : (
                                 <span className="text-[10px] text-zinc-400 hover:text-white bg-white/5 px-2 py-0.5 rounded-full">
-                                  যোগ করো +
+                                  Add +
                                 </span>
                               )}
                             </div>
@@ -739,8 +739,8 @@ export default function ReelsStudioModal({
                   <div className="grid grid-cols-2 gap-3 p-2.5 rounded-xl bg-white/5 border border-white/5 mt-1">
                     <div>
                       <div className="flex justify-between text-[11px] text-zinc-300 mb-1">
-                        <span>🎙️ ভিডিওর সাউন্ড</span>
-                        <span className="text-zinc-400">{origVolume}%</span>
+                        <span>🎙️ Video Audio</span>
+                        <span className="text-zinc-400 font-mono">{origVolume}%</span>
                       </div>
                       <Slider
                         value={[origVolume]}
@@ -753,8 +753,8 @@ export default function ReelsStudioModal({
 
                     <div>
                       <div className="flex justify-between text-[11px] text-zinc-300 mb-1">
-                        <span>🎵 ব্যাকগ্রাউন্ড মিউজিক ভলিউম</span>
-                        <span className="text-zinc-400">{bgVolume}%</span>
+                        <span>🎵 Background Music Volume</span>
+                        <span className="text-zinc-400 font-mono">{bgVolume}%</span>
                       </div>
                       <Slider
                         value={[bgVolume]}
@@ -775,26 +775,26 @@ export default function ReelsStudioModal({
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label className="text-[10px] text-zinc-400 mb-1 block">
-                        তোমার নাম *
+                        Your Name *
                       </label>
                       <Input
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="নাম লিখো..."
+                        placeholder="Enter your name..."
                         className="h-8 text-xs bg-white/5 border-white/10 text-white placeholder:text-zinc-600"
                       />
                     </div>
 
                     <div>
                       <label className="text-[10px] text-zinc-400 mb-1 block">
-                        ডিপার্টমেন্ট *
+                        Department *
                       </label>
                       <select
                         value={dept}
                         onChange={(e) => setDept(e.target.value)}
                         className="w-full h-8 px-2 text-xs rounded-md bg-zinc-900 border border-white/10 text-white focus:outline-none focus:ring-1 focus:ring-amber-500"
                       >
-                        <option value="">নির্বাচন করো</option>
+                        <option value="">Select department</option>
                         {departments.map((d) => (
                           <option key={d} value={d}>
                             {d}
@@ -806,12 +806,12 @@ export default function ReelsStudioModal({
 
                   <div>
                     <label className="text-[10px] text-zinc-400 mb-1 block">
-                      ক্যাপশন
+                      Caption
                     </label>
                     <Input
                       value={caption}
                       onChange={(e) => setCaption(e.target.value)}
-                      placeholder="মজার স্মৃতি বা কথা লিখো..."
+                      placeholder="Write a fun memory or note..."
                       className="h-8 text-xs bg-white/5 border-white/10 text-white placeholder:text-zinc-600"
                     />
                   </div>

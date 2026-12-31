@@ -78,14 +78,14 @@ export default function AdminTimeline() {
       await queryClient.invalidateQueries({ queryKey: ["site-settings"] });
 
       if (checked) {
-        toast.success("🔒 টাইমলাইন লক করা হয়েছে! সাধারণ ভিজিটরদের 'Coming Soon..' দেখানো হবে।");
+        toast.success("🔒 Timeline locked! Visitors will see a 'Coming Soon...' placeholder.");
       } else {
-        toast.success("🌐 টাইমলাইন আনলক করা হয়েছে! এখন সবার জন্য দৃশ্যমান।");
+        toast.success("🌐 Timeline unlocked! It is now visible to everyone.");
       }
     } catch (err: any) {
       console.error("Lock toggle failed:", err);
       setIsLocked(!checked);
-      toast.error("স্ট্যাটাস আপডেট ব্যর্থ হয়েছে: " + (err.message || "সমস্যা হয়েছে"));
+      toast.error("Failed to update status: " + (err.message || "Something went wrong"));
     } finally {
       setIsTogglingLock(false);
     }
@@ -137,7 +137,7 @@ export default function AdminTimeline() {
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm("আপনি কি এই ইভেন্টটি মুছে ফেলতে চান?")) {
+    if (confirm("Are you sure you want to delete this event?")) {
       const { error } = await supabase.from("event_timeline").delete().eq("id", id);
       if (error) toast.error("Delete failed");
       else {
@@ -167,7 +167,7 @@ export default function AdminTimeline() {
     const { error } = await supabase.from("event_timeline").upsert(updates);
 
     if (error) {
-      toast.error("ক্রমানুসারে সাজাতে সমস্যা হয়েছে!");
+      toast.error("Failed to reorder events!");
       fetchEvents(); // Revert on failure
     }
   };
@@ -188,9 +188,9 @@ export default function AdminTimeline() {
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold flex items-center gap-2">
+        <h1 className="text-3xl font-bold font-display flex items-center gap-2">
           <CalendarDays className="w-8 h-8 text-primary" />
-          টাইমলাইন মডারেশন
+          Timeline Management
         </h1>
       </div>
 
@@ -207,28 +207,28 @@ export default function AdminTimeline() {
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg font-bold">
-                  {isLocked ? "🔒 টাইমলাইন লক করা আছে" : "🌐 টাইমলাইন লাইভ ও আনলকড"}
+                <h2 className="text-lg font-bold font-display">
+                  {isLocked ? "🔒 Timeline is Locked" : "🌐 Timeline is Live & Unlocked"}
                 </h2>
                 <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
                   isLocked 
                     ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/30" 
                     : "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
                 }`}>
-                  {isLocked ? "COMING SOON মোড সক্রিয়" : "পাবলিক ভিউ সচল"}
+                  {isLocked ? "COMING SOON MODE ACTIVE" : "PUBLIC VIEW ACTIVE"}
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">
                 {isLocked
-                  ? "সাধারণ ব্যবহারকারীরা ওয়েবসাইটে টাইমলাইনের জায়গায় অ্যানিমেটেড 'Coming Soon..' দেখতে পাবেন। (লগইন করা অ্যাডমিনরা নিচে প্রিভিউ দেখতে পাবেন)"
-                  : "ওয়েবসাইটে সব সাধারণ ভিজিটররা পুরো ইভেন্ট শিডিউল ও স্থান সরাসরি দেখতে পাচ্ছেন।"}
+                  ? "Regular visitors see an animated 'Coming Soon...' screen instead of the schedule. Logged-in admins can still preview below."
+                  : "All visitors can view the full event schedule and locations on the website."}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-center bg-card/80 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-border shadow-xs">
             <label htmlFor="timeline-lock-toggle" className="text-xs font-semibold cursor-pointer select-none">
-              {isLocked ? "লক মোড চালু" : "আনলক মোড"}
+              {isLocked ? "Lock Mode On" : "Unlocked"}
             </label>
             <Switch
               id="timeline-lock-toggle"
@@ -244,10 +244,10 @@ export default function AdminTimeline() {
         {/* Form Section */}
         <div className="lg:col-span-1">
           <form onSubmit={handleSave} className="bg-card p-6 rounded-2xl border border-border shadow-sm space-y-4 sticky top-24">
-            <h2 className="text-xl font-semibold mb-4">{isEditing ? "ইভেন্ট এডিট করুন" : "নতুন ইভেন্ট যোগ করুন"}</h2>
+            <h2 className="text-xl font-semibold font-display mb-4">{isEditing ? "Edit Event" : "Add New Event"}</h2>
             
             <div>
-              <label className="text-sm font-medium">সময় (উদা: সকাল ১০:০০)</label>
+              <label className="text-sm font-medium">Time (e.g. 10:00 AM)</label>
               <input 
                 type="text" 
                 className="w-full p-2 bg-muted border border-border rounded-lg mt-1"
@@ -258,7 +258,7 @@ export default function AdminTimeline() {
             </div>
 
             <div>
-              <label className="text-sm font-medium">শিরোনাম</label>
+              <label className="text-sm font-medium">Title</label>
               <input 
                 type="text" 
                 className="w-full p-2 bg-muted border border-border rounded-lg mt-1"
@@ -269,7 +269,7 @@ export default function AdminTimeline() {
             </div>
 
             <div>
-              <label className="text-sm font-medium">স্থান</label>
+              <label className="text-sm font-medium">Location</label>
               <input 
                 type="text" 
                 className="w-full p-2 bg-muted border border-border rounded-lg mt-1"
@@ -280,7 +280,7 @@ export default function AdminTimeline() {
             </div>
 
             <div>
-              <label className="text-sm font-medium">বিবরণ</label>
+              <label className="text-sm font-medium">Description</label>
               <textarea 
                 className="w-full p-2 bg-muted border border-border rounded-lg mt-1 h-24"
                 value={formData.description}
@@ -291,7 +291,7 @@ export default function AdminTimeline() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm font-medium">আইকন নাম</label>
+                <label className="text-sm font-medium">Icon Name</label>
                 <select 
                   className="w-full p-2 bg-muted border border-border rounded-lg mt-1"
                   value={formData.icon_name}
@@ -307,7 +307,7 @@ export default function AdminTimeline() {
                 </select>
               </div>
               <div>
-                <label className="text-sm font-medium">রঙ</label>
+                <label className="text-sm font-medium">Color</label>
                 <select 
                   className="w-full p-2 bg-muted border border-border rounded-lg mt-1"
                   value={formData.color_class}
@@ -330,7 +330,7 @@ export default function AdminTimeline() {
                 className="flex-1 bg-primary text-white p-2 rounded-lg font-semibold hover:opacity-90 flex items-center justify-center gap-2"
               >
                 {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : (isEditing ? <Save className="w-4 h-4" /> : <Plus className="w-4 h-4" />)}
-                {isEditing ? "আপডেট" : "যোগ করুন"}
+                {isEditing ? "Update" : "Add Event"}
               </button>
               {isEditing && (
                 <button 
@@ -351,7 +351,7 @@ export default function AdminTimeline() {
             {loading ? (
               <div className="flex justify-center p-12"><Loader2 className="w-8 h-8 animate-spin text-primary" /></div>
             ) : events.length === 0 ? (
-              <div className="text-center p-12 bg-muted rounded-2xl">কোনো ইভেন্ট খুঁজে পাওয়া যায়নি।</div>
+              <div className="text-center p-12 bg-muted rounded-2xl">No events found.</div>
             ) : (
               events.map((event, index) => (
                 <div key={event.id} className="bg-card p-4 rounded-xl border border-border shadow-sm flex items-center gap-4 group">

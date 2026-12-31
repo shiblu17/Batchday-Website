@@ -43,18 +43,18 @@ import {
 import { Button } from "@/components/ui/button";
 
 const TSHIRT_SIZE_DETAILS = [
-  { size: "S", chest: "36\"", length: "26\"", bangla: "স্মল (S)" },
-  { size: "M", chest: "38\"", length: "27\"", bangla: "মিডিয়াম (M)" },
-  { size: "L", chest: "40\"", length: "28\"", bangla: "লার্জ (L - সাধারণ ফিট)" },
-  { size: "XL", chest: "42\"", length: "29\"", bangla: "এক্সট্রা লার্জ (XL)" },
-  { size: "XXL", chest: "44\"", length: "30\"", bangla: "ডাবল এক্সেল (XXL)" },
-  { size: "3XL", chest: "46\"", length: "31\"", bangla: "ট্রিপল এক্সেল (3XL)" },
+  { size: "S", chest: "36\"", length: "26\"", label: "Small (S)" },
+  { size: "M", chest: "38\"", length: "27\"", label: "Medium (M)" },
+  { size: "L", chest: "40\"", length: "28\"", label: "Large (L - Regular Fit)" },
+  { size: "XL", chest: "42\"", length: "29\"", label: "Extra Large (XL)" },
+  { size: "XXL", chest: "44\"", length: "30\"", label: "Double XL (XXL)" },
+  { size: "3XL", chest: "46\"", length: "31\"", label: "Triple XL (3XL)" },
 ];
 
 const STEPS = [
-  { id: 1, label: "ব্যক্তিগত", icon: User },
-  { id: 2, label: "ছবি", icon: Camera },
-  { id: 3, label: "পেমেন্ট", icon: CreditCard },
+  { id: 1, label: "Personal", icon: User },
+  { id: 2, label: "Photo", icon: Camera },
+  { id: 3, label: "Payment", icon: CreditCard },
 ];
 
 const compressImage = (file: File): Promise<File> => {
@@ -179,12 +179,12 @@ export default function RegisterPage() {
     ? rawNum
     : `88${rawNum.startsWith("0") ? rawNum : "0" + rawNum}`;
 
-  const currentRollText = form.roll || "উল্লেখ নেই";
-  const currentNameText = form.name || matchedStudent?.name || "উল্লেখ নেই";
-  const currentDeptText = form.department || matchedStudent?.department || "উল্লেখ নেই";
-  const currentHallText = form.hall || matchedStudent?.hall || "উল্লেখ নেই";
+  const currentRollText = form.roll || "Not specified";
+  const currentNameText = form.name || matchedStudent?.name || "Not specified";
+  const currentDeptText = form.department || matchedStudent?.department || "Not specified";
+  const currentHallText = form.hall || matchedStudent?.hall || "Not specified";
 
-  const waMessage = `আসসালামু আলাইকুম অ্যাডমিন,\nআমি জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ৫২তম ব্যাচের শিক্ষার্থী।\n🎓 ক্লাস রোল: ${currentRollText}\n👤 নাম: ${currentNameText}\n🏛️ বিভাগ: ${currentDeptText}\n🏠 হল: ${currentHallText}\n\n⚠️ সমস্যা: আমার ডেটাবেজের তথ্য সংশোধন প্রয়োজন। দয়া করে অ্যাডমিন প্যানেল থেকে ঠিক করে দিন।`;
+  const waMessage = `Assalamu Alaikum Admin,\nI am a student of Jahangirnagar University 52nd Batch.\n🎓 Class Roll: ${currentRollText}\n👤 Name: ${currentNameText}\n🏛️ Department: ${currentDeptText}\n🏠 Hall: ${currentHallText}\n\n⚠️ Issue: My database record needs correction. Please update it from the admin panel.`;
 
   const whatsappHelplineUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(waMessage)}`;
 
@@ -193,7 +193,7 @@ export default function RegisterPage() {
     if (num) {
       navigator.clipboard.writeText(num);
       setCopiedNumber(true);
-      toast({ title: "নম্বর কপি হয়েছে! 📋", description: `${num} ক্লিপবোর্ডে কপি করা হয়েছে।` });
+      toast({ title: "Number copied! 📋", description: `${num} copied to clipboard.` });
       setTimeout(() => setCopiedNumber(false), 2000);
     }
   };
@@ -242,8 +242,8 @@ export default function RegisterPage() {
             setForm((prev) => {
               if (prev.roll.trim() === updatedRoll) {
                 toast({
-                  title: "ডেটাবেজ আপডেট হয়েছে! ✨",
-                  description: `অ্যাডমিন প্যানেল থেকে তোমার তথ্য (${updatedStudent.name}) লাইভ সিঙ্ক করা হয়েছে।`,
+                  title: "Database Updated! ✨",
+                  description: `Your details (${updatedStudent.name}) were synced live from the admin panel.`,
                 });
                 return {
                   ...prev,
@@ -496,7 +496,7 @@ export default function RegisterPage() {
 
     // Optional early check for insanely large files to avoid browser crash
     if (file.size > 50 * 1024 * 1024) {
-      toast({ title: "ছবির সাইজ অনেক বেশি বড় (৫০MB+)", variant: "destructive" });
+      toast({ title: "Image is too large (50MB+)", variant: "destructive" });
       return;
     }
 
@@ -512,27 +512,27 @@ export default function RegisterPage() {
 
   const validateStep1 = () => {
     const errs: Record<string, string> = {};
-    if (!form.name.trim()) errs.name = "নাম লিখো";
+    if (!form.name.trim()) errs.name = "Please enter your name";
     const rollNum = parseInt(form.roll);
     if (!form.roll || isNaN(rollNum) || rollNum < 1 || rollNum > 9999) {
-      errs.roll = "সঠিক রোল নম্বর দাও (১-৯৯৯৯)";
+      errs.roll = "Enter a valid roll number (1-9999)";
     } else if (!matchedStudent) {
-      errs.roll = "৫২তম ব্যাচের তালিকায় এই রোলটি পাওয়া যায়নি। নিচে হেল্পলাইনে জানান।";
+      errs.roll = "Roll not found in the 52nd Batch list. Please contact the helpline below.";
     } else if (alreadyRegistered?.registered) {
-      errs.roll = "এই রোল দিয়ে ইতিমধ্যেই রেজিস্ট্রেশন করা হয়েছে";
+      errs.roll = "This roll number is already registered";
     }
-    if (!form.phone || !/^01\d{9}$/.test(form.phone)) errs.phone = "সঠিক ফোন নম্বর দাও (১১ ডিজিট)";
-    if (!form.department) errs.department = "সঠিক রোল দিয়ে বিভাগ লোড করো";
-    if (!form.hall) errs.hall = "সঠিক রোল দিয়ে হল লোড করো";
-    if (!form.tshirtSize) errs.tshirtSize = "টি-শার্ট সাইজ সিলেক্ট করো";
+    if (!form.phone || !/^01\d{9}$/.test(form.phone)) errs.phone = "Enter a valid 11-digit phone number";
+    if (!form.department) errs.department = "Enter a valid roll to load department";
+    if (!form.hall) errs.hall = "Enter a valid roll to load hall";
+    if (!form.tshirtSize) errs.tshirtSize = "Please select a T-shirt size";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
   const validateStep3 = () => {
     const errs: Record<string, string> = {};
-    if (!form.txId.trim()) errs.txId = "ট্রানজেকশন আইডি দাও";
-    if (!form.senderNumber || !/^01\d{9}$/.test(form.senderNumber)) errs.senderNumber = "সঠিক সেন্ডার নম্বর দাও";
+    if (!form.txId.trim()) errs.txId = "Please enter the Transaction ID";
+    if (!form.senderNumber || !/^01\d{9}$/.test(form.senderNumber)) errs.senderNumber = "Enter a valid sender number";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -617,9 +617,9 @@ export default function RegisterPage() {
 
       if (error) {
         if (error.code === "23505") {
-          toast({ title: "এই রোল নম্বর দিয়ে আগেই রেজিস্ট্রেশন করা হয়েছে", variant: "destructive" });
+          toast({ title: "This roll number is already registered", variant: "destructive" });
         } else {
-          toast({ title: "রেজিস্ট্রেশন ব্যর্থ হয়েছে", description: error.message, variant: "destructive" });
+          toast({ title: "Registration failed", description: error.message, variant: "destructive" });
         }
         setSubmitting(false);
         return;
@@ -631,7 +631,7 @@ export default function RegisterPage() {
 
       setSubmitted(true);
     } catch (err) {
-      toast({ title: "কিছু একটা সমস্যা হয়েছে", variant: "destructive" });
+      toast({ title: "Something went wrong", variant: "destructive" });
       setSubmitting(false);
     }
   };
@@ -649,8 +649,8 @@ export default function RegisterPage() {
       <div className="min-h-[60vh] flex items-center justify-center pb-20 md:pb-0 px-4">
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-center p-8">
           <XCircle className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-          <h2 className="font-display text-2xl font-bold mb-2">রেজিস্ট্রেশন বন্ধ আছে</h2>
-          <p className="text-muted-foreground text-sm">বর্তমানে রেজিস্ট্রেশন গ্রহণ করা হচ্ছে না। পরে আবার চেষ্টা করো।</p>
+          <h2 className="font-display text-2xl font-bold mb-2">Registration Closed</h2>
+          <p className="text-muted-foreground text-sm">Registrations are currently closed. Please check back later.</p>
         </motion.div>
       </div>
     );
@@ -672,7 +672,7 @@ export default function RegisterPage() {
           >
             <CheckCircle className="h-10 w-10 text-secondary" />
           </motion.div>
-          <h2 className="font-display text-2xl font-bold mb-2">রেজিস্ট্রেশন সম্পন্ন! 🎉</h2>
+          <h2 className="font-display text-2xl font-bold mb-2">Registration Complete! 🎉</h2>
           {isInstantlyVerified ? (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -680,19 +680,19 @@ export default function RegisterPage() {
               className="my-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center max-w-sm mx-auto"
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 text-white font-bold text-xs mb-2 shadow-sm">
-                <CheckCircle className="h-3.5 w-3.5" /> তাৎক্ষণিক ভেরিফাইড!
+                <CheckCircle className="h-3.5 w-3.5" /> Instantly Verified!
               </span>
               <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                বিকাশ মার্চেন্ট ট্রানজ্যাকশন স্বয়ংক্রিয়ভাবে মিলে গেছে।
+                Your bKash merchant transaction was matched automatically.
               </p>
               <p className="text-xs text-muted-foreground mt-1">
-                স্ট্যাটাস পেজে তোমার আইডি কার্ড প্রস্তুত আছে।
+                Your ID card is ready on the Status page.
               </p>
             </motion.div>
           ) : (
             <p className="text-muted-foreground text-sm max-w-sm mx-auto my-3">
-              এসএমএস সার্ভারে পৌঁছালে পেমেন্ট স্বয়ংক্রিয়ভাবে ভেরিফাই হবে।<br />
-              <strong>রোল: {form.roll}</strong> দিয়ে স্ট্যাটাস চেক করো।
+              Your payment will be verified automatically once the SMS reaches our server.<br />
+              Check your status using <strong className="font-mono">Roll: {form.roll}</strong>.
             </p>
           )}
         </motion.div>
@@ -708,8 +708,8 @@ export default function RegisterPage() {
   return (
     <div className="container max-w-lg py-6 pb-24 md:pb-8 px-4">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="font-display text-2xl font-bold mb-1">রেজিস্ট্রেশন</h1>
-        <p className="text-muted-foreground text-sm mb-5">ব্যাচ ডে-তে যোগ দিতে নিচের ফর্ম পূরণ করো</p>
+        <h1 className="font-display text-2xl font-bold mb-1">Registration</h1>
+        <p className="text-muted-foreground text-sm mb-5 font-body">Fill out the form below to join Batch Day</p>
 
         {/* Stepper */}
         <div className="flex items-center justify-between mb-6 px-2">
@@ -752,10 +752,10 @@ export default function RegisterPage() {
               >
                 <div className="flex items-center justify-between pb-2 border-b border-border/40">
                   <h3 className="font-display font-semibold text-sm text-foreground uppercase tracking-wider flex items-center gap-2">
-                    <User className="h-4 w-4 text-primary" /> ব্যক্তিগত তথ্য
+                    <User className="h-4 w-4 text-primary" /> Personal Details
                   </h3>
                   <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
-                    ৫২তম ব্যাচ
+                    52nd Batch
                   </span>
                 </div>
 
@@ -763,15 +763,15 @@ export default function RegisterPage() {
                 <div className="p-3 rounded-xl bg-primary/5 border border-primary/20 flex items-start gap-2.5">
                   <Sparkles className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    তোমার <strong className="text-foreground font-bold">ক্লাস রোল নম্বর</strong> লিখলেই নাম, বিভাগ ও আবাসিক হল স্বয়ংক্রিয়ভাবে পূরণ হয়ে যাবে!
+                    Enter your <strong className="text-foreground font-bold">Class Roll Number</strong> to auto-fill your name, department, and residential hall!
                   </p>
                 </div>
 
                 {/* Roll Number Input (Prominent & First) */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className={labelClass + " mb-0"}>ক্লাস রোল নম্বর *</label>
-                    <span className="text-[11px] text-muted-foreground font-mono">যেমন: 1227</span>
+                    <label className={labelClass + " mb-0"}>Class Roll Number *</label>
+                    <span className="text-[11px] text-muted-foreground font-mono">e.g., 1227</span>
                   </div>
                   <div className="relative">
                     <GraduationCap className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -783,7 +783,7 @@ export default function RegisterPage() {
                           ? "border-emerald-500/50 bg-emerald-500/5"
                           : "border-input"
                       }`}
-                      placeholder="তোমার রোল নম্বর লিখো"
+                      placeholder="Enter your roll number"
                       value={form.roll}
                       onChange={(e) => set("roll", e.target.value.replace(/[^0-9]/g, "").slice(0, 10))}
                     />
@@ -808,13 +808,13 @@ export default function RegisterPage() {
                           <p className="text-xs font-bold text-emerald-950 dark:text-emerald-200">
                             {matchedStudent.name}
                           </p>
-                          <p className="text-[11px] text-emerald-800/80 dark:text-emerald-300/80">
-                            রেজি: {matchedStudent.reg} • ৫২তম ব্যাচ ভেরিফাইড
+                          <p className="text-[11px] text-emerald-800/80 dark:text-emerald-300/80 font-mono">
+                            Reg: {matchedStudent.reg} • 52nd Batch Verified
                           </p>
                         </div>
                       </div>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                        ভেরিফাইড 🎓
+                        Verified 🎓
                       </span>
                     </motion.div>
                   )}
@@ -830,11 +830,11 @@ export default function RegisterPage() {
                         <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
                         <div>
                           <p className="text-xs font-bold">
-                            এই রোল ({form.roll}) দিয়ে ইতিমধ্যেই রেজিস্ট্রেশন সম্পন্ন হয়েছে!
+                            Roll <span className="font-mono">({form.roll})</span> is already registered!
                           </p>
                           {alreadyRegistered.existingName && (
                             <p className="text-[11px] text-muted-foreground mt-0.5">
-                              রেজিস্ট্রেশনকারী: <strong className="text-foreground">{alreadyRegistered.existingName}</strong>
+                              Registered under: <strong className="text-foreground">{alreadyRegistered.existingName}</strong>
                             </p>
                           )}
                         </div>
@@ -846,7 +846,7 @@ export default function RegisterPage() {
                         className="w-full text-xs font-bold border-destructive/30 hover:bg-destructive/10 text-destructive gap-1.5 h-8.5 rounded-xl"
                       >
                         <Link to="/status">
-                          <Search className="w-3.5 h-3.5" /> তোমার রেজিস্ট্রেশন স্ট্যাটাস ও আইডি কার্ড দেখো
+                          <Search className="w-3.5 h-3.5" /> View Registration Status & ID Card
                         </Link>
                       </Button>
                     </motion.div>
@@ -860,7 +860,7 @@ export default function RegisterPage() {
                       className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs flex items-center gap-2"
                     >
                       <Info className="w-4 h-4 shrink-0 text-amber-600" />
-                      <span>তালিকাভুক্ত রোলের সাথে মেলেনি। রোল সঠিক হলে নাম, বিভাগ ও হল নিজে নির্বাচন করো।</span>
+                      <span>Roll not found in the official list. If your roll is correct, please contact the helpline below.</span>
                     </motion.div>
                   )}
                 </div>
@@ -868,16 +868,16 @@ export default function RegisterPage() {
                 {/* Name Input */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className={labelClass + " mb-0"}>পুরো নাম *</label>
+                    <label className={labelClass + " mb-0"}>Full Name *</label>
                     {isAutoFilled && (
                       <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                        <Check className="w-3 h-3" /> স্বয়ংক্রিয়ভাবে পূরণকৃত
+                        <Check className="w-3 h-3" /> Auto-filled
                       </span>
                     )}
                   </div>
                   <input
                     className={`${inputClass} ${errors.name ? "border-destructive ring-destructive/20" : "border-input"}`}
-                    placeholder="যেমন: MD. RAHIM AHMED"
+                    placeholder="e.g., MD. RAHIM AHMED"
                     value={form.name}
                     onChange={(e) => set("name", e.target.value)}
                   />
@@ -887,8 +887,8 @@ export default function RegisterPage() {
                 {/* Phone Input */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className={labelClass + " mb-0"}>ফোন নম্বর *</label>
-                    <span className="text-[11px] text-muted-foreground font-mono">১১ ডিজিট</span>
+                    <label className={labelClass + " mb-0"}>Phone Number *</label>
+                    <span className="text-[11px] text-muted-foreground font-mono">11 digits</span>
                   </div>
                   <div className="relative">
                     <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -905,9 +905,9 @@ export default function RegisterPage() {
                 {/* Department (Strictly Locked / Read-only) */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className={labelClass + " mb-0"}>ডিপার্টমেন্ট *</label>
+                    <label className={labelClass + " mb-0"}>Department *</label>
                     <span className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
-                      <Lock className="w-3 h-3 text-muted-foreground" /> অফিশিয়াল ডেটাবেজ
+                      <Lock className="w-3 h-3 text-muted-foreground" /> Official Database
                     </span>
                   </div>
                   <div
@@ -924,12 +924,12 @@ export default function RegisterPage() {
                         }`}
                       />
                       <span className="truncate">
-                        {form.department || "রোল লিখলে স্বয়ংক্রিয়ভাবে লোড হবে"}
+                        {form.department || "Auto-loads when you enter your roll"}
                       </span>
                     </div>
                     {form.department && (
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shrink-0">
-                        লকড ✓
+                        Locked ✓
                       </span>
                     )}
                   </div>
@@ -939,9 +939,9 @@ export default function RegisterPage() {
                 {/* Hall (Strictly Locked / Read-only) */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className={labelClass + " mb-0"}>আবাসিক হল *</label>
+                    <label className={labelClass + " mb-0"}>Residential Hall *</label>
                     <span className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
-                      <Lock className="w-3 h-3 text-muted-foreground" /> অফিশিয়াল ডেটাবেজ
+                      <Lock className="w-3 h-3 text-muted-foreground" /> Official Database
                     </span>
                   </div>
                   <div
@@ -958,12 +958,12 @@ export default function RegisterPage() {
                         }`}
                       />
                       <span className="truncate">
-                        {form.hall || "রোল লিখলে স্বয়ংক্রিয়ভাবে লোড হবে"}
+                        {form.hall || "Auto-loads when you enter your roll"}
                       </span>
                     </div>
                     {form.hall && (
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shrink-0">
-                        লকড ✓
+                        Locked ✓
                       </span>
                     )}
                   </div>
@@ -973,13 +973,13 @@ export default function RegisterPage() {
                 {/* T-Shirt Size with Size Guide Chart */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className={labelClass + " mb-0"}>টি-শার্ট সাইজ *</label>
+                    <label className={labelClass + " mb-0"}>T-Shirt Size *</label>
                     <button
                       type="button"
                       onClick={() => setSizeGuideOpen(true)}
                       className="text-xs font-bold text-primary hover:underline flex items-center gap-1 bg-primary/10 px-2.5 py-1 rounded-lg transition-colors"
                     >
-                      <Ruler className="w-3.5 h-3.5" /> সাইজ চার্ট (Chart)
+                      <Ruler className="w-3.5 h-3.5" /> Size Chart
                     </button>
                   </div>
                   <div className="flex gap-2 flex-wrap">
@@ -1001,7 +1001,7 @@ export default function RegisterPage() {
                   {errors.tshirtSize && <p className={errorClass}>{errors.tshirtSize}</p>}
                 </div>
 
-                {/* 💬 ডেটাবেজ সংশোধন ও অ্যাডমিন হেল্পলাইন কার্ড */}
+                {/* Database Correction & Admin Helpline Card */}
                 <div className="rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/5 via-card to-secondary/5 p-4 space-y-3 shadow-sm mt-5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -1010,17 +1010,17 @@ export default function RegisterPage() {
                       </div>
                       <div>
                         <h4 className="text-xs font-bold text-foreground">
-                          নাম, বিভাগ বা হলে কোনো ভুল আছে?
+                          Error in your name, department, or hall?
                         </h4>
                         <p className="text-[11px] text-muted-foreground">
-                          অ্যাডমিন প্যানেল থেকে সংশোধন করলেই লাইভ সিঙ্ক হয়ে যাবে!
+                          Updates from the admin panel sync live to your form!
                         </p>
                       </div>
                     </div>
                   </div>
 
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    অফিসিয়াল ডেটাবেজে তোমার নামের বানান, হল বা বিভাগ ভুল থাকলে অথবা রোল খুঁজে না পেলে চিন্তার কোনো কারণ নেই। সরাসরি হেল্পলাইনে মেসেজ পাঠাও, অ্যাডমিন প্যানেল থেকে ঠিক করার সাথে সাথেই তোমার স্ক্রিনে তা <strong>অটো সিঙ্ক (Live Auto-Sync)</strong> হয়ে যাবে।
+                    If your name spelling, hall, or department is incorrect in the official database—or your roll is missing—just message the helpline. As soon as an admin fixes it, your screen updates via <strong>Live Auto-Sync</strong>.
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-2 pt-1">
@@ -1032,7 +1032,7 @@ export default function RegisterPage() {
                       className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-sm active:scale-95 flex-1"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>হোয়াটসঅ্যাপে এডমিনকে জানান</span>
+                      <span>Message Admin on WhatsApp</span>
                     </a>
 
                     {/* Quick Correction Request Modal Button */}
@@ -1049,7 +1049,7 @@ export default function RegisterPage() {
                       className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-primary/30 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-all active:scale-95 flex-1"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
-                      <span>সংশোধন রিকোয়েস্ট পাঠান</span>
+                      <span>Send Correction Request</span>
                     </button>
                   </div>
                 </div>
@@ -1064,8 +1064,8 @@ export default function RegisterPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="rounded-2xl bg-surface p-5 space-y-4"
               >
-                <h3 className="font-display font-semibold text-sm text-muted-foreground uppercase tracking-wider">ছবি আপলোড</h3>
-                <p className="text-xs text-muted-foreground">মেমোরি গ্যালারিতে তোমার ছবি দেখা যাবে (ঐচ্ছিক)</p>
+                <h3 className="font-display font-semibold text-sm text-muted-foreground uppercase tracking-wider">Photo Upload</h3>
+                <p className="text-xs text-muted-foreground">Your photo will be featured in the Memory Gallery (optional)</p>
                 <label className="flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-input p-8 cursor-pointer hover:border-primary/40 transition-colors active:bg-muted/50">
                   {photoPreview ? (
                     <motion.img
@@ -1080,8 +1080,8 @@ export default function RegisterPage() {
                       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
                         <Upload className="h-7 w-7 text-primary" />
                       </div>
-                      <span className="text-sm text-muted-foreground font-medium">ছবি সিলেক্ট করো</span>
-                      <span className="text-xs text-muted-foreground">যেকোনো সাইজের ছবি দিতে পারো</span>
+                      <span className="text-sm text-muted-foreground font-medium">Select a photo</span>
+                      <span className="text-xs text-muted-foreground">Any image size supported</span>
                     </>
                   )}
                   <input type="file" accept="image/*" className="hidden" onChange={handlePhoto} />
@@ -1092,7 +1092,7 @@ export default function RegisterPage() {
                     onClick={() => { setPhoto(null); setPhotoPreview(null); }}
                     className="text-xs text-destructive font-semibold hover:underline"
                   >
-                    ছবি মুছে ফেলো
+                    Remove photo
                   </button>
                 )}
               </motion.div>
@@ -1107,7 +1107,7 @@ export default function RegisterPage() {
                 className="rounded-2xl bg-surface p-5 space-y-4"
               >
                 <h3 className="font-display font-semibold text-sm text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-                  <CreditCard className="h-4 w-4" /> পেমেন্ট তথ্য
+                  <CreditCard className="h-4 w-4" /> Payment Details
                 </h3>
                 <div className="flex gap-2">
                   {(["bkash", "nagad"] as const).map((m) => (
@@ -1121,7 +1121,7 @@ export default function RegisterPage() {
                           : "border-input bg-card hover:bg-muted active:scale-95"
                       }`}
                     >
-                      {m === "bkash" ? "বিকাশ" : "নগদ"}
+                      {m === "bkash" ? "bKash" : "Nagad"}
                     </button>
                   ))}
                 </div>
@@ -1130,13 +1130,13 @@ export default function RegisterPage() {
                   className="rounded-xl bg-card p-4 border border-border flex flex-col items-center justify-center gap-2"
                 >
                   <div className="flex items-center justify-between w-full px-1">
-                    <span className="text-xs text-muted-foreground font-medium">টাকা পাঠাও এই নম্বরে</span>
-                    <span className="text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                      ফি: ৳{settings?.registration_fee || 252}
+                    <span className="text-xs text-muted-foreground font-medium">Send money to this number</span>
+                    <span className="text-xs font-bold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full font-mono">
+                      Fee: ৳{settings?.registration_fee || 252}
                     </span>
                   </div>
                   <div className="flex items-center justify-between w-full bg-muted/40 p-2.5 rounded-xl border border-border">
-                    <span className="font-display font-extrabold text-xl text-primary tracking-wide">
+                    <span className="font-mono font-extrabold text-xl text-primary tracking-wide">
                       {form.paymentMethod === "bkash" ? settings?.bkash_number : settings?.nagad_number}
                     </span>
                     <button
@@ -1145,18 +1145,18 @@ export default function RegisterPage() {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-all active:scale-95"
                     >
                       {copiedNumber ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                      {copiedNumber ? "কপি হয়েছে!" : "কপি নম্বর"}
+                      {copiedNumber ? "Copied!" : "Copy Number"}
                     </button>
                   </div>
                   <p className="text-[11px] text-muted-foreground text-center">
-                    বিকাশ বা নগদ অ্যাপ থেকে <strong>Send Money</strong> করে প্রাপ্ত TrxID নিচে লিখুন।
+                    Use <strong>Send Money</strong> from your bKash or Nagad app, then enter the TrxID below.
                   </p>
                 </motion.div>
                 <div>
-                  <label className={labelClass}>ট্রানজেকশন আইডি (TxID) *</label>
+                  <label className={labelClass}>Transaction ID (TrxID) *</label>
                   <input
                     className={`${inputClass} font-mono uppercase ${errors.txId ? "border-destructive ring-destructive/20" : "border-input"}`}
-                    placeholder="যেমন: 9A3F2K1L0P"
+                    placeholder="e.g., 9A3F2K1L0P"
                     value={form.txId}
                     onChange={(e) => set("txId", e.target.value.toUpperCase())}
                   />
@@ -1164,7 +1164,7 @@ export default function RegisterPage() {
 
                   {txVerification?.checking && (
                     <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-1.5 font-medium">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> বিকাশ সার্ভারে TrxID মিলানো হচ্ছে...
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> Checking TrxID on bKash server...
                     </p>
                   )}
 
@@ -1175,7 +1175,7 @@ export default function RegisterPage() {
                       className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold flex items-center gap-2 mt-2"
                     >
                       <CheckCircle className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                      <span>৳{txVerification.amount} পেমেন্ট নিশ্চিত পাওয়া গেছে! সাবমিট করলে তাৎক্ষণিক ভেরিফাইড হবে।</span>
+                      <span><span className="font-mono">৳{txVerification.amount}</span> payment confirmed! Submitting will verify you instantly.</span>
                     </motion.div>
                   )}
 
@@ -1186,18 +1186,18 @@ export default function RegisterPage() {
                       className="p-2.5 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-xs font-semibold flex items-center gap-2 mt-2"
                     >
                       <XCircle className="h-4 w-4 shrink-0" />
-                      <span>সতর্কতা: এই TrxID দিয়ে অন্য একটি রেজিস্ট্রেশন ইতিমধ্যেই সম্পন্ন হয়েছে!</span>
+                      <span>Warning: This TrxID has already been used for another registration!</span>
                     </motion.div>
                   )}
 
                   {txVerification && !txVerification.checking && !txVerification.found && (
                     <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-                      <span>ℹ️ এসএমএস ব্যাকএন্ডে পৌঁছালে স্বয়ংক্রিয়ভাবে মিলানো হবে।</span>
+                      <span>ℹ️ Will be matched automatically once the SMS reaches the backend.</span>
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className={labelClass}>যে নম্বর থেকে পাঠিয়েছো *</label>
+                  <label className={labelClass}>Sender Phone Number *</label>
                   <input
                     className={`${inputClass} font-mono ${errors.senderNumber ? "border-destructive ring-destructive/20" : "border-input"}`}
                     placeholder="01XXXXXXXXX"
@@ -1213,7 +1213,7 @@ export default function RegisterPage() {
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-primary" />
                       <span className="text-xs font-bold uppercase tracking-wider text-foreground">
-                        চূড়ান্ত তথ্য প্রিভিউ (Review)
+                        Final Review
                       </span>
                     </div>
                     {photoPreview ? (
@@ -1223,38 +1223,38 @@ export default function RegisterPage() {
                         className="w-8 h-8 rounded-full object-cover border border-primary/30"
                       />
                     ) : (
-                      <span className="text-[11px] font-semibold text-primary">৫২তম ব্যাচ</span>
+                      <span className="text-[11px] font-semibold text-primary">52nd Batch</span>
                     )}
                   </div>
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
                     <div>
-                      <span className="text-[10px] text-muted-foreground block">শিক্ষার্থীর নাম</span>
+                      <span className="text-[10px] text-muted-foreground block">Student Name</span>
                       <span className="font-bold text-foreground truncate block">{form.name || "-"}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground block">রোল ও রেজি</span>
+                      <span className="text-[10px] text-muted-foreground block">Roll & Reg</span>
                       <span className="font-mono font-bold text-foreground">
                         {form.roll} {matchedStudent?.reg ? `(${matchedStudent.reg})` : ""}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground block">বিভাগ</span>
+                      <span className="text-[10px] text-muted-foreground block">Department</span>
                       <span className="font-semibold text-foreground truncate block">{form.department || "-"}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground block">আবাসিক হল</span>
+                      <span className="text-[10px] text-muted-foreground block">Residential Hall</span>
                       <span className="font-semibold text-foreground truncate block">{form.hall || "-"}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground block">টি-শার্ট সাইজ</span>
+                      <span className="text-[10px] text-muted-foreground block">T-Shirt Size</span>
                       <span className="inline-block px-2 py-0.5 rounded-md bg-primary/15 text-primary font-bold text-xs">
                         {form.tshirtSize || "-"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-muted-foreground block">ফি ও মাধ্যম</span>
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                        ৳{settings?.registration_fee || 252} ({form.paymentMethod === "bkash" ? "বিকাশ" : "নগদ"})
+                      <span className="text-[10px] text-muted-foreground block">Fee & Method</span>
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                        ৳{settings?.registration_fee || 252} ({form.paymentMethod === "bkash" ? "bKash" : "Nagad"})
                       </span>
                     </div>
                   </div>
@@ -1273,7 +1273,7 @@ export default function RegisterPage() {
                 className="flex items-center gap-1.5 px-5 py-3 rounded-xl border border-input bg-card font-display font-semibold text-sm hover:bg-muted transition-colors active:scale-[0.98] disabled:opacity-50"
               >
                 <ChevronLeft className="h-4 w-4" />
-                পিছনে
+                Back
               </button>
             )}
             {step < 3 ? (
@@ -1282,7 +1282,7 @@ export default function RegisterPage() {
                 onClick={nextStep}
                 className="flex-1 flex items-center justify-center gap-1.5 py-3 rounded-xl bg-primary text-primary-foreground font-display font-bold text-sm transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md"
               >
-                পরবর্তী
+                Next
                 <ChevronRight className="h-4 w-4" />
               </button>
             ) : (
@@ -1294,12 +1294,12 @@ export default function RegisterPage() {
                 {submitting ? (
                   <>
                     <Loader2 className="h-5 w-5 animate-spin" />
-                    সাবমিট হচ্ছে...
+                    Submitting...
                   </>
                 ) : alreadyRegistered?.registered ? (
-                  "ইতিমধ্যেই রেজিস্ট্রেশন সম্পন্ন হয়েছে ⚠️"
+                  "Already Registered ⚠️"
                 ) : (
-                  "সাবমিট করো 🚀"
+                  "Submit Registration 🚀"
                 )}
               </button>
             )}
@@ -1311,12 +1311,12 @@ export default function RegisterPage() {
       <Dialog open={sizeGuideOpen} onOpenChange={setSizeGuideOpen}>
         <DialogContent className="rounded-3xl max-w-md p-6">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold flex items-center gap-2">
+            <DialogTitle className="text-lg font-bold font-display flex items-center gap-2">
               <Ruler className="w-5 h-5 text-primary" />
-              <span>টি-শার্ট সাইজ গাইড (JU 52nd Batch)</span>
+              <span>T-Shirt Size Guide (JU 52nd Batch)</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              সঠিক সাইজ নিশ্চিত করতে নিচে ইঞ্চিতে পরিমাপ দেওয়া হলো। ক্লিক করে সরাসরি নির্বাচন করতে পারো।
+              Measurements in inches are listed below. Click any row to select that size.
             </DialogDescription>
           </DialogHeader>
 
@@ -1324,10 +1324,10 @@ export default function RegisterPage() {
             <table className="w-full text-xs text-left">
               <thead className="bg-muted font-bold text-muted-foreground border-b border-border">
                 <tr>
-                  <th className="py-2.5 px-3">সাইজ</th>
-                  <th className="py-2.5 px-3">বুক (Chest)</th>
-                  <th className="py-2.5 px-3">লম্বা (Length)</th>
-                  <th className="py-2.5 px-3 text-right">নির্বাচন</th>
+                  <th className="py-2.5 px-3">Size</th>
+                  <th className="py-2.5 px-3">Chest</th>
+                  <th className="py-2.5 px-3">Length</th>
+                  <th className="py-2.5 px-3 text-right">Select</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -1337,7 +1337,7 @@ export default function RegisterPage() {
                     onClick={() => {
                       set("tshirtSize", item.size);
                       setSizeGuideOpen(false);
-                      toast({ title: `টি-শার্ট সাইজ "${item.size}" সিলেক্ট হয়েছে! 👕` });
+                      toast({ title: `T-shirt size "${item.size}" selected! 👕` });
                     }}
                     className={`cursor-pointer transition-colors hover:bg-primary/5 ${
                       form.tshirtSize === item.size ? "bg-primary/10 font-bold" : ""
@@ -1345,7 +1345,7 @@ export default function RegisterPage() {
                   >
                     <td className="py-2.5 px-3 font-bold text-foreground">
                       <span className="px-2 py-0.5 rounded bg-muted font-mono">{item.size}</span>
-                      <span className="text-[10px] text-muted-foreground ml-1.5 font-normal">({item.bangla})</span>
+                      <span className="text-[10px] text-muted-foreground ml-1.5 font-normal">({item.label})</span>
                     </td>
                     <td className="py-2.5 px-3 font-mono">{item.chest}</td>
                     <td className="py-2.5 px-3 font-mono">{item.length}</td>
@@ -1358,7 +1358,7 @@ export default function RegisterPage() {
                             : "bg-muted hover:bg-primary hover:text-white"
                         }`}
                       >
-                        {form.tshirtSize === item.size ? "সিলেক্টেড ✓" : "বেছে নাও"}
+                        {form.tshirtSize === item.size ? "Selected ✓" : "Choose"}
                       </button>
                     </td>
                   </tr>
@@ -1369,63 +1369,63 @@ export default function RegisterPage() {
 
           <div className="mt-3 p-3 rounded-xl bg-muted/60 text-[11px] text-muted-foreground flex items-center gap-2">
             <Info className="w-4 h-4 text-primary shrink-0" />
-            <span>টিপস: একটু ঢিলেঢালা বা কম্ফোর্টেবল পছন্দ করলে রেগুলার সাইজের চেয়ে ১ সাইজ বড় নিতে পারো।</span>
+            <span>Tip: For a more relaxed fit, consider picking one size up from your regular size.</span>
           </div>
         </DialogContent>
       </Dialog>
 
-      {/* 📝 Quick Data Correction Request Modal */}
+      {/* Quick Data Correction Request Modal */}
       <Dialog open={correctionModalOpen} onOpenChange={setCorrectionModalOpen}>
         <DialogContent className="rounded-3xl max-w-md p-6">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold flex items-center gap-2">
+            <DialogTitle className="text-lg font-bold font-display flex items-center gap-2">
               <Edit3 className="w-5 h-5 text-primary" />
-              <span>তথ্য সংশোধনের অনুরোধ (Helpline)</span>
+              <span>Data Correction Request (Helpline)</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              অফিসিয়াল ডেটাবেজে কোনো তথ্যে ভুল থাকলে নিচে বিস্তারিত লিখে সরাসরি অ্যাডমিনকে জানান। অ্যাডমিন প্যানেলে আপডেট করার সাথে সাথে তোমার ফর্ম স্বয়ংক্রিয়ভাবে লাইভ সিঙ্ক হয়ে যাবে।
+              If any detail in the official database is incorrect, describe it below to notify the admin directly. Your form will live-sync automatically once updated.
             </DialogDescription>
           </DialogHeader>
 
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              const fullMsg = `*JU ৫২তম ব্যাচ - তথ্য সংশোধন অনুরোধ* 🎓\n• ক্লাস রোল: ${form.roll || "উল্লেখ নেই"}\n• বর্তমান নাম: ${form.name || "উল্লেখ নেই"}\n• বিভাগ: ${form.department || "উল্লেখ নেই"}\n• বর্তমান হল: ${form.hall || "উল্লেখ নেই"}\n• সংশোধনের বিষয়: ${
+              const fullMsg = `*JU 52nd Batch - Data Correction Request* 🎓\n• Class Roll: ${form.roll || "Not specified"}\n• Current Name: ${form.name || "Not specified"}\n• Department: ${form.department || "Not specified"}\n• Current Hall: ${form.hall || "Not specified"}\n• Issue Type: ${
                 correctionForm.issueType === "hall"
-                  ? "আবাসিক হল ভুল"
+                  ? "Incorrect residential hall"
                   : correctionForm.issueType === "department"
-                  ? "বিভাগ ভুল"
+                  ? "Incorrect department"
                   : correctionForm.issueType === "name"
-                  ? "নামের বানান ভুল"
+                  ? "Name spelling error"
                   : correctionForm.issueType === "missing_roll"
-                  ? "রোল তালিকায় পাওয়া যাচ্ছে না"
-                  : "অন্যান্য সমস্যা"
-              }\n• যা সংশোধন করতে হবে: ${correctionForm.details}\n• যোগাযোগ নম্বর: ${correctionForm.contactPhone || form.phone || "উল্লেখ নেই"}\n\nদয়া করে অ্যাডমিন প্যানেল থেকে তথ্যটি আপডেট করে দিন।`;
+                  ? "Roll missing from list"
+                  : "Other issue"
+              }\n• Correction Needed: ${correctionForm.details}\n• Contact Phone: ${correctionForm.contactPhone || form.phone || "Not specified"}\n\nPlease update this record from the admin panel.`;
 
               const targetUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(fullMsg)}`;
               window.open(targetUrl, "_blank");
               setCorrectionModalOpen(false);
               toast({
-                title: "হোয়াটসঅ্যাপে পাঠানো হচ্ছে... 💬",
-                description: "অ্যাডমিন তথ্য আপডেট করলেই তোমার রেজিস্ট্রেশন ফর্মে লাইভ সিঙ্ক হয়ে যাবে।",
+                title: "Opening WhatsApp... 💬",
+                description: "Your registration form will sync live once the admin updates your info.",
               });
             }}
             className="space-y-3.5 mt-2"
           >
             <div>
               <label className="text-xs font-bold text-foreground block mb-1">
-                ক্লাস রোল নম্বর
+                Class Roll Number
               </label>
               <input
                 readOnly
-                value={form.roll || "ফর্মের রোল খালি"}
+                value={form.roll || "Roll field is empty"}
                 className="w-full rounded-xl border bg-muted/50 px-3.5 py-2.5 text-xs font-mono font-bold text-foreground"
               />
             </div>
 
             <div>
               <label className="text-xs font-bold text-foreground block mb-1">
-                কোন তথ্যে ভুল আছে?
+                Which field needs correction?
               </label>
               <select
                 value={correctionForm.issueType}
@@ -1434,22 +1434,22 @@ export default function RegisterPage() {
                 }
                 className="w-full rounded-xl border bg-card px-3.5 py-2.5 text-xs font-medium"
               >
-                <option value="hall">আবাসিক হল ভুল আছে</option>
-                <option value="department">বিভাগের নাম ভুল আছে</option>
-                <option value="name">নামের বানানে ভুল আছে</option>
-                <option value="missing_roll">তালিকায় আমার রোল পাওয়া যাচ্ছে না</option>
-                <option value="other">অন্যান্য সমস্যা</option>
+                <option value="hall">Incorrect residential hall</option>
+                <option value="department">Incorrect department name</option>
+                <option value="name">Name spelling error</option>
+                <option value="missing_roll">My roll is missing from the list</option>
+                <option value="other">Other issue</option>
               </select>
             </div>
 
             <div>
               <label className="text-xs font-bold text-foreground block mb-1">
-                সঠিক তথ্য কী হবে? বিস্তারিত লিখুন *
+                Correct details *
               </label>
               <textarea
                 required
                 rows={3}
-                placeholder="যেমন: আমার সঠিক হল বীর প্রতীক তারামন বিবি হল (বর্তমানে জাহানারা ইমাম হল দেখাচ্ছে)"
+                placeholder="e.g., My correct hall is Bir Pratik Taramon Bibi Hall (currently showing Jahanara Imam Hall)"
                 value={correctionForm.details}
                 onChange={(e) =>
                   setCorrectionForm({ ...correctionForm, details: e.target.value })
@@ -1460,7 +1460,7 @@ export default function RegisterPage() {
 
             <div>
               <label className="text-xs font-bold text-foreground block mb-1">
-                তোমার ফোন নম্বর
+                Your Phone Number
               </label>
               <input
                 placeholder="01XXXXXXXXX"
@@ -1482,14 +1482,14 @@ export default function RegisterPage() {
                 onClick={() => setCorrectionModalOpen(false)}
                 className="flex-1 rounded-xl text-xs"
               >
-                বাতিল
+                Cancel
               </Button>
               <Button
                 type="submit"
                 className="flex-1 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                হোয়াটসঅ্যাপে পাঠান
+                Send via WhatsApp
               </Button>
             </div>
           </form>

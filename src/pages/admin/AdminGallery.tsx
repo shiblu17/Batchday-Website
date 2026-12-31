@@ -105,7 +105,7 @@ export default function AdminGallery() {
     
     // Safety check for insanely large files to avoid browser Out-Of-Memory crash
     if (file.size > 50 * 1024 * 1024) {
-      toast({ title: "ফাইলের সাইজ অনেক বেশি বড় (৫০MB+)", variant: "destructive" });
+      toast({ title: "File size is too large (50MB+)", variant: "destructive" });
       return;
     }
 
@@ -138,9 +138,9 @@ export default function AdminGallery() {
 
       setCaption("");
       await queryClient.invalidateQueries({ queryKey: ["gallery-photos"] });
-      toast({ title: "ছবি আপলোড হয়েছে ✅" });
+      toast({ title: "Photo uploaded successfully ✅" });
     } catch (err: any) {
-      toast({ title: "আপলোড ব্যর্থ", description: err.message, variant: "destructive" });
+      toast({ title: "Upload failed", description: err.message, variant: "destructive" });
     } finally {
       setUploading(false);
     }
@@ -149,10 +149,10 @@ export default function AdminGallery() {
   const handleDelete = async (id: string) => {
     const { error } = await supabase.from("gallery_photos").delete().eq("id", id);
     if (error) {
-      toast({ title: "ডিলিট ব্যর্থ", variant: "destructive" });
+      toast({ title: "Delete failed", variant: "destructive" });
     } else {
       await queryClient.invalidateQueries({ queryKey: ["gallery-photos"] });
-      toast({ title: "ছবি মুছে ফেলা হয়েছে" });
+      toast({ title: "Photo deleted" });
     }
   };
 
@@ -166,14 +166,14 @@ export default function AdminGallery() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold mb-6">🖼️ গ্যালারি ম্যানেজমেন্ট</h1>
+      <h1 className="font-display text-2xl font-bold mb-6">🖼️ Gallery Management</h1>
 
       {/* Upload section */}
       <div className="rounded-xl bg-card shadow-card p-5 mb-6">
-        <h2 className="font-display font-semibold text-base mb-3">নতুন ছবি আপলোড</h2>
+        <h2 className="font-display font-semibold text-base mb-3">Upload New Photo</h2>
         <div className="space-y-3">
           <Input
-            placeholder="ক্যাপশন (ঐচ্ছিক)"
+            placeholder="Caption (optional)"
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
           />
@@ -181,11 +181,11 @@ export default function AdminGallery() {
             <Button disabled={uploading} asChild variant="outline">
               <span className="cursor-pointer">
                 {uploading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Upload className="h-4 w-4 mr-2" />}
-                ছবি সিলেক্ট করো
+                Select Photo
               </span>
             </Button>
             <input type="file" accept="image/*" className="hidden" onChange={handleUpload} disabled={uploading} />
-            <span className="text-xs text-muted-foreground">DSLR বা যেকোনো হাই-কোয়ালিটি ছবি দিন</span>
+            <span className="text-xs text-muted-foreground">Upload DSLR or high-resolution photos</span>
           </label>
         </div>
       </div>
@@ -194,7 +194,7 @@ export default function AdminGallery() {
       {photos.length === 0 ? (
         <div className="text-center py-16 text-muted-foreground">
           <ImageIcon className="h-12 w-12 mx-auto mb-3 opacity-30" />
-          <p className="text-sm">কোনো ছবি নেই</p>
+          <p className="text-sm">No photos yet</p>
         </div>
       ) : (
         <>
@@ -212,7 +212,7 @@ export default function AdminGallery() {
                 <button
                   onClick={() => handleDelete(photo.id)}
                   className="absolute top-2 right-2 h-8 w-8 rounded-lg bg-destructive/90 text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                  title="ডিলিট করো"
+                  title="Delete photo"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -223,7 +223,7 @@ export default function AdminGallery() {
           {photos.length < totalCount && (
             <div className="mt-8 text-center">
               <Button onClick={() => setPage(p => p + 1)} variant="outline" className="rounded-full px-8">
-                আরো ছবি দেখুন
+                Load More Photos
               </Button>
             </div>
           )}

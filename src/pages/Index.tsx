@@ -145,8 +145,8 @@ export default function Index() {
 
   // Format date for display
   const dateObj = new Date(s.event_date);
-  const dateStr = dateObj.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" });
-  const timeStr = dateObj.toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" });
+  const dateStr = dateObj.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
+  const timeStr = dateObj.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
   return (
     <div className="pb-28 md:pb-0 bg-[#FFF9F2] dark:bg-background text-foreground">
@@ -184,20 +184,18 @@ export default function Index() {
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-5 max-w-3xl mx-auto">
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 backdrop-blur-md border border-amber-300/45 text-amber-100 text-xs sm:text-sm font-semibold tracking-wide shadow-md shadow-black/15">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              <span>জাহাঙ্গীরনগর বিশ্ববিদ্যালয় · ৫২তম ব্যাচ</span>
+              <span>Jahangirnagar University · 52nd Batch</span>
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="font-display text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-tight leading-none drop-shadow-[0_4px_24px_rgba(251,191,36,0.28)]">
+            <motion.h1 variants={fadeUp} className="font-serif text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-tight leading-none drop-shadow-[0_4px_24px_rgba(251,191,36,0.28)]">
               {s.hero_title.includes("-") ?
               <>{s.hero_title.split("-")[0]}<span className="text-amber-300">-</span>{s.hero_title.split("-")[1]}</> :
               s.hero_title}
             </motion.h1>
 
-            <motion.p variants={fadeUp} className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-amber-200 whitespace-pre-line leading-snug sm:leading-snug drop-shadow-sm">
-              {s.hero_subtitle.includes("এই নগরীর ভিড়ে") 
-                ? s.hero_subtitle.replace("বায়ান্নর", "\nবায়ান্নর") 
-                : s.hero_subtitle}
+            <motion.p variants={fadeUp} className="font-serif text-xl sm:text-2xl md:text-3xl font-bold text-amber-200 whitespace-pre-line leading-snug sm:leading-snug drop-shadow-sm">
+              {s.hero_subtitle}
             </motion.p>
 
             <motion.p variants={fadeUp} className="text-amber-50/90 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
@@ -216,12 +214,12 @@ export default function Index() {
                   to="/register"
                   className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 font-display font-bold text-base transition-all hover:scale-[1.03] hover:shadow-xl hover:shadow-amber-400/35 active:scale-[0.98] shadow-lg ring-1 ring-amber-100/60"
                 >
-                  <span>এখনই রেজিস্ট্রেশন করুন</span>
+                  <span>Register Now</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               ) : (
                 <span className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/15 border border-white/25 text-white/90 font-display font-bold text-base cursor-not-allowed">
-                  রেজিস্ট্রেশন বন্ধ
+                  Registration Closed
                 </span>
               )}
 
@@ -229,7 +227,7 @@ export default function Index() {
                 to="/status"
                 className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-amber-200/35 text-amber-50 font-display font-semibold text-base hover:bg-white/20 active:scale-[0.98] transition-all"
               >
-                স্ট্যাটাস চেক করুন
+                Check Status
               </Link>
             </motion.div>
           </motion.div>
@@ -252,8 +250,8 @@ export default function Index() {
             className="grid grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto gap-3 md:gap-4">
             
             {[
-            { icon: CalendarDays, label: "তারিখ ও সময়", value: dateStr, sub: timeStr },
-            { icon: MapPin, label: "অনুষ্ঠানের স্থান", value: s.event_location.name, sub: s.event_location.detail }].
+            { icon: CalendarDays, label: "Date & Time", value: dateStr, sub: timeStr },
+            { icon: MapPin, label: "Venue", value: s.event_location.name, sub: s.event_location.detail }].
             map((item) =>
             <motion.div
               key={item.label}
@@ -281,13 +279,13 @@ export default function Index() {
         <div className="container relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8 md:mb-10 space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
-              <Sparkles className="h-3.5 w-3.5" /> ইভেন্ট হাইলাইটস
+              <Sparkles className="h-3.5 w-3.5" /> Event Highlights
             </span>
             <h2 className="font-display text-2xl md:text-4xl font-extrabold text-foreground tracking-tight">
-              কেন যোগ দেবে?
+              Why Join?
             </h2>
             <p className="text-sm text-muted-foreground max-w-md mx-auto">
-              ৫২তম ব্যাচের স্মরণীয় দিনটিকে একসাথে উদযাপনের সব আয়োজন এক জায়গায়
+              Everything you need to celebrate the 52nd Batch's most memorable day together
             </p>
           </motion.div>
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-5 max-w-5xl mx-auto">
@@ -317,15 +315,15 @@ export default function Index() {
       <section className="py-10 md:py-14 bg-surface">
         <div className="container">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex items-center justify-between mb-6">
-            <h2 className="font-display text-xl md:text-2xl font-bold">🏆 লিডারবোর্ড</h2>
+            <h2 className="font-display text-xl md:text-2xl font-bold">🏆 Leaderboard</h2>
             <Link to="/leaderboard" className="text-sm font-semibold text-primary hover:underline flex items-center gap-1">
-              সব দেখুন <ArrowRight className="h-3.5 w-3.5" />
+              View All <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </motion.div>
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {[
-            { label: "ডিপার্টমেন্ট", data: deptData },
-            { label: "হল", data: hallData }].
+            { label: "Department", data: deptData },
+            { label: "Hall", data: hallData }].
             map((section) =>
             <motion.div key={section.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <h3 className="font-display font-semibold text-xs text-muted-foreground mb-3 uppercase tracking-widest">{section.label}</h3>
@@ -339,18 +337,18 @@ export default function Index() {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mt-8 rounded-2xl bg-card p-5 md:p-6 shadow-card text-center">
-            <p className="font-display font-bold text-sm md:text-base mb-1">তোমার হল কি এগিয়ে আছে? 🤔</p>
-            <p className="text-xs text-muted-foreground mb-4">শেয়ার করো, বন্ধুদের রেজিস্ট্রেশন করতে বলো!</p>
+            <p className="font-display font-bold text-sm md:text-base mb-1">Is your hall in the lead? 🤔</p>
+            <p className="text-xs text-muted-foreground mb-4">Share this page and rally your friends to register!</p>
             <button
               onClick={() => {
                 if (navigator.share) {
-                  navigator.share({ title: "JU-52 ব্যাচ ডে", text: "আমাদের ব্যাচ ডে-তে যোগ দাও! রেজিস্ট্রেশন চলছে।", url: window.location.origin });
+                  navigator.share({ title: "JU-52 Batch Day", text: "Join our Batch Day celebration! Registration is open.", url: window.location.origin });
                 }
               }}
               className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-display font-bold text-sm transition-all hover:scale-105 active:scale-[0.98]">
               
               <Share2 className="h-4 w-4" />
-              শেয়ার করো
+              Share Now
             </button>
           </motion.div>
         </div>
@@ -363,28 +361,28 @@ export default function Index() {
             <div className="flex items-center justify-center md:justify-start gap-2">
               <span className="font-display font-black text-xl text-primary">JU-52</span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                ব্যাচ ডে ২০২৭
+                Batch Day 2027
               </span>
             </div>
             <p className="text-xs text-muted-foreground max-w-sm">
-              জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ৫২তম ব্যাচ পুনর্মিলনী উৎসব। স্মৃতি, বন্ধুত্ব ও উদযাপনের চিরন্তন মিলনমেলা।
+              Jahangirnagar University 52nd Batch reunion festival — a timeless gathering of memories, friendship, and celebration.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-muted-foreground">
-            <Link to="/" className="hover:text-foreground transition-colors">হোম</Link>
-            <Link to="/register" className="hover:text-foreground transition-colors">রেজিস্ট্রেশন</Link>
-            <Link to="/status" className="hover:text-foreground transition-colors">স্ট্যাটাস ও পাস</Link>
-            <Link to="/gallery" className="hover:text-foreground transition-colors">গ্যালারি</Link>
-            <Link to="/stream" className="hover:text-foreground transition-colors">রিলস</Link>
-            <Link to="/jersey" className="hover:text-foreground transition-colors">ডিজিটাল জার্সি</Link>
-            <Link to="/memories" className="hover:text-foreground transition-colors">স্মৃতি চত্বর</Link>
-            <Link to="/game" className="hover:text-foreground transition-colors">গেম জোন</Link>
-            <Link to="/admin/login" className="hover:text-primary transition-colors font-semibold">অ্যাডমিন লগইন</Link>
+            <Link to="/" className="hover:text-foreground transition-colors">Home</Link>
+            <Link to="/register" className="hover:text-foreground transition-colors">Register</Link>
+            <Link to="/status" className="hover:text-foreground transition-colors">Status & Pass</Link>
+            <Link to="/gallery" className="hover:text-foreground transition-colors">Gallery</Link>
+            <Link to="/stream" className="hover:text-foreground transition-colors">Reels</Link>
+            <Link to="/jersey" className="hover:text-foreground transition-colors">Digital Jersey</Link>
+            <Link to="/memories" className="hover:text-foreground transition-colors">Memories Hub</Link>
+            <Link to="/game" className="hover:text-foreground transition-colors">Game Zone</Link>
+            <Link to="/admin/login" className="hover:text-primary transition-colors font-semibold">Admin Login</Link>
           </div>
         </div>
         <div className="container max-w-6xl mx-auto mt-8 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted-foreground">
-          <p>© ২০২৭ জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ৫২তম ব্যাচ। সর্বস্বত্ব সংরক্ষিত।</p>
+          <p>© 2027 Jahangirnagar University 52nd Batch. All rights reserved.</p>
           <p className="flex items-center justify-center gap-1">
             Made with <Heart className="w-3 h-3 text-red-500 fill-red-500 inline" /> for JU 52nd Batch
           </p>

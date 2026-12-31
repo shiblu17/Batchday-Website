@@ -83,22 +83,22 @@ export default function AdminSettings() {
     if (!newDepartment.trim()) return;
     const { error } = await supabase.from("departments").insert([{ name: newDepartment, capacity: Number(newDeptCapacity) || 60 }]);
     if (error) {
-      toast({ variant: "destructive", title: "ব্যর্থ হয়েছে", description: error.message });
+      toast({ variant: "destructive", title: "Failed", description: error.message });
       return;
     }
     setNewDepartment("");
     setNewDeptCapacity("60");
     fetchLists();
-    toast({ title: "বিভাগ যোগ হয়েছে ✅" });
+    toast({ title: "Department added ✅" });
   };
 
   const deleteDepartment = async (id: string) => {
     const { error } = await supabase.from("departments").delete().eq("id", id);
     if (error) {
-      toast({ title: "বর্থ হয়েছে", description: "এটি সম্ভবত কোনো রেজিস্ট্রেশনে ব্যবহৃত হচ্ছে", variant: "destructive" });
+      toast({ title: "Failed", description: "It may currently be used by an existing registration", variant: "destructive" });
     } else {
       fetchLists();
-      toast({ title: "বিভাগ মুছে ফেলা হয়েছে 🗑️" });
+      toast({ title: "Department deleted 🗑️" });
     }
   };
 
@@ -106,22 +106,22 @@ export default function AdminSettings() {
     if (!newHall.trim()) return;
     const { error } = await supabase.from("halls").insert([{ name: newHall, capacity: Number(newHallCapacity) || 200 }]);
     if (error) {
-      toast({ variant: "destructive", title: "ব্যর্থ হয়েছে", description: error.message });
+      toast({ variant: "destructive", title: "Failed", description: error.message });
       return;
     }
     setNewHall("");
     setNewHallCapacity("200");
     fetchLists();
-    toast({ title: "হল যোগ হয়েছে ✅" });
+    toast({ title: "Hall added ✅" });
   };
 
   const deleteHall = async (id: string) => {
     const { error } = await supabase.from("halls").delete().eq("id", id);
     if (error) {
-      toast({ title: "বর্থ হয়েছে", description: "এটি সম্ভবত কোনো রেজিস্ট্রেশনে ব্যবহৃত হচ্ছে", variant: "destructive" });
+      toast({ title: "Failed", description: "It may currently be used by an existing registration", variant: "destructive" });
     } else {
       fetchLists();
-      toast({ title: "হল মুছে ফেলা হয়েছে 🗑️" });
+      toast({ title: "Hall deleted 🗑️" });
     }
   };
 
@@ -162,17 +162,17 @@ export default function AdminSettings() {
       await queryClient.invalidateQueries({ queryKey: ["site-settings"] });
 
       if (checked) {
-        toast({ title: "🔒 টাইমলাইন লক করা হয়েছে!", description: "সাধারণ ভিজিটরদের 'Coming Soon..' দেখানো হবে।" });
+        toast({ title: "🔒 Timeline locked!", description: "Visitors will see a 'Coming Soon...' placeholder." });
       } else {
-        toast({ title: "🌐 টাইমলাইন আনলক করা হয়েছে!", description: "ইভেন্ট শিডিউল এখন সবার জন্য উন্মুক্ত।" });
+        toast({ title: "🌐 Timeline unlocked!", description: "The event schedule is now visible to everyone." });
       }
     } catch (err: any) {
       console.error("Timeline lock toggle failed:", err);
       setForm((f) => ({ ...f, timeline_locked: !checked }));
       localStorage.setItem("ju52_timeline_locked", String(!checked));
       toast({
-        title: "স্ট্যাটাস পরিবর্তন ব্যর্থ হয়েছে",
-        description: err.message || "সমস্যা হয়েছে",
+        title: "Failed to update status",
+        description: err.message || "Something went wrong",
         variant: "destructive",
       });
     } finally {
@@ -234,10 +234,10 @@ export default function AdminSettings() {
       localStorage.setItem("ju52_timeline_locked", String(form.timeline_locked));
       await queryClient.invalidateQueries({ queryKey: ["site-settings"] });
       console.log("Query invalidated. Showing toast.");
-      toast({ title: "সেটিংস সেভ হয়েছে ✅" });
+      toast({ title: "Settings saved ✅" });
     } catch (err: any) {
       console.error("Save error caught:", err);
-      toast({ title: "সেভ ব্যর্থ হয়েছে", description: err.message, variant: "destructive" });
+      toast({ title: "Failed to save settings", description: err.message, variant: "destructive" });
     } finally {
       console.log("Finally block running, stopping spinner.");
       setSaving(false);
@@ -248,11 +248,11 @@ export default function AdminSettings() {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.type.includes("video/mp4")) {
-      toast({ title: "শুধুমাত্র .mp4 ফাইল সাপোর্ট করে", variant: "destructive" });
+      toast({ title: "Only .mp4 files are supported", variant: "destructive" });
       return;
     }
     if (file.size > 20 * 1024 * 1024) {
-      toast({ title: "ফাইল সাইজ ২০MB এর বেশি হওয়া যাবে না", variant: "destructive" });
+      toast({ title: "File size must not exceed 20MB", variant: "destructive" });
       return;
     }
 
@@ -297,9 +297,9 @@ export default function AdminSettings() {
       } else {
         setForm((f) => ({ ...f, sponsor_video_url_5: urlData.publicUrl }));
       }
-      toast({ title: "ভিডিও সফলভাবে আপলোড হয়েছে, এখন সেভ করুন ✅" });
+      toast({ title: "Video uploaded successfully — click Save to apply ✅" });
     } catch (err: any) {
-      toast({ title: "আপলোড ব্যর্থ", description: err.message, variant: "destructive" });
+      toast({ title: "Upload failed", description: err.message, variant: "destructive" });
     } finally {
       setUploadingVideo(null);
     }
@@ -318,16 +318,16 @@ export default function AdminSettings() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="font-display text-2xl font-bold mb-6">⚙️ সাইট সেটিংস</h1>
+      <h1 className="font-display text-2xl font-bold mb-6">⚙️ Site Settings</h1>
 
       <div className="space-y-6">
         {/* Registration Control */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">রেজিস্ট্রেশন কন্ট্রোল</h2>
+          <h2 className="font-display font-semibold text-base">Registration Control</h2>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">রেজিস্ট্রেশন চালু/বন্ধ</p>
-              <p className="text-xs text-muted-foreground">বন্ধ করলে কেউ রেজিস্ট্রেশন করতে পারবে না</p>
+              <p className="text-sm font-medium">Registration Open/Closed</p>
+              <p className="text-xs text-muted-foreground">When turned off, new registrations are paused</p>
             </div>
             <Switch
               checked={form.registration_open}
@@ -335,9 +335,10 @@ export default function AdminSettings() {
             />
           </div>
           <div>
-            <label className={labelClass}>রেজিস্ট্রেশন ফি (৳)</label>
+            <label className={labelClass}>Registration Fee (৳)</label>
             <Input
               type="number"
+              className="font-mono"
               value={form.registration_fee}
               onChange={(e) => setForm((f) => ({ ...f, registration_fee: parseInt(e.target.value) || 0 }))}
             />
@@ -346,11 +347,11 @@ export default function AdminSettings() {
 
         {/* Timeline Control */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">ইভেন্ট টাইমলাইন নিয়ন্ত্রণ</h2>
+          <h2 className="font-display font-semibold text-base">Event Timeline Control</h2>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">টাইমলাইন লক করুন (Coming Soon.. মোড)</p>
-              <p className="text-xs text-muted-foreground">লক থাকলে সাধারণ ভিউয়াররা টাইমলাইনের স্থানে প্রিমিয়াম "Coming Soon.." অ্যানিমেশন দেখতে পাবেন</p>
+              <p className="text-sm font-medium">Lock Timeline (Coming Soon Mode)</p>
+              <p className="text-xs text-muted-foreground">When locked, visitors see an animated "Coming Soon..." placeholder instead of the schedule</p>
             </div>
             <Switch
               checked={form.timeline_locked}
@@ -362,52 +363,53 @@ export default function AdminSettings() {
 
         {/* Event Info */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">ইভেন্ট তথ্য</h2>
+          <h2 className="font-display font-semibold text-base">Event Information</h2>
           <div>
-            <label className={labelClass}>তারিখ ও সময় (ISO)</label>
+            <label className={labelClass}>Date & Time (ISO)</label>
             <Input
+              className="font-mono"
               value={form.event_date}
               onChange={(e) => setForm((f) => ({ ...f, event_date: e.target.value }))}
               placeholder="2025-06-15T10:00:00+06:00"
             />
           </div>
           <div>
-            <label className={labelClass}>স্থান</label>
+            <label className={labelClass}>Venue Name</label>
             <Input
               value={form.event_location_name}
               onChange={(e) => setForm((f) => ({ ...f, event_location_name: e.target.value }))}
-              placeholder="জাহাঙ্গীরনগর ক্যাম্পাস"
+              placeholder="Jahangirnagar University Campus"
             />
           </div>
           <div>
-            <label className={labelClass}>স্থানের বিবরণ</label>
+            <label className={labelClass}>Venue Details</label>
             <Input
               value={form.event_location_detail}
               onChange={(e) => setForm((f) => ({ ...f, event_location_detail: e.target.value }))}
-              placeholder="সেন্ট্রাল ফিল্ড"
+              placeholder="Central Field"
             />
           </div>
         </div>
 
         {/* Hero Section */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">হিরো সেকশন</h2>
+          <h2 className="font-display font-semibold text-base">Hero Section</h2>
           <div>
-            <label className={labelClass}>শিরোনাম</label>
+            <label className={labelClass}>Title</label>
             <Input
               value={form.hero_title}
               onChange={(e) => setForm((f) => ({ ...f, hero_title: e.target.value }))}
             />
           </div>
           <div>
-            <label className={labelClass}>সাব-টাইটেল</label>
+            <label className={labelClass}>Subtitle</label>
             <Input
               value={form.hero_subtitle}
               onChange={(e) => setForm((f) => ({ ...f, hero_subtitle: e.target.value }))}
             />
           </div>
           <div>
-            <label className={labelClass}>বিবরণ</label>
+            <label className={labelClass}>Description</label>
             <Input
               value={form.hero_description}
               onChange={(e) => setForm((f) => ({ ...f, hero_description: e.target.value }))}
@@ -417,10 +419,10 @@ export default function AdminSettings() {
 
         {/* Sponsor Settings */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">স্পন্সর সেটিংস</h2>
+          <h2 className="font-display font-semibold text-base">Sponsor Settings</h2>
           <div className="space-y-4">
             <div>
-              <label className={labelClass}>কনফেশন পেজ স্পন্সর (ভিডিও লিংক)</label>
+              <label className={labelClass}>Confessions Page Sponsor (Video URL)</label>
               <div className="flex gap-2 mb-2">
                 <Input
                   value={form.sponsor_video_url}
@@ -432,7 +434,7 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label className={labelClass}>লিডারবোর্ড পেজ স্পন্সর (ভিডিও লিংক)</label>
+              <label className={labelClass}>Leaderboard Page Sponsor (Video URL)</label>
               <div className="flex gap-2 mb-2">
                 <Input
                   value={form.sponsor_video_url_2}
@@ -444,7 +446,7 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label className={labelClass}>স্ট্যাটাস পেজ স্পন্সর (ভিডিও লিংক)</label>
+              <label className={labelClass}>Status Page Sponsor (Video URL)</label>
               <div className="flex gap-2 mb-2">
                 <Input
                   value={form.sponsor_video_url_3}
@@ -456,7 +458,7 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label className={labelClass}>গ্যালারি পেজ স্পন্সর (ভিডিও লিংক)</label>
+              <label className={labelClass}>Gallery Page Sponsor (Video URL)</label>
               <div className="flex gap-2 mb-2">
                 <Input
                   value={form.sponsor_video_url_4}
@@ -468,7 +470,7 @@ export default function AdminSettings() {
             </div>
 
             <div>
-              <label className={labelClass}>গেম জোন স্পন্সর (ভিডিও লিংক)</label>
+              <label className={labelClass}>Game Zone Sponsor (Video URL)</label>
               <div className="flex gap-2 mb-2">
                 <Input
                   value={form.sponsor_video_url_5}
@@ -480,7 +482,7 @@ export default function AdminSettings() {
             </div>
             
             <p className="text-xs text-muted-foreground mt-1">
-              ইউটিউব লিংক পেস্ট করুন, সেটি নিজে থেকেই ব্যাকগ্রাউন্ডে প্লে হবে।
+              Paste a YouTube link and it will play automatically in the background.
             </p>
           </div>
         </div>
@@ -488,9 +490,9 @@ export default function AdminSettings() {
         {/* Features Management */}
         <div className={sectionClass}>
           <div className="flex items-center justify-between">
-            <h2 className="font-display font-semibold text-base">ইভেন্টের ফিচার্স (Features)</h2>
-            <Button size="sm" variant="outline" onClick={() => setFeatures([...features, { emoji: "✨", title: "নতুন ফিচার", desc: "বিবরণ লিখুন" }])}>
-              <Plus className="w-4 h-4 mr-1" /> যোগ করুন
+            <h2 className="font-display font-semibold text-base">Event Features</h2>
+            <Button size="sm" variant="outline" onClick={() => setFeatures([...features, { emoji: "✨", title: "New Feature", desc: "Enter description" }])}>
+              <Plus className="w-4 h-4 mr-1" /> Add
             </Button>
           </div>
           <div className="space-y-3 mt-4">
@@ -504,7 +506,7 @@ export default function AdminSettings() {
                     newF[i].emoji = e.target.value;
                     setFeatures(newF);
                   }}
-                  placeholder="ইমোজি"
+                  placeholder="Emoji"
                 />
                 <div className="hidden sm:block w-px h-8 bg-border"></div>
                 <Input 
@@ -515,7 +517,7 @@ export default function AdminSettings() {
                     newF[i].title = e.target.value;
                     setFeatures(newF);
                   }}
-                  placeholder="টাইটেল"
+                  placeholder="Title"
                 />
                 <div className="hidden sm:block w-px h-8 bg-border"></div>
                 <Input 
@@ -526,7 +528,7 @@ export default function AdminSettings() {
                     newF[i].desc = e.target.value;
                     setFeatures(newF);
                   }}
-                  placeholder="বিবরণ"
+                  placeholder="Description"
                 />
                 <Button variant="ghost" size="icon" className="shrink-0 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => {
                   setFeatures(features.filter((_, idx) => idx !== i));
@@ -536,34 +538,34 @@ export default function AdminSettings() {
               </div>
             ))}
             {features.length === 0 && (
-              <p className="text-center text-sm text-muted-foreground py-4">কোনো ফিচার যোগ করা হয়নি।</p>
+              <p className="text-center text-sm text-muted-foreground py-4">No features added yet.</p>
             )}
           </div>
         </div>
 
         {/* Manage Departments */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">বিভাগ ম্যানেজমেন্ট</h2>
+          <h2 className="font-display font-semibold text-base">Departments Management</h2>
             <div className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
-                placeholder="নতুন নাম"
+                placeholder="New department name"
                 value={newDepartment}
                 onChange={(e) => setNewDepartment(e.target.value)}
                 className="flex-1 bg-background border border-input rounded-lg px-3 py-2 text-sm"
               />
               <input
                 type="number"
-                placeholder="সীমা"
+                placeholder="Limit"
                 value={newDeptCapacity}
                 onChange={(e) => setNewDeptCapacity(e.target.value)}
-                className="w-20 bg-background border border-input rounded-lg px-3 py-2 text-sm"
+                className="w-20 bg-background border border-input rounded-lg px-3 py-2 text-sm font-mono"
               />
               <button 
                 onClick={addDepartment}
                 className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2"
               >
-                <Plus className="h-4 w-4" /> যোগ করুন
+                <Plus className="h-4 w-4" /> Add
               </button>
             </div>
           <div className="grid grid-cols-2 gap-2 mt-2 max-h-48 overflow-y-auto pr-2">
@@ -580,27 +582,27 @@ export default function AdminSettings() {
 
         {/* Manage Halls */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">হল ম্যানেজমেন্ট</h2>
+          <h2 className="font-display font-semibold text-base">Halls Management</h2>
             <div className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
-                placeholder="নতুন নাম"
+                placeholder="New hall name"
                 value={newHall}
                 onChange={(e) => setNewHall(e.target.value)}
                 className="flex-1 bg-background border border-input rounded-lg px-3 py-2 text-sm"
               />
               <input
                 type="number"
-                placeholder="সীমা"
+                placeholder="Limit"
                 value={newHallCapacity}
                 onChange={(e) => setNewHallCapacity(e.target.value)}
-                className="w-20 bg-background border border-input rounded-lg px-3 py-2 text-sm"
+                className="w-20 bg-background border border-input rounded-lg px-3 py-2 text-sm font-mono"
               />
               <button 
                 onClick={addHall}
                 className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-bold flex items-center justify-center gap-2"
               >
-                <Plus className="h-4 w-4" /> যোগ করুন
+                <Plus className="h-4 w-4" /> Add
               </button>
             </div>
           <div className="grid grid-cols-2 gap-2 mt-2 max-h-48 overflow-y-auto pr-2">
@@ -617,17 +619,19 @@ export default function AdminSettings() {
 
         {/* Payment Numbers */}
         <div className={sectionClass}>
-          <h2 className="font-display font-semibold text-base">পেমেন্ট নম্বর</h2>
+          <h2 className="font-display font-semibold text-base">Payment Numbers</h2>
           <div>
-            <label className={labelClass}>বিকাশ নম্বর</label>
+            <label className={labelClass}>bKash Number</label>
             <Input
+              className="font-mono"
               value={form.bkash_number}
               onChange={(e) => setForm((f) => ({ ...f, bkash_number: e.target.value }))}
             />
           </div>
           <div>
-            <label className={labelClass}>নগদ নম্বর</label>
+            <label className={labelClass}>Nagad Number</label>
             <Input
+              className="font-mono"
               value={form.nagad_number}
               onChange={(e) => setForm((f) => ({ ...f, nagad_number: e.target.value }))}
             />
@@ -636,7 +640,7 @@ export default function AdminSettings() {
 
         <Button onClick={handleSave} disabled={saving} className="w-full" size="lg">
           {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
-          সেভ করো
+          Save Settings
         </Button>
       </div>
     </div>

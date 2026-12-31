@@ -72,7 +72,7 @@ export default function GameLeaderboard({
         ) : (
           <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100 text-amber-700 font-bold hover:bg-amber-200 transition-colors text-sm shadow-sm">
             <Trophy className="w-4 h-4" />
-            লিডারবোর্ড
+            Leaderboard
           </button>
         )}
       </DialogTrigger>
@@ -80,7 +80,7 @@ export default function GameLeaderboard({
         <DialogHeader>
           <DialogTitle className="font-display text-2xl font-bold flex items-center justify-center gap-2 text-primary">
             <Trophy className="w-6 h-6 text-amber-500" />
-            টপ ১০ স্কোয়ারার
+            Top 10 Scorers
           </DialogTitle>
         </DialogHeader>
         
@@ -92,7 +92,7 @@ export default function GameLeaderboard({
           ) : scores.length === 0 ? (
             <div className="absolute inset-0 flex items-center justify-center text-muted-foreground font-medium flex-col gap-2">
               <Trophy className="w-12 h-12 text-muted/30" />
-              এখনো কেউ খেলেনি! প্রথম হওয়ার সুযোগ তোমারই।
+              No one has played yet! Be the first to set a high score.
             </div>
           ) : (
             <div className="space-y-2 max-h-[60vh] overflow-y-auto pr-1 pb-4">

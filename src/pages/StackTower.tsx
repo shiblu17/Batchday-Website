@@ -878,7 +878,7 @@ export default function StackTower() {
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-bold transition-all active:scale-95 shadow-md"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>গেম জোন</span>
+          <span>Game Zone</span>
         </Link>
 
         {/* Live Score Counter (Center) */}
@@ -901,7 +901,7 @@ export default function StackTower() {
             type="button"
             onClick={toggleSound}
             className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-transform active:scale-90"
-            title={isMuted ? "সাউন্ড অন" : "সাউন্ড মিউট"}
+            title={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
           </button>
@@ -910,7 +910,7 @@ export default function StackTower() {
             type="button"
             onClick={() => setShowLeaderboard(!showLeaderboard)}
             className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-transform active:scale-90"
-            title="লিডারবোর্ড"
+            title="Leaderboard"
           >
             <Trophy className="w-4 h-4 text-amber-400" />
           </button>
@@ -919,7 +919,7 @@ export default function StackTower() {
             type="button"
             onClick={toggleFullscreen}
             className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-transform active:scale-90"
-            title={isFullscreen ? "ছোট করুন" : "ফুলস্ক্রিন"}
+            title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
           >
             {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
           </button>
@@ -942,13 +942,13 @@ export default function StackTower() {
             </h1>
 
             <p className="text-xs sm:text-sm text-white/80 max-w-xs mx-auto font-medium leading-relaxed drop-shadow">
-              নিখুঁত টাইমিংয়ে ড্রপ করে ব্লক স্লাইস করো এবং আকাশছোঁয়া টাওয়ার বানাও!
+              Drop with perfect timing to slice blocks and build a sky-high tower!
             </p>
 
             <div className="pt-2 flex flex-col items-center gap-3 interactive-ui pointer-events-auto">
               {!nickname ? (
                 <GameLoginModal
-                  gameName="স্ট্যাক ৩ডি (Stack 3D)"
+                  gameName="Stack 3D"
                   onLogin={handleStartWithNickname}
                 />
               ) : (
@@ -962,18 +962,18 @@ export default function StackTower() {
                   className="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-2xl transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  <span>খেলা শুরু করুন</span>
+                  <span>Start Game</span>
                 </button>
               )}
 
               <div className="flex items-center gap-2 text-xs font-bold text-white/70 bg-black/30 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
                 <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                <span>সর্বোচ্চ রেকর্ড: {highScore} তলা</span>
+                <span>High Score: {highScore} floors</span>
               </div>
             </div>
 
             <p className="text-[11px] text-white/50 tracking-wide pt-4 font-mono">
-              স্ক্রিনে ট্যাপ করুন অথবা স্পেসবার চাপুন
+              Tap the screen or press Spacebar
             </p>
           </div>
         </div>
@@ -989,11 +989,11 @@ export default function StackTower() {
             {score > highScore ? (
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-black animate-pulse">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>নতুন রেকর্ড! 🎉</span>
+                <span>New Record! 🎉</span>
               </div>
             ) : (
               <span className="text-xs font-bold uppercase tracking-wider text-rose-400">
-                গেম ওভার
+                Game Over
               </span>
             )}
 
@@ -1001,18 +1001,18 @@ export default function StackTower() {
               <div className="text-6xl font-black font-mono text-white tracking-tight">
                 {score}
               </div>
-              <p className="text-xs text-slate-400 mt-1">টাওয়ার উচ্চতা (তলা)</p>
+              <p className="text-xs text-slate-400 mt-1">Tower Height (Floors)</p>
             </div>
 
             <div className="grid grid-cols-2 gap-2 bg-slate-950/60 p-3 rounded-2xl border border-white/10 text-xs">
               <div>
-                <span className="text-slate-400 block text-[10px]">খেলোয়াড়</span>
+                <span className="text-slate-400 block text-[10px]">Player</span>
                 <strong className="text-white truncate block font-bold">
-                  {nickname || "গেস্ট"}
+                  {nickname || "Guest"}
                 </strong>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px]">রেকর্ড</span>
+                <span className="text-slate-400 block text-[10px]">Best</span>
                 <strong className="text-amber-400 font-bold font-mono">
                   {Math.max(score, highScore)}
                 </strong>
@@ -1029,7 +1029,7 @@ export default function StackTower() {
               className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>আবার খেলুন</span>
+              <span>Play Again</span>
             </button>
 
             <button
@@ -1038,7 +1038,7 @@ export default function StackTower() {
               className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-white/10 cursor-pointer"
             >
               <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>লিডারবোর্ড দেখুন</span>
+              <span>View Leaderboard</span>
             </button>
           </div>
         </div>
@@ -1051,7 +1051,7 @@ export default function StackTower() {
             <div className="flex items-center justify-between pb-3 border-b border-slate-800">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-amber-400" />
-                <span>স্ট্যাক ৩ডি লিডারবোর্ড</span>
+                <span>Stack 3D Leaderboard</span>
               </h3>
               <button
                 type="button"
@@ -1071,7 +1071,7 @@ export default function StackTower() {
 
       {/* Footer Instructions Hint */}
       <div className="relative z-20 pb-4 text-center pointer-events-none text-[11px] text-white/40 font-mono">
-        {gameState === "playing" ? "নিখুঁত টাইমিংয়ে ট্যাপ করুন" : "JU 52nd Batch Day • Official 3D Game"}
+        {gameState === "playing" ? "Tap with perfect timing" : "JU 52nd Batch Day • Official 3D Game"}
       </div>
     </div>
   );

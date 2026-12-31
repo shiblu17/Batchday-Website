@@ -46,18 +46,18 @@ export default function AdminConfessions() {
       .eq("id", id);
 
     if (error) {
-      toast.error("আপডেট ফেইল হয়েছে!");
+      toast.error("Update failed!");
     } else {
-      toast.success(currentStatus ? "হাইড করা হয়েছে" : "পাবলিক করা হয়েছে");
+      toast.success(currentStatus ? "Hidden from public" : "Published publicly");
       setConfessions(confessions.map(c => c.id === id ? { ...c, is_approved: !currentStatus } : c));
     }
   };
 
   const deleteConfession = async (id: string) => {
-    if (!window.confirm("সত্যিই ডিলিট করতে চান?")) return;
+    if (!window.confirm("Are you sure you want to permanently delete this confession?")) return;
     const { error } = await supabase.from("confessions").delete().eq("id", id);
     if (!error) {
-      toast.success("ডিলিট হয়েছে");
+      toast.success("Confession deleted");
       setConfessions(confessions.filter(c => c.id !== id));
     }
   };
@@ -68,7 +68,7 @@ export default function AdminConfessions() {
     <div className="space-y-6">
       <div className="flex items-center gap-3 mb-8">
         <MessageCircleHeart className="w-8 h-8 text-rose-500" />
-        <h1 className="font-display text-3xl font-bold">কনফেশন মডারেশন</h1>
+        <h1 className="font-display text-3xl font-bold">Confession Moderation</h1>
       </div>
 
       <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
@@ -76,13 +76,13 @@ export default function AdminConfessions() {
           <table className="w-full text-sm text-left">
             <thead className="bg-muted text-muted-foreground uppercase font-semibold text-xs border-b border-border">
               <tr>
-                <th className="px-6 py-4">লেখক</th>
-                <th className="px-6 py-4">কার জন্য (To)</th>
-                <th className="px-6 py-4">গান (Song)</th>
-                <th className="px-6 py-4">কনফেশন</th>
-                <th className="px-6 py-4">তারিখ</th>
-                <th className="px-6 py-4">স্ট্যাটাস</th>
-                <th className="px-6 py-4 text-right">অ্যাকশন</th>
+                <th className="px-6 py-4">Author</th>
+                <th className="px-6 py-4">To</th>
+                <th className="px-6 py-4">Song</th>
+                <th className="px-6 py-4">Confession</th>
+                <th className="px-6 py-4">Date</th>
+                <th className="px-6 py-4">Status</th>
+                <th className="px-6 py-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -137,7 +137,7 @@ export default function AdminConfessions() {
               {confessions.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-muted-foreground text-base">
-                    এখনো কোনো কনফেশন ডাটাবেজে জমা পড়েনি।
+                    No confessions have been submitted yet.
                   </td>
                 </tr>
               )}
@@ -151,7 +151,7 @@ export default function AdminConfessions() {
               onClick={() => fetchConfessions(page + 1)}
               className="px-6 py-2 bg-white border border-border text-foreground font-semibold rounded-lg shadow-sm hover:bg-muted transition-all text-sm flex items-center gap-2"
             >
-              আরো লোড করুন
+              Load More
             </button>
           </div>
         )}

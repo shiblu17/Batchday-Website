@@ -47,25 +47,25 @@ const MARKER_COLORS = [
 
 // Stroke sizes
 const BRUSH_SIZES = [
-  { label: "ফাইন (2px)", size: 2 },
-  { label: "মার্কার (4px)", size: 4 },
-  { label: "বোল্ড (8px)", size: 8 },
+  { label: "Fine (2px)", size: 2 },
+  { label: "Marker (4px)", size: 4 },
+  { label: "Bold (8px)", size: 8 },
 ];
 
 // Jersey color styles
 const JERSEY_THEMES = [
-  { id: "white", name: "হোয়াইট গ্র্যাজুয়েশন", base: "#ffffff", fabric: "#f8fafc", trim: "#800020", text: "#1e293b" },
-  { id: "maroon", name: "মেরুন ঐতিহ্য", base: "#6b0b23", fabric: "#52071a", trim: "#fbbf24", text: "#ffffff" },
-  { id: "navy", name: "মিডনাইট নেভি", base: "#0f172a", fabric: "#020617", trim: "#38bdf8", text: "#ffffff" },
+  { id: "white", name: "Graduation White", base: "#ffffff", fabric: "#f8fafc", trim: "#800020", text: "#1e293b" },
+  { id: "maroon", name: "Heritage Maroon", base: "#6b0b23", fabric: "#52071a", trim: "#fbbf24", text: "#ffffff" },
+  { id: "navy", name: "Midnight Navy", base: "#0f172a", fabric: "#020617", trim: "#38bdf8", text: "#ffffff" },
 ];
 
 // Default sample batchmate signatures for rich initial vibe
 const INITIAL_SIGNATURES: JerseySignEntry[] = [
   {
     id: "sign_init_1",
-    author_name: "আবির হাসান",
-    author_dept: "সিএসই",
-    message: "৫২তম ব্যাচ অমর হোক! শুভকামনা সবাইকে ❤️",
+    author_name: "Abir Hasan",
+    author_dept: "CSE",
+    message: "Long live the 52nd Batch! Wishing everyone all the best ❤️",
     type: "stamp",
     color: "#800020",
     side: "front",
@@ -77,9 +77,9 @@ const INITIAL_SIGNATURES: JerseySignEntry[] = [
   },
   {
     id: "sign_init_2",
-    author_name: "সাদিয়া সুলতানা",
-    author_dept: "ফার্মেসি",
-    message: "ক্যাম্পাসের সোনালী দিনগুলো খুব মিস করব 🌸",
+    author_name: "Sadia Sultana",
+    author_dept: "Pharmacy",
+    message: "Going to miss these golden campus days so much 🌸",
     type: "stamp",
     color: "#1d4ed8",
     side: "front",
@@ -91,9 +91,9 @@ const INITIAL_SIGNATURES: JerseySignEntry[] = [
   },
   {
     id: "sign_init_3",
-    author_name: "তানভীর আহমেদ",
-    author_dept: "পদার্থবিজ্ঞান",
-    message: "বটতলার খিচুড়ি আর বন্ধুদের আড্ডা কখনো ভোলার নয়!",
+    author_name: "Tanvir Ahmed",
+    author_dept: "Physics",
+    message: "Bottola khichuri and endless hangouts — unforgettable forever!",
     type: "stamp",
     color: "#047857",
     side: "back",
@@ -105,9 +105,9 @@ const INITIAL_SIGNATURES: JerseySignEntry[] = [
   },
   {
     id: "sign_init_4",
-    author_name: "মেহজাবিন",
-    author_dept: "অর্থনীতি",
-    message: "JU-52 Rocks forever! দেখা হবে বিজয়ে ✌️",
+    author_name: "Mehjabin",
+    author_dept: "Economics",
+    message: "JU-52 rocks forever! See you at the top ✌️",
     type: "stamp",
     color: "#db2777",
     side: "back",
@@ -387,7 +387,7 @@ export default function DigitalJersey() {
   const handleClearStrokes = () => {
     setStrokes((prev) => prev.filter((s) => s.side !== activeSide));
     setRedoStrokes([]);
-    toast({ title: "ক্যানভাস ক্লিয়ার করা হয়েছে" });
+    toast({ title: "Canvas cleared" });
   };
 
   // Save Freehand Drawing Signature
@@ -395,8 +395,8 @@ export default function DigitalJersey() {
     const currentSideStrokes = strokes.filter((s) => s.side === activeSide);
     if (currentSideStrokes.length === 0) {
       toast({
-        title: "কোনো সাইন আঁকা হয়নি!",
-        description: "মার্কার দিয়ে জার্সির উপর আপনার সাইন বা নাম আঁকুন।",
+        title: "No signature drawn yet!",
+        description: "Use the marker to draw your signature or name on the jersey.",
         variant: "destructive",
       });
       return;
@@ -405,8 +405,8 @@ export default function DigitalJersey() {
     if (!authorName.trim()) {
       setIsStampModalOpen(true);
       toast({
-        title: "আপনার পরিচয় দিন",
-        description: "সাইনটি জার্সিতে স্থায়ী করতে আপনার নাম ও ডিপার্টমেন্ট লিখুন।",
+        title: "Enter your name",
+        description: "Add your name and department to save your signature on the jersey.",
       });
       return;
     }
@@ -416,8 +416,8 @@ export default function DigitalJersey() {
       const newEntry: JerseySignEntry = {
         id: `stroke_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
         author_name: authorName.trim(),
-        author_dept: authorDept.trim() || "৫২তম ব্যাচ",
-        message: "ডিজিটাল অটোগ্রাফ সাইন",
+        author_dept: authorDept.trim() || "52nd Batch",
+        message: "Digital autograph signature",
         type: "stroke",
         color: selectedColor,
         side: activeSide,
@@ -448,16 +448,16 @@ export default function DigitalJersey() {
       });
 
       toast({
-        title: "অটোগ্রাফ যুক্ত হয়েছে! 🎉",
-        description: "আপনার সাইনটি জার্সিতে সফলভাবে যুক্ত হয়েছে।",
+        title: "Autograph Added! 🎉",
+        description: "Your signature has been added to the jersey.",
       });
 
       setIsDrawingMode(false);
     } catch (err) {
       console.error(err);
       toast({
-        title: "সংরক্ষণে সমস্যা হয়েছে",
-        description: "তবে আপনার ডিভাইসে সাময়িকভাবে সংরক্ষিত আছে।",
+        title: "Could not save online",
+        description: "Your signature is saved locally on this device.",
       });
     } finally {
       setIsSubmitting(false);
@@ -469,8 +469,8 @@ export default function DigitalJersey() {
     e.preventDefault();
     if (!authorName.trim() || !stampMessage.trim()) {
       toast({
-        title: "তথ্য অসম্পূর্ণ!",
-        description: "দয়া করে আপনার নাম এবং একটি ছোট চিরকুট লিখুন।",
+        title: "Incomplete Details!",
+        description: "Please enter your name and a short memory note.",
         variant: "destructive",
       });
       return;
@@ -487,7 +487,7 @@ export default function DigitalJersey() {
       const newEntry: JerseySignEntry = {
         id: `stamp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
         author_name: authorName.trim(),
-        author_dept: authorDept.trim() || "৫২তম ব্যাচ",
+        author_dept: authorDept.trim() || "52nd Batch",
         message: stampMessage.trim(),
         type: "stamp",
         color: stampColor,
@@ -520,8 +520,8 @@ export default function DigitalJersey() {
       });
 
       toast({
-        title: "অটোগ্রাফ চিরকুট যুক্ত হয়েছে! ✍️",
-        description: "জার্সিতে আপনার চিরকুটটি জ্বলজ্বল করছে।",
+        title: "Autograph Note Added! ✍️",
+        description: "Your note is now pinned to the jersey.",
       });
 
       setStampMessage("");
@@ -529,8 +529,8 @@ export default function DigitalJersey() {
     } catch (err) {
       console.error(err);
       toast({
-        title: "সংরক্ষণে সমস্যা হয়েছে",
-        description: "আপনার চিরকুটটি লোকাল মেমোরিতে রাখা হয়েছে।",
+        title: "Could not save online",
+        description: "Your note has been saved to local memory.",
       });
     } finally {
       setIsSubmitting(false);
@@ -544,8 +544,8 @@ export default function DigitalJersey() {
 
     try {
       toast({
-        title: "জার্সি প্রসেসিং হচ্ছে...",
-        description: "হাই-রেজোলিউশন ছবি তৈরি হচ্ছে, কয়েক সেকেন্ড অপেক্ষা করুন।",
+        title: "Processing Jersey...",
+        description: "Generating high-resolution image, please wait a moment.",
       });
 
       const element = jerseyContainerRef.current;
@@ -569,14 +569,14 @@ export default function DigitalJersey() {
       });
 
       toast({
-        title: "ডাউনলোড সম্পন্ন! 🎓",
-        description: "আপনার মেমোরি জার্সি সফলভাবে গ্যালারিতে সেভ হয়েছে।",
+        title: "Download Complete! 🎓",
+        description: "Your memory jersey has been saved.",
       });
     } catch (err) {
       console.error("Export error:", err);
       toast({
-        title: "ডাউনলোড ব্যর্থ হয়েছে",
-        description: "স্ক্রিনশট নেওয়ার চেষ্টা করুন অথবা আবার ক্লিক করুন।",
+        title: "Download Failed",
+        description: "Please try again or take a screenshot.",
         variant: "destructive",
       });
     } finally {
@@ -590,8 +590,8 @@ export default function DigitalJersey() {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(url);
       toast({
-        title: "লিংক কপি হয়েছে! 📋",
-        description: "বন্ধুদের সাথে ইনবক্সে শেয়ার করে জার্সিতে সাইন করতে বলুন!",
+        title: "Link Copied! 📋",
+        description: "Share with friends and invite them to sign the jersey!",
       });
     }
   };
@@ -631,11 +631,11 @@ export default function DigitalJersey() {
               <span>JU-52nd Graduation Keepsake</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black font-display tracking-tight flex items-center gap-2.5">
-              <span>ডিজিটাল জার্সি ও অটোগ্রাফ ক্যানভাস</span>
+              <span>Digital Jersey & Autograph Canvas</span>
               <Sparkles className="w-6 h-6 text-amber-500 animate-pulse" />
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-body">
-              বন্ধুদের বিদায়ী অটোগ্রাফ, প্রিয় চিরকুট আর রঙিন স্মৃতির ডিজিটাল ব্যাচ জার্সি।
+              A digital batch jersey filled with farewell autographs, notes, and colorful memories from friends.
             </p>
           </div>
 
@@ -648,7 +648,7 @@ export default function DigitalJersey() {
               className="gap-1.5 text-xs font-semibold rounded-xl bg-card border-border/80 shadow-sm"
             >
               <Share2 className="w-3.5 h-3.5" />
-              ইনভাইট করুন
+              Invite Friends
             </Button>
 
             <Button
@@ -663,7 +663,7 @@ export default function DigitalJersey() {
               ) : (
                 <Download className="w-3.5 h-3.5" />
               )}
-              জার্সি ডাউনলোড
+              Download Jersey
             </Button>
           </div>
         </div>
@@ -689,7 +689,7 @@ export default function DigitalJersey() {
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  সামনে (Front)
+                  Front
                 </button>
                 <button
                   type="button"
@@ -700,13 +700,13 @@ export default function DigitalJersey() {
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  পেছনে (Back)
+                  Back
                 </button>
               </div>
 
               {/* Jersey Color Swatches */}
               <div className="flex items-center gap-1.5 bg-muted/40 px-2.5 py-1 rounded-xl">
-                <span className="text-[11px] text-muted-foreground font-medium mr-1 hidden sm:inline">কালার:</span>
+                <span className="text-[11px] text-muted-foreground font-medium mr-1 hidden sm:inline">Color:</span>
                 {JERSEY_THEMES.map((theme) => (
                   <button
                     key={theme.id}
@@ -733,7 +733,7 @@ export default function DigitalJersey() {
                 }`}
               >
                 <PenTool className="w-3.5 h-3.5" />
-                {isDrawingMode ? "কলম মোড চালু" : "মার্কার ড্রয়িং"}
+                {isDrawingMode ? "Pen Mode On" : "Marker Draw"}
               </Button>
             </div>
 
@@ -744,7 +744,7 @@ export default function DigitalJersey() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
                       <PenTool className="w-3.5 h-3.5" />
-                      মার্কার প্যালেট:
+                      Marker Palette:
                     </span>
                   </div>
 
@@ -754,7 +754,8 @@ export default function DigitalJersey() {
                       size="icon"
                       className="w-7 h-7 rounded-lg"
                       onClick={() => setCurrentTool("pen")}
-                      title="কলম / মার্কার"
+                      title="Pen / Marker"
+                      aria-label="Pen / Marker"
                     >
                       <PenTool className="w-3.5 h-3.5" />
                     </Button>
@@ -763,7 +764,8 @@ export default function DigitalJersey() {
                       size="icon"
                       className="w-7 h-7 rounded-lg"
                       onClick={() => setCurrentTool("eraser")}
-                      title="ইরেজার (মুছে ফেলা)"
+                      title="Eraser"
+                      aria-label="Eraser"
                     >
                       <Eraser className="w-3.5 h-3.5" />
                     </Button>
@@ -774,7 +776,8 @@ export default function DigitalJersey() {
                       className="w-7 h-7 rounded-lg"
                       onClick={handleUndo}
                       disabled={strokes.length === 0}
-                      title="আগের অবস্থায় ফিরুন (Undo)"
+                      title="Undo"
+                      aria-label="Undo"
                     >
                       <Undo2 className="w-3.5 h-3.5" />
                     </Button>
@@ -784,7 +787,8 @@ export default function DigitalJersey() {
                       className="w-7 h-7 rounded-lg"
                       onClick={handleRedo}
                       disabled={redoStrokes.length === 0}
-                      title="পুনরায় করুন (Redo)"
+                      title="Redo"
+                      aria-label="Redo"
                     >
                       <Redo2 className="w-3.5 h-3.5" />
                     </Button>
@@ -793,7 +797,8 @@ export default function DigitalJersey() {
                       size="icon"
                       className="w-7 h-7 rounded-lg text-rose-500 hover:text-rose-600"
                       onClick={handleClearStrokes}
-                      title="সব ক্লিয়ার করুন"
+                      title="Clear all"
+                      aria-label="Clear all"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>
@@ -842,7 +847,7 @@ export default function DigitalJersey() {
                 {/* Submit Freehand Sign Bar */}
                 <div className="mt-3 pt-2 border-t border-border/50 flex items-center justify-between">
                   <span className="text-[11px] text-muted-foreground">
-                    আঁকা শেষ হলে সেভ বাটনে ক্লিক করুন
+                    Click save when you're done drawing
                   </span>
                   <Button
                     size="sm"
@@ -855,7 +860,7 @@ export default function DigitalJersey() {
                     ) : (
                       <Check className="w-3 h-3" />
                     )}
-                    সাইন সেভ করুন
+                    Save Signature
                   </Button>
                 </div>
               </div>
@@ -1053,9 +1058,9 @@ export default function DigitalJersey() {
                           fill="#ffffff"
                           fontSize="5"
                           fontWeight="bold"
-                          fontFamily="'Hind Siliguri', sans-serif"
+                          fontFamily="'Outfit', 'Plus Jakarta Sans', sans-serif"
                         >
-                          JU • ১৯৭০
+                          JU • 1970
                         </text>
                       </g>
 
@@ -1069,7 +1074,7 @@ export default function DigitalJersey() {
                           fill={jerseyTheme.id === "white" ? "#800020" : "#f59e0b"}
                           fontSize="13"
                           fontWeight="900"
-                          fontFamily="sans-serif"
+                          fontFamily="'Outfit', 'Plus Jakarta Sans', sans-serif"
                         >
                           BATCH
                         </text>
@@ -1078,11 +1083,11 @@ export default function DigitalJersey() {
                           y="30"
                           textAnchor="middle"
                           fill={jerseyTheme.id === "white" ? "#1e293b" : "#ffffff"}
-                          fontSize="11"
+                          fontSize="10.5"
                           fontWeight="bold"
-                          fontFamily="'Hind Siliguri', sans-serif"
+                          fontFamily="'Outfit', 'Plus Jakarta Sans', sans-serif"
                         >
-                          ৫২তম
+                          52ND
                         </text>
                       </g>
 
@@ -1131,12 +1136,12 @@ export default function DigitalJersey() {
                           y="88"
                           textAnchor="middle"
                           fill={jerseyTheme.id === "white" ? "#64748b" : "#cbd5e1"}
-                          fontSize="11"
+                          fontSize="10.5"
                           fontWeight="bold"
                           letterSpacing="2"
-                          fontFamily="'Hind Siliguri', sans-serif"
+                          fontFamily="'Outfit', 'Plus Jakarta Sans', sans-serif"
                         >
-                          ★ ব্যাচ ডে ২০২৭ ★
+                          ★ BATCH DAY 2027 ★
                         </text>
                       </g>
 
@@ -1147,12 +1152,12 @@ export default function DigitalJersey() {
                           y="0"
                           textAnchor="middle"
                           fill="rgba(100,116,139,0.7)"
-                          fontSize="9"
+                          fontSize="8.5"
                           fontWeight="600"
-                          fontFamily="'Hind Siliguri', sans-serif"
-                          letterSpacing="1.5"
+                          fontFamily="'Playfair Display', Georgia, serif"
+                          letterSpacing="1.2"
                         >
-                          স্মৃতির আঙিনায় ৫২তম ব্যাচ • জাহাঙ্গীরনগর বিশ্ববিদ্যালয়
+                          Batch 52 in the Courtyard of Memories • Jahangirnagar University
                         </text>
                       </g>
                     </g>
@@ -1206,17 +1211,17 @@ export default function DigitalJersey() {
 
                       {/* Lower Back Motto */}
                       <g transform="translate(250, 420)">
-                        <rect x="-85" y="-14" width="170" height="28" rx="14" fill="rgba(128,0,32,0.12)" />
+                        <rect x="-105" y="-14" width="210" height="28" rx="14" fill="rgba(128,0,32,0.12)" />
                         <text
                           x="0"
-                          y="4"
+                          y="5"
                           textAnchor="middle"
                           fill={jerseyTheme.id === "white" ? "#800020" : "#ffffff"}
-                          fontSize="12.5"
-                          fontWeight="bold"
-                          fontFamily="'Hind Siliguri', sans-serif"
+                          fontSize="15"
+                          fontWeight="700"
+                          fontFamily="'Caveat', cursive"
                         >
-                          ক্যাম্পাসের রক্তিম ভালোবাসায়
+                          With Crimson Love of Campus
                         </text>
                       </g>
                     </g>
@@ -1294,8 +1299,8 @@ export default function DigitalJersey() {
             <div className="w-full max-w-lg mt-4 flex items-center justify-between text-xs text-muted-foreground px-2">
               <span className="flex items-center gap-1.5 font-medium">
                 <Users className="w-3.5 h-3.5 text-primary" />
-                মোট সাইন সংগৃহীত:{" "}
-                <strong className="text-foreground">{signatures.length}</strong> জন
+                Signatures collected:{" "}
+                <strong className="text-foreground font-mono">{signatures.length}</strong>
               </span>
 
               <button
@@ -1304,7 +1309,7 @@ export default function DigitalJersey() {
                 className="text-primary hover:underline font-bold flex items-center gap-1"
               >
                 <Type className="w-3.5 h-3.5" />
-                চিরকুট বা নাম যুক্ত করুন
+                Add Note or Name
               </button>
             </div>
           </div>
@@ -1317,10 +1322,10 @@ export default function DigitalJersey() {
               <div className="flex items-center justify-between mb-3">
                 <h2 className="text-base font-bold font-display flex items-center gap-2">
                   <PenTool className="w-4 h-4 text-primary" />
-                  <span>জার্সিতে অটোগ্রাফ দিন</span>
+                  <span>Sign the Jersey</span>
                 </h2>
                 <span className="text-[11px] bg-primary/10 text-primary font-bold px-2.5 py-0.5 rounded-full">
-                  চিরকুট মোড
+                  Note Mode
                 </span>
               </div>
 
@@ -1328,10 +1333,10 @@ export default function DigitalJersey() {
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="text-xs font-semibold text-muted-foreground mb-1 block">
-                      আপনার নাম / ডাকনাম *
+                      Your Name / Nickname *
                     </label>
                     <Input
-                      placeholder="যেমন: আবির / মিতু"
+                      placeholder="e.g., Abir / Mitu"
                       value={authorName}
                       onChange={(e) => setAuthorName(e.target.value)}
                       className="h-9 text-xs rounded-xl"
@@ -1340,10 +1345,10 @@ export default function DigitalJersey() {
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-muted-foreground mb-1 block">
-                      বিভাগ (Department)
+                      Department
                     </label>
                     <Input
-                      placeholder="যেমন: সিএসই / ইংরেজি"
+                      placeholder="e.g., CSE / English"
                       value={authorDept}
                       onChange={(e) => setAuthorDept(e.target.value)}
                       className="h-9 text-xs rounded-xl"
@@ -1353,10 +1358,10 @@ export default function DigitalJersey() {
 
                 <div>
                   <label className="text-xs font-semibold text-muted-foreground mb-1 block">
-                    বন্ধুদের উদ্দেশ্যে উইশ বা স্মৃতি চিরকুট *
+                    Wish or Memory Note for Friends *
                   </label>
                   <Textarea
-                    placeholder="যেমন: বটতলার আড্ডা, টারজানের ক্যানটিন আর দোস্তদের হাসি আজীবন মনে থাকবে..."
+                    placeholder="e.g., Bottola hangouts, Tarzan's canteen, and everyone's laughter will stay with me forever..."
                     value={stampMessage}
                     onChange={(e) => setStampMessage(e.target.value)}
                     className="text-xs rounded-xl resize-none h-18"
@@ -1364,8 +1369,8 @@ export default function DigitalJersey() {
                     required
                   />
                   <div className="flex justify-between items-center text-[10px] text-muted-foreground mt-1">
-                    <span>{140 - stampMessage.length} অক্ষর বাকি</span>
-                    <span>সাইড: {activeSide === "front" ? "সামনে" : "পেছনে"}</span>
+                    <span>{140 - stampMessage.length} characters left</span>
+                    <span>Side: {activeSide === "front" ? "Front" : "Back"}</span>
                   </div>
                 </div>
 
@@ -1393,7 +1398,7 @@ export default function DigitalJersey() {
                         stampFont === "cursive" ? "bg-card shadow-sm font-bold text-primary" : "text-muted-foreground"
                       }`}
                     >
-                      হাতের লেখা
+                      Handwritten
                     </button>
                     <button
                       type="button"
@@ -1402,7 +1407,7 @@ export default function DigitalJersey() {
                         stampFont === "sans" ? "bg-card shadow-sm font-bold text-primary" : "text-muted-foreground"
                       }`}
                     >
-                      বোল্ড
+                      Bold
                     </button>
                   </div>
                 </div>
@@ -1417,7 +1422,7 @@ export default function DigitalJersey() {
                   ) : (
                     <Send className="w-3.5 h-3.5" />
                   )}
-                  জার্সিতে সাইন পোস্ট করুন
+                  Post Signature to Jersey
                 </Button>
               </form>
             </div>
@@ -1428,15 +1433,15 @@ export default function DigitalJersey() {
                 <div>
                   <h3 className="text-sm font-bold font-display flex items-center gap-1.5">
                     <MessageSquareHeart className="w-4 h-4 text-rose-500" />
-                    <span>বন্ধুদের অটোগ্রাফ ফিড</span>
+                    <span>Friends' Autograph Feed</span>
                   </h3>
                   <p className="text-[11px] text-muted-foreground">
-                    ব্যাচমেটদের রেখে যাওয়া শুভেচ্ছা ও স্মৃতিবার্তা
+                    Wishes and memories left by your batchmates
                   </p>
                 </div>
 
-                <span className="text-xs font-bold text-muted-foreground">
-                  {filteredSignatures.length} টি চিরকুট
+                <span className="text-xs font-bold text-muted-foreground font-mono">
+                  {filteredSignatures.length} {filteredSignatures.length === 1 ? "note" : "notes"}
                 </span>
               </div>
 
@@ -1445,7 +1450,7 @@ export default function DigitalJersey() {
                 <div className="relative flex-1">
                   <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
                   <Input
-                    placeholder="বন্ধু বা বিভাগ খুঁজুন..."
+                    placeholder="Search friend or department..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="h-8 pl-8 text-xs rounded-xl"
@@ -1458,7 +1463,7 @@ export default function DigitalJersey() {
                     onChange={(e) => setSelectedDeptFilter(e.target.value)}
                     className="h-8 text-xs px-2.5 rounded-xl border border-input bg-background text-foreground"
                   >
-                    <option value="all">সকল বিভাগ</option>
+                    <option value="all">All Departments</option>
                     {uniqueDepts.map((d) => (
                       <option key={d} value={d}>
                         {d}
@@ -1473,13 +1478,13 @@ export default function DigitalJersey() {
                 {isLoading ? (
                   <div className="py-12 flex flex-col items-center justify-center text-muted-foreground gap-2">
                     <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                    <span className="text-xs">অটোগ্রাফ লোড হচ্ছে...</span>
+                    <span className="text-xs">Loading autographs...</span>
                   </div>
                 ) : filteredSignatures.length === 0 ? (
                   <div className="py-10 text-center text-muted-foreground">
                     <Shirt className="w-8 h-8 mx-auto mb-2 opacity-30" />
-                    <p className="text-xs">কোনো অটোগ্রাফ পাওয়া যায়নি</p>
-                    <p className="text-[10px] mt-0.5">প্রথম অটোগ্রাফটি আপনিই দিয়ে দিন!</p>
+                    <p className="text-xs">No autographs found</p>
+                    <p className="text-[10px] mt-0.5">Be the first to leave a note!</p>
                   </div>
                 ) : (
                   filteredSignatures.map((item) => (
@@ -1501,7 +1506,7 @@ export default function DigitalJersey() {
                           </span>
                         </div>
                         <span className="text-[9px] text-muted-foreground">
-                          {item.side === "front" ? "সামনে" : "পেছনে"}
+                          {item.side === "front" ? "Front" : "Back"}
                         </span>
                       </div>
 
@@ -1529,6 +1534,7 @@ export default function DigitalJersey() {
             <button
               type="button"
               onClick={() => setIsStampModalOpen(false)}
+              aria-label="Close modal"
               className="absolute top-4 right-4 p-2 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <X className="w-4 h-4" />
@@ -1537,46 +1543,46 @@ export default function DigitalJersey() {
             <div className="mb-4">
               <h3 className="text-lg font-bold font-display flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-amber-500" />
-                <span>জার্সি অটোগ্রাফ চিরকুট</span>
+                <span>Jersey Autograph Note</span>
               </h3>
               <p className="text-xs text-muted-foreground">
-                জার্সির যেকোনো ফাঁকা জায়গায় আপনার লেখা স্ট্যাম্প হিসেবে বসে যাবে
+                Your note will be stamped onto an open spot on the jersey
               </p>
             </div>
 
             <form onSubmit={handleSubmitStamp} className="space-y-4">
               <div>
-                <label className="text-xs font-bold block mb-1">আপনার নাম *</label>
+                <label className="text-xs font-bold block mb-1">Your Name *</label>
                 <Input
                   value={authorName}
                   onChange={(e) => setAuthorName(e.target.value)}
-                  placeholder="আপনার পুরো নাম বা ডাকনাম"
+                  placeholder="Your full name or nickname"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold block mb-1">বিভাগ (Department)</label>
+                <label className="text-xs font-bold block mb-1">Department</label>
                 <Input
                   value={authorDept}
                   onChange={(e) => setAuthorDept(e.target.value)}
-                  placeholder="যেমন: গণযোগাযোগ ও সাংবাদিকতা"
+                  placeholder="e.g., Journalism & Media Studies"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold block mb-1">উইশ চিরকুট *</label>
+                <label className="text-xs font-bold block mb-1">Wish Note *</label>
                 <Textarea
                   value={stampMessage}
                   onChange={(e) => setStampMessage(e.target.value)}
-                  placeholder="ব্যাচমেটদের জন্য চিরকুট..."
+                  placeholder="Write a note for your batchmates..."
                   maxLength={140}
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold block mb-1.5">কালার নির্বাচন করুন</label>
+                <label className="text-xs font-bold block mb-1.5">Choose Ink Color</label>
                 <div className="flex items-center gap-2">
                   {MARKER_COLORS.map((c) => (
                     <button
@@ -1598,14 +1604,14 @@ export default function DigitalJersey() {
                   variant="outline"
                   onClick={() => setIsStampModalOpen(false)}
                 >
-                  বাতিল
+                  Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={isSubmitting}
                   className="bg-primary text-primary-foreground font-bold"
                 >
-                  {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "জার্সিতে বসান"}
+                  {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Pin to Jersey"}
                 </Button>
               </div>
             </form>

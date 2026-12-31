@@ -96,7 +96,7 @@ export default function Leaderboard() {
               : 'text-muted-foreground hover:text-foreground'
           }`}
         >
-          ডিপার্টমেন্ট
+          Department
         </button>
         <button
           onClick={() => setActiveTab('halls')}
@@ -106,7 +106,7 @@ export default function Leaderboard() {
               : 'text-muted-foreground hover:text-foreground'
           }`}
         >
-          হল
+          Hall
         </button>
       </div>
 
@@ -140,8 +140,8 @@ export default function Leaderboard() {
                   <div className="h-16 w-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-2xl">
                     📊
                   </div>
-                  <h3 className="font-display text-xl font-bold text-foreground">এখনো কোনো ডেটা নেই!</h3>
-                  <p className="text-muted-foreground text-sm mt-2">রেজিস্ট্রেশন শুরু হলেই এখানে বিস্তারিত রেশিও দেখা যাবে।</p>
+                  <h3 className="font-display text-xl font-bold text-foreground">No data yet!</h3>
+                  <p className="text-muted-foreground text-sm mt-2">Detailed registration ratios will appear here as soon as sign-ups begin.</p>
                 </div>
               ) : (
                 (activeTab === 'departments' ? departments : halls).map((item, index) => (

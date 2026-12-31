@@ -22,20 +22,20 @@ export type SiteSettings = {
 
 const DEFAULTS: SiteSettings = {
   event_date: "2027-02-15T10:00:00+06:00",
-  event_location: { name: "জাহাঙ্গীরনগর ক্যাম্পাস", detail: "সেন্ট্রাল ফিল্ড" },
+  event_location: { name: "Jahangirnagar Campus", detail: "Central Field" },
   hero_title: "JU-52",
-  hero_subtitle: "ব্যাচ ডে ২০২৭",
-  hero_description: "সবচেয়ে বড় পুনর্মিলনী। রেজিস্ট্রেশন করো, স্মৃতি শেয়ার করো, একসাথে উদযাপন করো।",
+  hero_subtitle: "Batch Day 2027",
+  hero_description: "The biggest reunion yet. Register now, share memories, and celebrate together.",
   registration_open: true,
   registration_fee: 500,
   bkash_number: "01XXXXXXXXX",
   nagad_number: "01XXXXXXXXX",
   timeline_locked: false,
   features: [
-    { emoji: "🎶", title: "লাইভ কনসার্ট", desc: "মিউজিক ও পারফরম্যান্স" },
-    { emoji: "💃", title: "গ্র্যান্ড ফ্ল্যাশমব", desc: "নাচ, গান আর ক্যাম্পাস মাতানো উন্মাদনা" },
-    { emoji: "📸", title: "ফটো জোন", desc: "স্মৃতি ধরে রাখো" },
-    { emoji: "🏆", title: "প্রতিযোগিতা", desc: "হল vs হল চ্যালেঞ্জ" }
+    { emoji: "🎶", title: "Live Concert", desc: "Music & live performances" },
+    { emoji: "💃", title: "Grand Flashmob", desc: "Dance, music, and campus-wide energy" },
+    { emoji: "📸", title: "Photo Zone", desc: "Capture lasting memories" },
+    { emoji: "🏆", title: "Competitions", desc: "Hall vs. Hall challenges" }
   ],
   sponsor_video_url: "https://youtu.be/e_5anFAQIps",
   sponsor_video_url_2: "https://youtu.be/e_5anFAQIps",
@@ -77,8 +77,8 @@ async function fetchSettings(): Promise<SiteSettings> {
       if (f.title === "ফুড ফেস্ট" || f.emoji === "🍽️") {
         return {
           emoji: "💃",
-          title: "গ্র্যান্ড ফ্ল্যাশমব",
-          desc: "নাচ, গান আর ক্যাম্পাস মাতানো উন্মাদনা",
+          title: "Grand Flashmob",
+          desc: "Dance, music, and campus-wide energy",
         };
       }
       return f;

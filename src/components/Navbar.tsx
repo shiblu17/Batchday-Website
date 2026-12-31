@@ -25,12 +25,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const featureItems = [
-  { to: "/stream", label: "লাইভ রিলস ও স্ট্রিম", desc: "ছবি ও ৪৫ সেকেন্ডের ভিডিও", icon: Video },
-  { to: "/jersey", label: "ডিজিটাল জার্সি", desc: "ভার্চুয়াল অটোগ্রাফ ও সাইনিং", icon: Shirt },
-  { to: "/memories", label: "জাবি ভাইবস ও স্মৃতি", desc: "ফুড মিটার, অডিও ও ইয়ারবুক", icon: Compass },
-  { to: "/time-capsule", label: "টাইম ক্যাপসুল", desc: "১০ বছর পরের জন্য চিঠি", icon: Hourglass },
-  { to: "/stage-pulse", label: "লাইভ পালস", desc: "মুক্তমঞ্চ ক্রাউড রিঅ্যাকশন", icon: Zap },
-  { to: "/confessions", label: "কনফেশন", desc: "মনের না-বলা কথা", icon: MessageCircleHeart },
+  { to: "/stream", label: "Live Reels & Stream", desc: "Photos & 45-second videos", icon: Video },
+  { to: "/jersey", label: "Digital Jersey", desc: "Virtual autographs & signing", icon: Shirt },
+  { to: "/memories", label: "JU Vibes & Memories", desc: "Food meter, audio & yearbook", icon: Compass },
+  { to: "/time-capsule", label: "Time Capsule", desc: "Letters for 10 years later", icon: Hourglass },
+  { to: "/stage-pulse", label: "Live Pulse", desc: "Muktamancha crowd reactions", icon: Zap },
+  { to: "/confessions", label: "Confessions", desc: "Unspoken thoughts & stories", icon: MessageCircleHeart },
 ];
 
 import MobileBottomNav from "@/components/MobileBottomNav";
@@ -75,7 +75,7 @@ export default function Navbar() {
               <span className="text-white drop-shadow-xs">JU</span>
               <span className="text-amber-400 ml-0.5 drop-shadow-xs">52</span>
               <span className="hidden sm:inline-block text-[10px] font-bold text-amber-200 ml-1.5 px-2 py-0.5 rounded-full bg-black/25 backdrop-blur-md border border-white/15">
-                ব্যাচ ডে
+                Batch Day
               </span>
             </div>
           </Link>
@@ -91,7 +91,7 @@ export default function Navbar() {
               }`}
             >
               <Home className="h-3.5 w-3.5" />
-              হোম
+              Home
             </Link>
 
             {/* Features Dropdown Menu */}
@@ -104,7 +104,7 @@ export default function Navbar() {
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-                স্মৃতি ও ফিচার
+                Memories & Features
                 <ChevronDown className="h-3 w-3 opacity-70" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-60 p-2 shadow-2xl rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100">
@@ -137,7 +137,7 @@ export default function Navbar() {
               }`}
             >
               <Trophy className="h-3.5 w-3.5" />
-              লিডারবোর্ড
+              Leaderboard
             </Link>
 
             <Link
@@ -149,7 +149,7 @@ export default function Navbar() {
               }`}
             >
               <UserCheck className="h-3.5 w-3.5" />
-              স্ট্যাটাস
+              Status
             </Link>
 
             <Link
@@ -161,7 +161,7 @@ export default function Navbar() {
               }`}
             >
               <Image className="h-3.5 w-3.5" />
-              গ্যালারি
+              Gallery
             </Link>
 
             <Link
@@ -173,7 +173,7 @@ export default function Navbar() {
               }`}
             >
               <Gamepad2 className="h-3.5 w-3.5" />
-              গেম জোন
+              Game Zone
             </Link>
           </nav>
 
@@ -195,10 +195,10 @@ export default function Navbar() {
                     }
                   }}
                   className="hidden sm:inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-display font-bold text-xs shadow-md border border-white/25 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
-                  title="JU 52 অ্যাপ ডাউনলোড করুন"
+                  title="Download JU 52 App"
                 >
                   <Download className="w-3.5 h-3.5 text-amber-300" />
-                  <span>অ্যাপ ডাউনলোড</span>
+                  <span>Download App</span>
                 </button>
               )}
 
@@ -206,7 +206,7 @@ export default function Navbar() {
               to="/register"
               className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 font-display font-bold text-xs sm:text-sm shadow-lg shadow-amber-400/25 ring-1 ring-white/30 transition-all active:scale-95 hover:scale-105 shrink-0 flex items-center gap-1.5"
             >
-              <span>রেজিস্ট্রেশন</span>
+              <span>Register</span>
             </Link>
           </div>
         </div>

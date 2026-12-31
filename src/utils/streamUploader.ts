@@ -64,7 +64,7 @@ export async function getVideoDuration(file: File): Promise<number> {
 
     video.onerror = () => {
       URL.revokeObjectURL(objectUrl);
-      reject(new Error("ভিডিও ফাইলটি পড়া সম্ভব হয়নি। সঠিক MP4 বা WebM ফাইল দিন।"));
+      reject(new Error("Could not read the video file. Please upload a valid MP4 or WebM file."));
     };
   });
 }
@@ -133,7 +133,7 @@ export async function compressVideoInBrowser(
 
   if (typeof window === "undefined" || !window.MediaRecorder) {
     throw new Error(
-      "আপনার ব্রাউজারে ভিডিও কম্প্রেশন সমর্থন করে না। দয়া করে ২০ MB-র নিচের সাইজ সিলেক্ট করুন।"
+      "Your browser does not support video compression. Please select a file under 20 MB."
     );
   }
 
@@ -167,7 +167,7 @@ export async function compressVideoInBrowser(
 
       if (!ctx) {
         URL.revokeObjectURL(video.src);
-        reject(new Error("ক্যানভাস কনটেক্সট তৈরি ব্যর্থ হয়েছে"));
+        reject(new Error("Failed to initialize canvas context."));
         return;
       }
 
@@ -243,7 +243,7 @@ export async function compressVideoInBrowser(
       video.onerror = () => {
         cancelAnimationFrame(animId);
         URL.revokeObjectURL(video.src);
-        reject(new Error("কম্প্রেশন প্রক্রিয়ায় সমস্যা হয়েছে।"));
+        reject(new Error("An error occurred during video compression."));
       };
 
       recorder.start();
@@ -252,7 +252,7 @@ export async function compressVideoInBrowser(
         drawFrame();
       }).catch((err) => {
         URL.revokeObjectURL(video.src);
-        reject(new Error("ভিডিও কম্প্রেশন শুরু হতে বাধা পেয়েছে: " + err.message));
+        reject(new Error("Could not start video compression: " + err.message));
       });
     };
   });
@@ -265,7 +265,7 @@ export async function validateVideoFile(file: File): Promise<{ duration: number;
   const duration = await getVideoDuration(file);
   if (duration > 45.5) {
     throw new Error(
-      `ভিডিওর দৈর্ঘ্য সর্বোচ্চ ৪৫ সেকেন্ড হতে পারবে! (বর্তমান: ${Math.round(duration)} সেকেন্ড)`
+      `Video must be 45 seconds or shorter! (Current: ${Math.round(duration)}s)`
     );
   }
   const needsCompression = file.size > 4.5 * 1024 * 1024;
@@ -283,7 +283,7 @@ export async function uploadPhotoToImgBB(
     onProgress({
       percent: 20,
       stage: "uploading",
-      message: "ছবি ক্লাউডে আপলোড হচ্ছে...",
+      message: "Uploading photo to cloud...",
     });
   }
 
@@ -296,19 +296,19 @@ export async function uploadPhotoToImgBB(
   });
 
   if (!res.ok) {
-    throw new Error(`ছবি আপলোড ব্যর্থ হয়েছে (HTTP ${res.status})`);
+    throw new Error(`Photo upload failed (HTTP ${res.status})`);
   }
 
   const json = await res.json();
   if (!json.success) {
-    throw new Error(json.error?.message || "ছবি আপলোড ব্যর্থ হয়েছে");
+    throw new Error(json.error?.message || "Photo upload failed");
   }
 
   if (onProgress) {
     onProgress({
       percent: 100,
       stage: "done",
-      message: "ছবি সফলভাবে আপলোড সম্পন্ন!",
+      message: "Photo uploaded successfully!",
     });
   }
 
@@ -336,7 +336,7 @@ export async function uploadVideoToTelegram(
     onProgress({
       percent: 10,
       stage: "validating",
-      message: "ভিডিওর দৈর্ঘ্য ও সাইজ যাচাই করা হচ্ছে...",
+      message: "Checking video duration and size...",
     });
   }
 
@@ -349,7 +349,7 @@ export async function uploadVideoToTelegram(
       onProgress({
         percent: 12,
         stage: "compressing",
-        message: `ভিডিও সাইজ ${initialMb} MB, এটি দ্রুত স্ট্রিমিংয়ের জন্য অপ্টিমাইজ করা হচ্ছে...`,
+        message: `Video is ${initialMb} MB — optimizing for faster streaming...`,
       });
     }
     try {
@@ -358,7 +358,7 @@ export async function uploadVideoToTelegram(
           onProgress({
             percent: Math.min(22, Math.round(12 + (p / 100) * 10)),
             stage: "compressing",
-            message: `ভিডিও অপ্টিমাইজেশন চলছে (${p}%)...`,
+            message: `Optimizing video (${p}%)...`,
           });
         }
       });
@@ -368,7 +368,7 @@ export async function uploadVideoToTelegram(
         fileToUpload = file;
       } else {
         throw new Error(
-          "ভিডিও ফাইলটি ২০ MB-র বেশি এবং কম্প্রেশন সম্ভব হয়নি। দয়া করে একটু ছোট ভিডিও দিন।"
+          "Video exceeds 20 MB and could not be compressed. Please choose a smaller file."
         );
       }
     }
@@ -379,7 +379,7 @@ export async function uploadVideoToTelegram(
     onProgress({
       percent: 25,
       stage: "uploading",
-      message: "ভিডিও ক্লাউডে আপলোড হচ্ছে...",
+      message: "Uploading video to cloud...",
     });
   }
 
@@ -404,7 +404,7 @@ export async function uploadVideoToTelegram(
         onProgress({
           percent,
           stage: "uploading",
-          message: `ভিডিও আপলোড হচ্ছে (${percent}%)...`,
+          message: `Uploading video (${percent}%)...`,
         });
       }
     };
@@ -416,23 +416,23 @@ export async function uploadVideoToTelegram(
           if (res.ok) {
             resolve(res.result);
           } else {
-            reject(new Error(res.description || "ভিডিও সার্ভার এরর দিয়েছে।"));
+            reject(new Error(res.description || "The video server returned an error."));
           }
         } catch (err) {
-          reject(new Error("রেসপন্স প্রসেস করা যায়নি।"));
+          reject(new Error("Could not process the server response."));
         }
       } else {
         try {
           const res = JSON.parse(xhr.responseText);
-          reject(new Error(res.description || `HTTP ${xhr.status} এরর`));
+          reject(new Error(res.description || `HTTP ${xhr.status} error`));
         } catch {
-          reject(new Error(`ভিডিও আপলোডে সমস্যা (স্ট্যাটাস: ${xhr.status})`));
+          reject(new Error(`Video upload failed (status: ${xhr.status})`));
         }
       }
     };
 
     xhr.onerror = () => {
-      reject(new Error("নেটওয়ার্ক সংযোগ বিঘ্নিত হয়েছে। ইন্টারনেট চেক করুন।"));
+      reject(new Error("Network connection interrupted. Please check your internet."));
     };
 
     xhr.send(formData);
@@ -448,7 +448,7 @@ export async function uploadVideoToTelegram(
 
   if (!fileId) {
     console.error("Upload response missing file_id:", uploadResult);
-    throw new Error("ভিডিও ফাইল প্রসেস করা সম্ভব হয়নি।");
+    throw new Error("Could not process the video file.");
   }
 
   // 3. Get direct file path
@@ -456,7 +456,7 @@ export async function uploadVideoToTelegram(
     onProgress({
       percent: 90,
       stage: "processing",
-      message: "স্ট্রিমিং লিংক প্রস্তুত করা হচ্ছে...",
+      message: "Preparing streaming link...",
     });
   }
 
@@ -465,7 +465,7 @@ export async function uploadVideoToTelegram(
   const fileJson = await fileRes.json();
 
   if (!fileJson.ok || !fileJson.result?.file_path) {
-    throw new Error(fileJson.description || "স্ট্রিমিং পাথ তৈরি করা সম্ভব হয়নি।");
+    throw new Error(fileJson.description || "Could not create streaming path.");
   }
 
   const filePath = fileJson.result.file_path;
@@ -477,7 +477,7 @@ export async function uploadVideoToTelegram(
     onProgress({
       percent: 100,
       stage: "done",
-      message: "রিলস ভিডিও সফলভাবে আপলোড সম্পন্ন!",
+      message: "Reel uploaded successfully!",
     });
   }
 
@@ -505,7 +505,7 @@ export async function refreshTelegramFileUrl(fileId: string): Promise<string> {
       `https://api.telegram.org/file/bot${TELEGRAM_BOT_TOKEN}/${json.result.file_path}`
     );
   }
-  throw new Error("ফাইল রিফ্রেশ করা যায়নি");
+  throw new Error("Could not refresh file URL");
 }
 
 /**
@@ -536,7 +536,7 @@ export async function uploadReelVideo(
     if (!TELEGRAM_BOT_TOKEN) {
       throw cldErr instanceof Error
         ? cldErr
-        : new Error("ভিডিও আপলোড সার্ভিস সাময়িকভাবে ব্যস্ত। কিছুক্ষণ পর আবার চেষ্টা করুন।");
+        : new Error("Video upload service is temporarily busy. Please try again shortly.");
     }
     console.warn(
       "Cloudinary pool upload failed, falling back to Telegram Bot Vault:",
@@ -546,7 +546,7 @@ export async function uploadReelVideo(
       onProgress({
         percent: 15,
         stage: "uploading",
-        message: "ব্যাকআপ ক্লাউডে ভিডিও আপলোড হচ্ছে...",
+        message: "Uploading video to backup cloud...",
       });
     }
     const tg = await uploadVideoToTelegram(file, captionText, onProgress);

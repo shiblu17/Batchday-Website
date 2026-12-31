@@ -299,7 +299,7 @@ export default function BlockBlast() {
           className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-colors py-1.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700/60"
         >
           <ArrowLeft className="w-4 h-4" />
-          গেম জোন
+          Game Zone
         </Link>
 
         {/* Live Score Counter */}
@@ -324,7 +324,7 @@ export default function BlockBlast() {
           <button
             onClick={toggleFullscreen}
             className="p-2 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-400 hover:text-white transition-colors"
-            title="ফুলস্ক্রিন"
+            title="Fullscreen"
           >
             {isFullscreen ? <Minimize className="w-4 h-4 text-amber-400" /> : <Maximize className="w-4 h-4" />}
           </button>
@@ -409,7 +409,7 @@ export default function BlockBlast() {
         </div>
 
         <p className="text-[11px] text-slate-500 mt-2 text-center">
-          নিচের একটি ব্লক সিলেক্ট করে বোর্ডে বসাও। পুরো লাইন পূর্ণ করলেই ব্লাস্ট!
+          Pick a block below and place it on the board. Fill a full line to blast it!
         </p>
       </div>
 
@@ -425,18 +425,18 @@ export default function BlockBlast() {
               <Grid3X3 className="w-8 h-8" />
             </div>
 
-            <h2 className="text-2xl font-black font-display text-white mb-1">আর ব্লক বসানোর জায়গা নেই!</h2>
-            <p className="text-sm text-slate-400 mb-6">পরের বারে লাইন দ্রুত ক্লিয়ার করো</p>
+            <h2 className="text-2xl font-black font-display text-white mb-1">No More Space!</h2>
+            <p className="text-sm text-slate-400 mb-6">Clear lines faster next time</p>
 
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6 shadow-inner">
               <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-800/80">
-                <span className="text-sm font-semibold text-slate-400">সর্বমোট স্কোর</span>
+                <span className="text-sm font-semibold text-slate-400">Total Score</span>
                 <span className="text-2xl font-black text-white">{score}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5">
                   <Trophy className="w-4 h-4 text-amber-400" />
-                  সর্বোচ্চ রেকর্ড
+                  High Score
                 </span>
                 <span className="text-xl font-black text-amber-400">{Math.max(score, highScore)}</span>
               </div>
@@ -451,7 +451,7 @@ export default function BlockBlast() {
               className="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-base shadow-xl shadow-amber-500/25 hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
             >
               <RotateCcw className="w-5 h-5" />
-              আবার খেলো (Replay)
+              Play Again
             </button>
           </motion.div>
         </div>
@@ -460,7 +460,7 @@ export default function BlockBlast() {
       {/* Start Game Modal - At Root Level */}
       {gameState === "start" && (
         <GameLoginModal
-          gameTitle="ব্লক ব্লাস্ট (Block Blast)"
+          gameTitle="Block Blast"
           onStart={handleStartGame}
         />
       )}

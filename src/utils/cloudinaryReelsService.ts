@@ -79,7 +79,7 @@ export function markAccountExhausted(cloudName: string, reason?: string) {
   try {
     localStorage.setItem(
       EXHAUSTED_PREFIX + cloudName,
-      JSON.stringify({ timestamp: Date.now(), reason: reason || "কোটা লিমিট শেষ হয়েছে" })
+      JSON.stringify({ timestamp: Date.now(), reason: reason || "Quota limit reached" })
     );
   } catch {}
 }
@@ -187,14 +187,14 @@ export async function pingCloudinaryAccount(account: CloudinaryAccount): Promise
       msg.toLowerCase().includes("credit") ||
       msg.toLowerCase().includes("limit")
     ) {
-      markAccountExhausted(account.cloudName, msg || "কোটা লিমিট শেষ হয়েছে");
+      markAccountExhausted(account.cloudName, msg || "Quota limit reached");
       return {
         cloudName: account.cloudName,
         uploadPreset: account.uploadPreset,
         status: "exhausted",
         latencyMs,
         lastChecked: Date.now(),
-        errorMessage: msg || "কোটা লিমিট শেষ হয়েছে (Credit/Quota Exceeded)",
+        errorMessage: msg || "Quota limit reached (Credit/Quota Exceeded)",
       };
     }
 
@@ -205,7 +205,7 @@ export async function pingCloudinaryAccount(account: CloudinaryAccount): Promise
         status: "degraded",
         latencyMs,
         lastChecked: Date.now(),
-        errorMessage: msg || "প্রিসেট খুঁজে পাওয়া যায়নি বা অ্যাক্সেস ডিনাইড",
+        errorMessage: msg || "Preset not found or access denied",
       };
     }
 
@@ -224,7 +224,7 @@ export async function pingCloudinaryAccount(account: CloudinaryAccount): Promise
       status: "degraded",
       latencyMs: Date.now() - start,
       lastChecked: Date.now(),
-      errorMessage: err.name === "AbortError" ? "টাইমআউট (সার্ভার স্লো)" : "নেটওয়ার্ক আনরিচেবল",
+      errorMessage: err.name === "AbortError" ? "Timeout (server slow)" : "Network unreachable",
     };
   }
 }
@@ -266,7 +266,7 @@ function uploadToSingleAccount(
         onProgress({
           percent,
           stage: "uploading",
-          message: `হাই-স্পিড সিডিএনে আপলোড হচ্ছে (${percent}%)...`,
+          message: `Uploading to high-speed CDN (${percent}%)...`,
         });
       }
     };
@@ -288,15 +288,15 @@ function uploadToSingleAccount(
               accountUsed: account.cloudName,
             });
           } else {
-            reject(new Error(res.error?.message || "ক্লাউডিনারি রেসপন্সে সমস্যা"));
+            reject(new Error(res.error?.message || "Invalid Cloudinary response"));
           }
         } catch {
-          reject(new Error("রেসপন্স প্রসেস করা যায়নি।"));
+          reject(new Error("Could not process the server response."));
         }
       } else {
         try {
           const res = JSON.parse(xhr.responseText);
-          const errMsg = res.error?.message || `HTTP ${xhr.status} ত্রুটি`;
+          const errMsg = res.error?.message || `HTTP ${xhr.status} error`;
           if (
             xhr.status === 429 ||
             errMsg.toLowerCase().includes("quota") ||
@@ -307,13 +307,13 @@ function uploadToSingleAccount(
           }
           reject(new Error(errMsg));
         } catch {
-          reject(new Error(`আপলোডে ত্রুটি (স্ট্যাটাস: ${xhr.status})`));
+          reject(new Error(`Upload failed (status: ${xhr.status})`));
         }
       }
     };
 
     xhr.onerror = () => {
-      reject(new Error(`নেটওয়ার্ক বিঘ্নিত হয়েছে (${account.cloudName})`));
+      reject(new Error(`Network interrupted (${account.cloudName})`));
     };
 
     const formData = new FormData();
@@ -336,14 +336,14 @@ export async function uploadReelToCloudinaryPool(
     onProgress({
       percent: 10,
       stage: "validating",
-      message: "ভিডিও প্রস্তুত করা হচ্ছে...",
+      message: "Preparing video...",
     });
   }
 
   const pool = getActiveCloudinaryPool();
   const accountCount = pool.length;
   if (accountCount === 0) {
-    throw new Error("কোনো Cloudinary অ্যাকাউন্ট কনফিগার করা নেই।");
+    throw new Error("No Cloudinary accounts are configured.");
   }
 
   // Pick starting account index via round-robin pointer
@@ -372,7 +372,7 @@ export async function uploadReelToCloudinaryPool(
         onProgress({
           percent: 20,
           stage: "uploading",
-          message: `সার্ভার স্যুইচ করা হচ্ছে (সার্ভার ${i + 1})...`,
+          message: `Switching server (Server ${i + 1})...`,
         });
       }
 
@@ -382,7 +382,7 @@ export async function uploadReelToCloudinaryPool(
         onProgress({
           percent: 100,
           stage: "done",
-          message: "রিলস সফলভাবে ক্লাউড সিডিএনে প্রসেস সম্পন্ন! ✨",
+          message: "Reel processed on cloud CDN successfully! ✨",
         });
       }
 
@@ -397,6 +397,6 @@ export async function uploadReelToCloudinaryPool(
   }
 
   throw new Error(
-    `ক্লাউডিনারি আপলোড সম্পন্ন হয়নি (${lastError?.message || "সার্ভার ব্যস্ত"})`
+    `Cloudinary upload failed (${lastError?.message || "Server busy"})`
   );
 }

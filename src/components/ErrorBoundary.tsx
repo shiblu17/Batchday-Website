@@ -39,11 +39,11 @@ class ErrorBoundary extends Component<Props, State> {
             </div>
             
             <h1 className="font-display text-2xl font-bold text-foreground mb-3">
-              উফ! কিছু একটা ভুল হয়েছে
+              Oops! Something went wrong
             </h1>
             
             <p className="text-muted-foreground text-sm mb-8">
-              আমরা আন্তরিকভাবে দুঃখিত। সাইটটিতে কোনো একটি প্রযুক্তিগত সমস্যা হয়েছে। অনুগ্রহ করে পেজটি রিলোড করার চেষ্টা করুন।
+              We're sorry — the site ran into an unexpected technical issue. Please try reloading the page.
             </p>
 
             <button
@@ -51,7 +51,7 @@ class ErrorBoundary extends Component<Props, State> {
               className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground py-3 px-6 rounded-xl font-semibold transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
               <RefreshCcw className="h-4 w-4" />
-              পেজটি রিলোড করুন
+              Reload Page
             </button>
             
             {process.env.NODE_ENV === 'development' && this.state.error && (

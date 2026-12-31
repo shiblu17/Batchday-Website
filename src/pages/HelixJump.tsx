@@ -358,7 +358,7 @@ export default function HelixJump() {
           className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-colors py-1.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700/60"
         >
           <ArrowLeft className="w-4 h-4" />
-          গেম জোন
+          Game Zone
         </Link>
 
         {/* Live Score Counter */}
@@ -383,7 +383,7 @@ export default function HelixJump() {
           <button
             onClick={toggleFullscreen}
             className="p-2 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-400 hover:text-white transition-colors"
-            title="ফুলস্ক্রিন"
+            title="Fullscreen"
           >
             {isFullscreen ? <Minimize className="w-4 h-4 text-cyan-400" /> : <Maximize className="w-4 h-4" />}
           </button>
@@ -418,18 +418,18 @@ export default function HelixJump() {
                   <Orbit className="w-8 h-8" />
                 </div>
 
-                <h2 className="text-2xl font-black font-display text-white mb-1">লাল অংশে লেগেছে!</h2>
-                <p className="text-sm text-slate-400 mb-6">টাওয়ার ঘুরিয়ে ফাঁকা অংশ দিয়ে ড্রপ করো</p>
+                <h2 className="text-2xl font-black font-display text-white mb-1">Hit the Danger Zone!</h2>
+                <p className="text-sm text-slate-400 mb-6">Rotate the tower and drop through the gaps</p>
 
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6 shadow-inner">
                   <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-800/80">
-                    <span className="text-sm font-semibold text-slate-400">অতিক্রম করা ফ্লোর</span>
+                    <span className="text-sm font-semibold text-slate-400">Floors Cleared</span>
                     <span className="text-2xl font-black text-white">{score}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5">
                       <Trophy className="w-4 h-4 text-amber-400" />
-                      সর্বোচ্চ রেকর্ড
+                      High Score
                     </span>
                     <span className="text-xl font-black text-amber-400">{Math.max(score, highScore)}</span>
                   </div>
@@ -444,7 +444,7 @@ export default function HelixJump() {
                   className="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-base shadow-xl shadow-cyan-500/25 hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                 >
                   <RotateCcw className="w-5 h-5" />
-                  আবার খেলো (Replay)
+                  Play Again
                 </button>
               </motion.div>
             </div>
@@ -455,7 +455,7 @@ export default function HelixJump() {
       {/* Start Game Modal - At Root Level */}
       {gameState === "start" && (
         <GameLoginModal
-          gameTitle="হেলিক্স জাম্প (Helix Jump)"
+          gameTitle="Helix Jump"
           onStart={handleStartGame}
         />
       )}

@@ -27,8 +27,8 @@ export default function AdminLogin() {
       const mod = await authenticateModerator(cleanEmail, password);
       if (mod) {
         toast({
-          title: "মডারেটর লগইন সফল! 🎉",
-          description: `স্বাগতম ${mod.name}! (${mod.roleTitle})`,
+          title: "Moderator login successful! 🎉",
+          description: `Welcome, ${mod.name}! (${mod.roleTitle})`,
         });
         const firstSection = ADMIN_SECTIONS.find((s) => mod.allowedSections?.includes(s.key));
         window.location.href = firstSection ? firstSection.url : "/admin";
@@ -41,14 +41,14 @@ export default function AdminLogin() {
     // 3. Standard Supabase Auth Fallback
     const { error } = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
     if (error) {
-      toast({ title: "লগইন ব্যর্থ", description: "ভুল ইমেইল বা পাসওয়ার্ড। দয়া করে আবার চেষ্টা করুন।", variant: "destructive" });
+      toast({ title: "Login failed", description: "Invalid email or password. Please try again.", variant: "destructive" });
       setLoading(false);
       return;
     }
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
-      toast({ title: "লগইন ব্যর্থ", variant: "destructive" });
+      toast({ title: "Login failed", variant: "destructive" });
       setLoading(false);
       return;
     }
@@ -80,8 +80,8 @@ export default function AdminLogin() {
     if (!roleData && !isSuperAdmin) {
       await supabase.auth.signOut();
       toast({
-        title: "অ্যাক্সেস নিষিদ্ধ",
-        description: "আপনার অ্যাডমিন অ্যাক্সেস নেই।",
+        title: "Access denied",
+        description: "You do not have admin access.",
         variant: "destructive",
       });
       setLoading(false);
@@ -98,27 +98,27 @@ export default function AdminLogin() {
           <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-2">
             <Lock className="w-6 h-6 text-primary" />
           </div>
-          <CardTitle className="font-display text-2xl">অ্যাডমিন লগইন</CardTitle>
-          <CardDescription>JU-52 অ্যাডমিন প্যানেলে প্রবেশ করুন</CardDescription>
+          <CardTitle className="font-display text-2xl">Admin Login</CardTitle>
+          <CardDescription>Sign in to the JU-52 admin panel</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">ইমেইল</Label>
+              <Label htmlFor="email">Email</Label>
               <div className="relative">
                 <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input id="email" type="email" placeholder="admin@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="pl-9" required />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">পাসওয়ার্ড</Label>
+              <Label htmlFor="password">Password</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input id="password" type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="pl-9" required />
               </div>
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "লগইন হচ্ছে..." : "লগইন"}
+              {loading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
         </CardContent>

@@ -118,7 +118,7 @@ export default function AdminStudents() {
       }
     } catch (err: any) {
       console.error("Supabase fetch error:", err);
-      toast.error("সুপাবেজ থেকে ডেটা লোড করা যায়নি: " + (err?.message || ""));
+      toast.error("Failed to load data from Supabase: " + (err?.message || ""));
     } finally {
       setLoading(false);
     }
@@ -143,17 +143,17 @@ export default function AdminStudents() {
               n,
               ...prev.filter((s) => s.id !== n.id),
             ]);
-            toast.success(`নতুন শিক্ষার্থী "${n.name}" রিয়েল-টাইমে যুক্ত হয়েছে!`);
+            toast.success(`New student "${n.name}" added in real time!`);
           } else if (payload.eventType === "UPDATE" && payload.new) {
             const u: any = payload.new;
             setStudents((prev) =>
               prev.map((s) => (s.id === u.id ? { ...s, ...u } : s))
             );
-            toast.info(`শিক্ষার্থী "${u.name}" এর তথ্য রিয়েল-টাইমে আপডেট হয়েছে!`);
+            toast.info(`Student "${u.name}" updated in real time!`);
           } else if (payload.eventType === "DELETE" && payload.old) {
             const d: any = payload.old;
             setStudents((prev) => prev.filter((s) => s.id !== d.id));
-            toast.warning(`একটি রেকর্ড রিয়েল-টাইমে মুছে ফেলা হয়েছে।`);
+            toast.warning("A student record was deleted in real time.");
           }
         }
       )
@@ -217,7 +217,7 @@ export default function AdminStudents() {
     const cleanRoll = formData.roll_no.trim();
 
     if (!cleanName || !cleanReg || !cleanRoll) {
-      toast.error("নাম, রেজিস্ট্রেশন ও রোল নম্বর আবশ্যক!");
+      toast.error("Name, registration number, and roll number are required!");
       return;
     }
 
@@ -261,7 +261,7 @@ export default function AdminStudents() {
     if (!saved) {
       const { error } = await supabase.from("batch52_students").insert([newStudent as any]);
       if (error) {
-        toast.error("সুপাবেজে যোগ করা যায়নি: " + error.message);
+        toast.error("Failed to add to Supabase: " + error.message);
         setSaving(false);
         return;
       }
@@ -300,7 +300,7 @@ export default function AdminStudents() {
     queryClient.invalidateQueries({ queryKey: ["verified-registrations-count"] });
     queryClient.invalidateQueries({ queryKey: ["students"] });
 
-    toast.success(`✓ শিক্ষার্থী "${cleanName}" সফলভাবে যুক্ত হয়েছে!`);
+    toast.success(`✓ Student "${cleanName}" added successfully!`);
     setAddModalOpen(false);
     setSaving(false);
   };
@@ -328,7 +328,7 @@ export default function AdminStudents() {
     const cleanRoll = formData.roll_no.trim();
 
     if (!cleanName || !cleanReg || !cleanRoll) {
-      toast.error("নাম, রেজিস্ট্রেশন ও রোল নম্বর আবশ্যক!");
+      toast.error("Name, registration number, and roll number are required!");
       return;
     }
 
@@ -373,7 +373,7 @@ export default function AdminStudents() {
         .eq("id", editingStudent.id);
 
       if (error) {
-        toast.error("আপডেট করা যায়নি: " + error.message);
+        toast.error("Update failed: " + error.message);
         setSaving(false);
         return;
       }
@@ -417,7 +417,7 @@ export default function AdminStudents() {
     queryClient.invalidateQueries({ queryKey: ["verified-registrations-count"] });
     queryClient.invalidateQueries({ queryKey: ["students"] });
 
-    toast.success(`✓ "${cleanName}" এর তথ্য এবং সংশ্লিষ্ট সকল রেকর্ড (হল/লিডারবোর্ড) আপডেট হয়েছে!`);
+    toast.success(`✓ "${cleanName}" and related records (Hall/Leaderboard) updated!`);
     setEditModalOpen(false);
     setSaving(false);
   };
@@ -463,7 +463,7 @@ export default function AdminStudents() {
         .eq("id", studentToDelete.id);
 
       if (error) {
-        toast.error("মুছে ফেলা যায়নি: " + error.message);
+        toast.error("Delete failed: " + error.message);
         setSaving(false);
         return;
       }
@@ -475,7 +475,7 @@ export default function AdminStudents() {
     queryClient.invalidateQueries({ queryKey: ["registrations"] });
     queryClient.invalidateQueries({ queryKey: ["students"] });
 
-    toast.success(`✓ "${studentToDelete.name}" সফলভাবে মুছে ফেলা হয়েছে!`);
+    toast.success(`✓ "${studentToDelete.name}" deleted successfully!`);
     setDeleteConfirmOpen(false);
     setSaving(false);
   };
@@ -486,7 +486,7 @@ export default function AdminStudents() {
       {
         metadata: {
           canonicalSession: "2022-2023",
-          batchLabel: "JU 52nd Batch / ৫২তম আবর্তন",
+          batchLabel: "JU 52nd Batch",
           exportedAt: new Date().toISOString(),
           recordCount: filteredStudents.length,
         },
@@ -505,7 +505,7 @@ export default function AdminStudents() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    toast.success("JSON ফাইল সফলভাবে ডাউনলোড হয়েছে!");
+    toast.success("JSON backup downloaded successfully!");
   };
 
   return (
@@ -519,10 +519,10 @@ export default function AdminStudents() {
               <span>JU 52nd Batch Master Database</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-display font-black text-foreground tracking-tight">
-              শিক্ষার্থী ডেটাবেজ ম্যানেজমেন্ট
+              Student Database Management
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-2xl">
-              জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ৫২তম আবর্তনের (সেশন ২০২২–২৩) শিক্ষার্থী তালিকা রিয়েল-টাইমে সংযোজন (Add), সংশোধন (Edit), বা বাতিল (Delete) করুন।
+              Add, edit, or delete Jahangirnagar University 52nd Batch (Session 2022–23) student records in real time.
             </p>
           </div>
 
@@ -540,7 +540,7 @@ export default function AdminStudents() {
                   realtimeActive ? "animate-pulse text-emerald-500" : ""
                 }`}
               />
-              <span>{realtimeActive ? "সুপাবেজ রিয়েলটাইম লাইভ" : "কানেক্টিং..."}</span>
+              <span>{realtimeActive ? "Supabase Realtime Live" : "Connecting..."}</span>
             </div>
 
             <Button
@@ -551,7 +551,7 @@ export default function AdminStudents() {
               className="gap-1.5"
             >
               <RotateCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-              <span>রিফ্রেশ</span>
+              <span>Refresh</span>
             </Button>
 
             <Button
@@ -561,7 +561,7 @@ export default function AdminStudents() {
               className="gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>JSON ব্যাকআপ</span>
+              <span>JSON Backup</span>
             </Button>
 
             <Button
@@ -570,7 +570,7 @@ export default function AdminStudents() {
               className="gap-1.5 bg-primary text-primary-foreground font-bold shadow-md hover:bg-primary/90"
             >
               <Plus className="w-4 h-4" />
-              <span>নতুন শিক্ষার্থী যুক্ত করুন</span>
+              <span>Add Student</span>
             </Button>
           </div>
         </div>
@@ -579,54 +579,54 @@ export default function AdminStudents() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-border/60">
           <div className="bg-muted/40 rounded-2xl p-4 border border-border/50">
             <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
-              <span>মোট শিক্ষার্থী</span>
+              <span>Total Students</span>
               <Users className="w-3.5 h-3.5 text-primary" />
             </div>
-            <div className="text-2xl font-black text-foreground mt-1">
-              {students.length.toLocaleString()} <span className="text-xs font-semibold text-muted-foreground">জন</span>
+            <div className="text-2xl font-black text-foreground mt-1 font-mono">
+              {students.length.toLocaleString()}
             </div>
             <div className="text-[10px] text-emerald-600 font-medium mt-0.5 flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3" />
-              ১০০% ভেরিফাইড (সেশন ২২-২৩)
+              100% Verified (Session 22–23)
             </div>
           </div>
 
           <div className="bg-muted/40 rounded-2xl p-4 border border-border/50">
             <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
-              <span>আবাসিক হল</span>
+              <span>Residential Halls</span>
               <Building2 className="w-3.5 h-3.5 text-blue-500" />
             </div>
-            <div className="text-2xl font-black text-foreground mt-1">
-              ১৯ <span className="text-xs font-semibold text-muted-foreground">টি হল</span>
+            <div className="text-2xl font-black text-foreground mt-1 font-mono">
+              19 <span className="text-xs font-body font-semibold text-muted-foreground">halls</span>
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">
-              ছাত্র ও ছাত্রী হলসমূহ
+              Male & female halls
             </div>
           </div>
 
           <div className="bg-muted/40 rounded-2xl p-4 border border-border/50">
             <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
-              <span>বিভাগ ও ইনস্টিটিউট</span>
+              <span>Departments & Institutes</span>
               <GraduationCap className="w-3.5 h-3.5 text-indigo-500" />
             </div>
-            <div className="text-2xl font-black text-foreground mt-1">
-              ৩৭ <span className="text-xs font-semibold text-muted-foreground">টি বিভাগ</span>
+            <div className="text-2xl font-black text-foreground mt-1 font-mono">
+              37 <span className="text-xs font-body font-semibold text-muted-foreground">depts</span>
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">
-              অফিশিয়াল কোড ভেরিফাইড
+              Official code verified
             </div>
           </div>
 
           <div className="bg-muted/40 rounded-2xl p-4 border border-border/50">
             <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
-              <span>ফিল্টারকৃত রেকর্ড</span>
+              <span>Filtered Records</span>
               <Search className="w-3.5 h-3.5 text-amber-500" />
             </div>
-            <div className="text-2xl font-black text-amber-600 mt-1">
-              {filteredStudents.length.toLocaleString()} <span className="text-xs font-semibold text-muted-foreground">জন</span>
+            <div className="text-2xl font-black text-amber-600 mt-1 font-mono">
+              {filteredStudents.length.toLocaleString()}
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">
-              বর্তমান সার্চ ও ফিল্টারে
+              Matching current filters
             </div>
           </div>
         </div>
@@ -641,7 +641,7 @@ export default function AdminStudents() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="নাম, রোল, রেজি. নম্বর দিয়ে সার্চ করুন..."
+              placeholder="Search by name, roll, or reg. number..."
               className="pl-9 bg-background rounded-xl"
             />
             {search && (
@@ -661,7 +661,7 @@ export default function AdminStudents() {
               onChange={(e) => setSelectedDept(e.target.value)}
               className="w-full bg-background border border-input rounded-xl px-3 py-2 text-xs font-medium focus:ring-2 focus:ring-primary outline-none"
             >
-              <option value="ALL">সকল বিভাগ ({JU_52_DEPARTMENTS.length}টি)</option>
+              <option value="ALL">All Departments ({JU_52_DEPARTMENTS.length})</option>
               {JU_52_DEPARTMENTS.map((d) => (
                 <option key={d} value={d}>
                   {d}
@@ -677,7 +677,7 @@ export default function AdminStudents() {
               onChange={(e) => setSelectedHall(e.target.value)}
               className="w-full bg-background border border-input rounded-xl px-3 py-2 text-xs font-medium focus:ring-2 focus:ring-primary outline-none"
             >
-              <option value="ALL">সকল হল ({JU_52_HALLS.length}টি)</option>
+              <option value="ALL">All Halls ({JU_52_HALLS.length})</option>
               {JU_52_HALLS.map((h) => (
                 <option key={h} value={h}>
                   {h}
@@ -697,7 +697,7 @@ export default function AdminStudents() {
                   setSelectedDept("ALL");
                   setSelectedHall("ALL");
                 }}
-                title="ফিল্টার ক্লিয়ার করুন"
+                title="Clear filters"
               >
                 <FilterX className="w-4 h-4 text-muted-foreground hover:text-destructive" />
               </Button>
@@ -713,18 +713,18 @@ export default function AdminStudents() {
             <thead>
               <tr className="bg-muted/50 border-b border-border text-muted-foreground font-bold uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4 w-12 text-center">#</th>
-                <th className="py-3 px-4">শিক্ষার্থীর নাম ও বিভাগ</th>
-                <th className="py-3 px-4">হল ও সেশন</th>
-                <th className="py-3 px-4">রেজিস্ট্রেশন ও রোল</th>
-                <th className="py-3 px-4 text-right">অ্যাকশন</th>
+                <th className="py-3 px-4">Student & Department</th>
+                <th className="py-3 px-4">Hall & Session</th>
+                <th className="py-3 px-4">Reg & Roll No.</th>
+                <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/60">
               {paginatedStudents.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-12 text-center text-muted-foreground">
-                    <p className="text-sm font-semibold">কোনো শিক্ষার্থী পাওয়া যায়নি!</p>
-                    <p className="text-xs mt-1">সার্চ ফিল্টার পরিবর্তন করে পুনরায় চেষ্টা করুন।</p>
+                    <p className="text-sm font-semibold">No students found!</p>
+                    <p className="text-xs mt-1">Try adjusting your search or filter criteria.</p>
                   </td>
                 </tr>
               ) : (
@@ -756,16 +756,16 @@ export default function AdminStudents() {
                           variant="secondary"
                           className="mt-0.5 text-[10px] px-1.5 py-0 bg-primary/10 text-primary border-primary/20"
                         >
-                          সেশন ২০২২-২০২৩
+                          Session 2022–2023
                         </Badge>
                       </td>
 
                       <td className="py-3 px-4 font-mono">
                         <div className="text-foreground font-medium">
-                          রেজি: {s.reg_no}
+                          Reg: {s.reg_no}
                         </div>
                         <div className="text-muted-foreground text-[11px]">
-                          রোল: <span className="font-bold text-foreground">{s.roll_no}</span>
+                          Roll: <span className="font-bold text-foreground">{s.roll_no}</span>
                         </div>
                       </td>
 
@@ -778,7 +778,7 @@ export default function AdminStudents() {
                             className="h-8 px-2.5 text-xs gap-1 border-blue-500/30 text-blue-600 hover:bg-blue-500 hover:text-white dark:hover:text-white"
                           >
                             <Pencil className="w-3.5 h-3.5" />
-                            <span>এডিট</span>
+                            <span>Edit</span>
                           </Button>
                           <Button
                             variant="outline"
@@ -787,7 +787,7 @@ export default function AdminStudents() {
                             className="h-8 px-2.5 text-xs gap-1 border-destructive/30 text-destructive hover:bg-destructive hover:text-destructive-foreground"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                            <span>বাদ</span>
+                            <span>Delete</span>
                           </Button>
                         </div>
                       </td>
@@ -802,20 +802,20 @@ export default function AdminStudents() {
         {/* Pagination Bar */}
         <div className="p-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground bg-muted/20">
           <div className="flex items-center gap-2">
-            <span>প্রতি পেজে:</span>
+            <span>Rows per page:</span>
             <select
               value={pageSize}
               onChange={(e) => setPageSize(Number(e.target.value))}
-              className="bg-background border border-input rounded-lg px-2 py-1 text-xs outline-none"
+              className="bg-background border border-input rounded-lg px-2 py-1 text-xs outline-none font-mono"
             >
-              <option value={25}>২৫</option>
-              <option value={50}>৫০</option>
-              <option value={100}>১০০</option>
-              <option value={200}>২০০</option>
+              <option value={25}>25</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+              <option value={200}>200</option>
             </select>
             <span>
-              মোট {filteredStudents.length} জনের মধ্যে {Math.min((currentPage - 1) * pageSize + 1, filteredStudents.length)}–
-              {Math.min(currentPage * pageSize, filteredStudents.length)} দেখানো হচ্ছে
+              Showing {Math.min((currentPage - 1) * pageSize + 1, filteredStudents.length)}–
+              {Math.min(currentPage * pageSize, filteredStudents.length)} of {filteredStudents.length}
             </span>
           </div>
 
@@ -828,10 +828,10 @@ export default function AdminStudents() {
               className="h-8 px-2.5"
             >
               <ChevronLeft className="w-4 h-4 mr-1" />
-              পূর্ববর্তী
+              Previous
             </Button>
 
-            <span className="px-3 font-semibold text-foreground">
+            <span className="px-3 font-semibold text-foreground font-mono">
               {currentPage} / {totalPages}
             </span>
 
@@ -842,7 +842,7 @@ export default function AdminStudents() {
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               className="h-8 px-2.5"
             >
-              পরবর্তী
+              Next
               <ChevronRight className="w-4 h-4 ml-1" />
             </Button>
           </div>
@@ -853,34 +853,34 @@ export default function AdminStudents() {
       <Dialog open={addModalOpen} onOpenChange={setAddModalOpen}>
         <DialogContent className="max-w-md rounded-3xl p-6">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold flex items-center gap-2 text-foreground">
+            <DialogTitle className="text-xl font-bold font-display flex items-center gap-2 text-foreground">
               <span className="w-8 h-8 rounded-xl bg-primary/10 text-primary inline-flex items-center justify-center text-sm">
                 ➕
               </span>
-              <span>নতুন শিক্ষার্থী যুক্ত করুন</span>
+              <span>Add New Student</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ৫২তম আবর্তনের শিক্ষার্থীর তথ্য ইনপুট দিন। এটি সরাসরি সুপাবেজ ক্লাউডে সংরক্ষিত হবে।
+              Enter the student's details for JU 52nd Batch. This will be saved directly to Supabase.
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleAddSubmit} className="space-y-4 mt-2 text-xs">
             <div>
               <label className="block font-bold text-foreground mb-1">
-                শিক্ষার্থীর পূর্ণ নাম *
+                Full Name *
               </label>
               <Input
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="যেমন: MD. RAHIM HOSSAIN"
+                placeholder="e.g. MD. RAHIM HOSSAIN"
                 className="bg-background rounded-xl uppercase text-sm"
               />
             </div>
 
             <div>
               <label className="block font-bold text-foreground mb-1">
-                বিভাগ / ইনস্টিটিউট *
+                Department / Institute *
               </label>
               <select
                 value={formData.department}
@@ -897,7 +897,7 @@ export default function AdminStudents() {
 
             <div>
               <label className="block font-bold text-foreground mb-1">
-                আবাসিক হল *
+                Residential Hall *
               </label>
               <select
                 value={formData.hall}
@@ -915,7 +915,7 @@ export default function AdminStudents() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-foreground mb-1">
-                  রেজিস্ট্রেশন নম্বর *
+                  Registration Number *
                 </label>
                 <Input
                   required
@@ -927,13 +927,13 @@ export default function AdminStudents() {
               </div>
               <div>
                 <label className="block font-bold text-foreground mb-1">
-                  ক্লাস রোল নম্বর *
+                  Class Roll Number *
                 </label>
                 <Input
                   required
                   value={formData.roll_no}
                   onChange={(e) => setFormData({ ...formData, roll_no: e.target.value })}
-                  placeholder="যেমন: 1540"
+                  placeholder="e.g. 1540"
                   className="bg-background rounded-xl font-mono text-sm"
                 />
               </div>
@@ -945,10 +945,10 @@ export default function AdminStudents() {
                 variant="outline"
                 onClick={() => setAddModalOpen(false)}
               >
-                বাতিল
+                Cancel
               </Button>
               <Button type="submit" disabled={saving} className="font-bold">
-                {saving ? "যোগ হচ্ছে..." : "যুক্ত করুন"}
+                {saving ? "Adding..." : "Add Student"}
               </Button>
             </DialogFooter>
           </form>
@@ -959,21 +959,21 @@ export default function AdminStudents() {
       <Dialog open={editModalOpen} onOpenChange={setEditModalOpen}>
         <DialogContent className="max-w-md rounded-3xl p-6">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold flex items-center gap-2 text-foreground">
+            <DialogTitle className="text-xl font-bold font-display flex items-center gap-2 text-foreground">
               <span className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 inline-flex items-center justify-center text-sm">
                 ✏️
               </span>
-              <span>শিক্ষার্থীর তথ্য সংশোধন করুন</span>
+              <span>Edit Student Details</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              পরিবর্তনগুলো সাথে সাথে সুপাবেজ ডেটাবেজে এবং ওয়েবসাইটে লাইভ কার্যকর হবে।
+              Changes will be synced immediately to Supabase and the live website.
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleEditSubmit} className="space-y-4 mt-2 text-xs">
             <div>
               <label className="block font-bold text-foreground mb-1">
-                শিক্ষার্থীর পূর্ণ নাম *
+                Full Name *
               </label>
               <Input
                 required
@@ -985,7 +985,7 @@ export default function AdminStudents() {
 
             <div>
               <label className="block font-bold text-foreground mb-1">
-                বিভাগ / ইনস্টিটিউট *
+                Department / Institute *
               </label>
               <select
                 value={formData.department}
@@ -1002,7 +1002,7 @@ export default function AdminStudents() {
 
             <div>
               <label className="block font-bold text-foreground mb-1">
-                আবাসিক হল *
+                Residential Hall *
               </label>
               <select
                 value={formData.hall}
@@ -1020,7 +1020,7 @@ export default function AdminStudents() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-foreground mb-1">
-                  রেজিস্ট্রেশন নম্বর *
+                  Registration Number *
                 </label>
                 <Input
                   required
@@ -1031,7 +1031,7 @@ export default function AdminStudents() {
               </div>
               <div>
                 <label className="block font-bold text-foreground mb-1">
-                  ক্লাস রোল নম্বর *
+                  Class Roll Number *
                 </label>
                 <Input
                   required
@@ -1048,10 +1048,10 @@ export default function AdminStudents() {
                 variant="outline"
                 onClick={() => setEditModalOpen(false)}
               >
-                বাতিল
+                Cancel
               </Button>
               <Button type="submit" disabled={saving} className="font-bold">
-                {saving ? "আপডেট হচ্ছে..." : "আপডেট সেভ করুন"}
+                {saving ? "Updating..." : "Save Changes"}
               </Button>
             </DialogFooter>
           </form>
@@ -1062,30 +1062,30 @@ export default function AdminStudents() {
       <AlertDialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
         <AlertDialogContent className="rounded-3xl max-w-md p-6">
           <AlertDialogHeader>
-            <AlertDialogTitle className="text-lg font-bold text-destructive flex items-center gap-2">
+            <AlertDialogTitle className="text-lg font-bold font-display text-destructive flex items-center gap-2">
               <span>🗑️</span>
-              <span>শিক্ষার্থী রেকর্ড মুছে ফেলতে চান?</span>
+              <span>Delete Student Record?</span>
             </AlertDialogTitle>
             <AlertDialogDescription className="text-xs text-muted-foreground pt-2">
-              আপনি কি নিশ্চিতভাবে{" "}
+              Are you sure you want to delete{" "}
               <strong className="text-foreground font-bold">
                 "{studentToDelete?.name}"
               </strong>{" "}
-              (রেজি: {studentToDelete?.reg_no}, রোল: {studentToDelete?.roll_no}, বিভাগ: {studentToDelete?.department}) এর রেকর্ডটি ডেটাবেজ থেকে মুছে ফেলতে চান?
+              (Reg: {studentToDelete?.reg_no}, Roll: {studentToDelete?.roll_no}, Dept: {studentToDelete?.department}) from the database?
               <br />
               <span className="text-destructive font-semibold mt-1 inline-block">
-                এই পরিবর্তনটি সরাসরি ক্লাউড ডেটাবেজে কার্যকর হবে।
+                This change will take effect immediately in the cloud database.
               </span>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 pt-4">
-            <AlertDialogCancel disabled={saving}>বাতিল করুন</AlertDialogCancel>
+            <AlertDialogCancel disabled={saving}>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleConfirmDelete}
               disabled={saving}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-bold"
             >
-              {saving ? "মুছে ফেলা হচ্ছে..." : "হ্যাঁ, মুছে ফেলুন"}
+              {saving ? "Deleting..." : "Yes, Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -304,18 +304,18 @@ const DimVortaIcon = () => (
 // 2. 12 VORTA LIST (LINKED TO CUSTOM ILLUSTRATIONS)
 // ==========================================
 const VORTA_LIST = [
-  { name: "কালিজিরা ভর্তা", icon: KalijiraIcon },
-  { name: "শুঁটকি ভর্তা", icon: ShutkiIcon },
-  { name: "সরিষা ইলিশ ভর্তা", icon: ShorishaIlishIcon },
-  { name: "টাকি মাছ ভর্তা", icon: TakiMachIcon },
-  { name: "ডাল ভর্তা", icon: DalVortaIcon },
-  { name: "আলু ভর্তা", icon: AluVortaIcon },
-  { name: "বেগুন পোড়া ভর্তা", icon: BegunPoraIcon },
-  { name: "মরিচ পোড়া ভর্তা", icon: MorichPoraIcon },
-  { name: "চীনাবাদাম ভর্তা", icon: ChinabadamIcon },
-  { name: "পেঁপের ভর্তা", icon: PepeVortaIcon },
-  { name: "বরবটি ভর্তা", icon: BorbotiIcon },
-  { name: "ডিম ভর্তা", icon: DimVortaIcon },
+  { name: "Kalijira Vorta", icon: KalijiraIcon },
+  { name: "Shutki Vorta", icon: ShutkiIcon },
+  { name: "Shorisha Ilish Vorta", icon: ShorishaIlishIcon },
+  { name: "Taki Fish Vorta", icon: TakiMachIcon },
+  { name: "Dal Vorta", icon: DalVortaIcon },
+  { name: "Potato Vorta", icon: AluVortaIcon },
+  { name: "Roasted Eggplant Vorta", icon: BegunPoraIcon },
+  { name: "Roasted Chili Vorta", icon: MorichPoraIcon },
+  { name: "Peanut Vorta", icon: ChinabadamIcon },
+  { name: "Papaya Vorta", icon: PepeVortaIcon },
+  { name: "Yardlong Bean Vorta", icon: BorbotiIcon },
+  { name: "Egg Vorta", icon: DimVortaIcon },
 ];
 
 // ==========================================
@@ -324,81 +324,81 @@ const VORTA_LIST = [
 const BOTTOLA_ITEMS = [
   {
     id: "bf_1",
-    title: "খিচুড়ি ও ২০ পদের ভর্তা",
-    desc: "বটতলার সিগনেচার স্পেশাল মিল। দুপুর আর রাতের চিরকালীন আড্ডা।",
+    title: "Khichuri & 20 Types of Vorta",
+    desc: "Bottola's signature special meal — an endless hangout staple day and night.",
     votes: 412,
     icon: "🍛",
-    tag: "সিগনেচার",
+    tag: "Signature",
     tapeColor: "#f59e0b",
     rotation: "-rotate-2",
   },
   {
     id: "bf_2",
-    title: "কড়াইয়ের হাঁসের মাংস",
-    desc: "শীতের রাতে বটতলার সেরা আকর্ষণ। সাথে ভুনা খিচুড়ির ধোঁয়া।",
+    title: "Karai Duck Curry",
+    desc: "Bottola's winter-night showstopper, served with steaming bhuna khichuri.",
     votes: 389,
     icon: "🍲",
-    tag: "শীতের স্পেশাল",
+    tag: "Winter Special",
     tapeColor: "#ef4444",
     rotation: "rotate-1",
   },
   {
     id: "bf_3",
-    title: "ইলিশ ভুনা ও বেগুন ভাজা",
-    desc: "কড়কড়ে বেগুন ভাজা আর পদ্মার ইলিশের খাঁটি স্বাদ।",
+    title: "Hilsa Bhuna & Fried Eggplant",
+    desc: "Crispy eggplant fry paired with the authentic taste of Padma hilsa.",
     votes: 310,
     icon: "🐟",
-    tag: "জনপ্রিয়",
+    tag: "Popular",
     tapeColor: "#3b82f6",
     rotation: "-rotate-1",
   },
   {
     id: "bf_4",
-    title: "মুরাদ চত্বরের মালাই চা ও পিঁয়াজু",
-    desc: "সন্ধ্যার চিরকালীন ক্লাসিক আড্ডার নির্ভরযোগ্য ঠিকানা।",
+    title: "Murad Chattar Malai Tea & Piyaju",
+    desc: "The classic, dependable evening hangout spot.",
     votes: 456,
     icon: "☕",
-    tag: "আড্ডা স্পেশাল",
+    tag: "Adda Special",
     tapeColor: "#10b981",
     rotation: "rotate-2",
   },
   {
     id: "bf_5",
-    title: "টারজান পয়েন্টের চিকেন শর্মা",
-    desc: "ক্লাস বাঙ্কের পর লেকের বাতাসে বসে প্রিয় রোল ও শর্মা।",
+    title: "Tarzan Point Chicken Shawarma",
+    desc: "Favorite rolls and shawarma by the breezy lakeside after bunking class.",
     votes: 278,
     icon: "🌯",
-    tag: "স্ট্রিট বাইটস",
+    tag: "Street Bites",
     tapeColor: "#f97316",
     rotation: "-rotate-2",
   },
   {
     id: "bf_6",
-    title: "ক্যাফেটেরিয়ার গরম শিঙাড়া",
-    desc: "সকালে ক্লাসের ফাঁকে লাল চা আর কুড়মুড়ে শিঙাড়া।",
+    title: "Cafeteria Hot Singara",
+    desc: "Red tea and crispy singaras during morning class breaks.",
     votes: 395,
     icon: "🥟",
-    tag: "বাজেট ফেভারিট",
+    tag: "Budget Favorite",
     tapeColor: "#eab308",
     rotation: "rotate-1",
   },
   {
     id: "bf_7",
-    title: "প্রান্তিক গেটের ঝাল ফুচকা",
-    desc: "লেকের পাড়ে বসে বন্ধুদের সাথে ঝাল তেঁতুল জলের ফুচকা।",
+    title: "Prantik Gate Spicy Fuchka",
+    desc: "Tangy tamarind-water fuchka with friends along the lake.",
     votes: 340,
     icon: "🌶️",
-    tag: "সন্ধ্যা স্পেশাল",
+    tag: "Evening Special",
     tapeColor: "#dc2626",
     rotation: "-rotate-1",
   },
   {
     id: "bf_8",
-    title: "ডেইরি গেটের মিষ্টি দই",
-    desc: "পরীক্ষা শেষে কিংবা ব্যাচ ডে-র মিষ্টি মুখের চিরকালীন মিষ্টি।",
+    title: "Dairy Gate Sweet Yogurt",
+    desc: "The timeless sweet treat for post-exam celebrations and Batch Day.",
     votes: 285,
     icon: "🍧",
-    tag: "ডেজার্ট",
+    tag: "Dessert",
     tapeColor: "#a855f7",
     rotation: "rotate-2",
   },
@@ -410,90 +410,90 @@ const BOTTOLA_ITEMS = [
 const INITIAL_BUCKET_ITEMS = [
   {
     id: "bk_1",
-    text: "শীতের কুয়াশাচ্ছন্ন ভোরে লেকে অতিথি পাখি দেখা",
+    text: "Watch migratory birds at the lake on a foggy winter morning",
     doneCount: 421,
-    category: "প্রকৃতি",
+    category: "Nature",
     color: "bg-[#fff9db] text-amber-950 border-amber-300",
     pinColor: "bg-red-500",
     tapeColor: "#f59e0b",
   },
   {
     id: "bk_2",
-    text: "বটতলায় টানা ১০ রকমের ভর্তা একসাথে টেস্ট করা",
+    text: "Try 10 kinds of vorta in one sitting at Bottola",
     doneCount: 385,
-    category: "খাবার",
+    category: "Food",
     color: "bg-[#eefbee] text-emerald-950 border-emerald-300",
     pinColor: "bg-emerald-600",
     tapeColor: "#10b981",
   },
   {
     id: "bk_3",
-    text: "মুক্তমঞ্চে শীতের রাতে খোলা আকাশের নিচে নাটক দেখা",
+    text: "Watch an open-air play at Muktamancha on a winter night",
     doneCount: 442,
-    category: "কালচার",
+    category: "Culture",
     color: "bg-[#fff0f3] text-rose-950 border-rose-300",
     pinColor: "bg-purple-600",
     tapeColor: "#f43f5e",
   },
   {
     id: "bk_4",
-    text: "ট্রান্সপোর্টের শেষ বাসে চড়ে গান গেয়ে শহরে ফেরা",
+    text: "Ride the last Transport bus back to the city singing all the way",
     doneCount: 367,
-    category: "ভ্রমণ",
+    category: "Travel",
     color: "bg-[#edf7ff] text-sky-950 border-sky-300",
     pinColor: "bg-blue-600",
     tapeColor: "#0ea5e9",
   },
   {
     id: "bk_5",
-    text: "শহীদ মিনারের সিঁড়িতে বসে মধ্যরাতে গিটার বাজানো",
+    text: "Play guitar at midnight on the Shaheed Minar steps",
     doneCount: 410,
-    category: "আড্ডা",
+    category: "Hangout",
     color: "bg-[#f5eeff] text-purple-950 border-purple-300",
     pinColor: "bg-rose-500",
     tapeColor: "#8b5cf6",
   },
   {
     id: "bk_6",
-    text: "টারজান পয়েন্টে ক্লাস বাংক করে বন্ধুদের নিয়ে মালাই চা খাওয়া",
+    text: "Bunk class and drink malai tea with friends at Tarzan Point",
     doneCount: 489,
-    category: "আড্ডা",
+    category: "Hangout",
     color: "bg-[#fff8ea] text-amber-950 border-amber-300",
     pinColor: "bg-amber-600",
     tapeColor: "#d97706",
   },
   {
     id: "bk_7",
-    text: "কেন্দ্রীয় লাইব্রেরিতে পড়াশোনার ভান করে গভীর ঘুমে ঢলে পড়া",
+    text: "Pretend to study at the Central Library and fall fast asleep",
     doneCount: 398,
-    category: "একাডেমিক",
+    category: "Academic",
     color: "bg-[#f0fbfb] text-teal-950 border-teal-300",
     pinColor: "bg-teal-600",
     tapeColor: "#14b8a6",
   },
   {
     id: "bk_8",
-    text: "ক্যাফেটেরিয়ার ছাদে বা মাঠে বসে লাল রক্তিম সূর্যাস্ত দেখা",
+    text: "Watch a crimson sunset from the cafeteria rooftop or field",
     doneCount: 430,
-    category: "স্মৃতি",
+    category: "Memory",
     color: "bg-[#fff3eb] text-orange-950 border-orange-300",
     pinColor: "bg-orange-600",
     tapeColor: "#f97316",
   },
   {
     id: "bk_9",
-    text: "পুরো ক্যাম্পাস এক রিকশায় চড়ে টুংটাং বেল বাজিয়ে চক্কর দেওয়া",
+    text: "Loop the entire campus on a single rickshaw ringing the bell",
     doneCount: 356,
-    category: "রোমাঞ্চ",
+    category: "Adventure",
     color: "bg-[#f4fce8] text-lime-950 border-lime-300",
     pinColor: "bg-lime-600",
     tapeColor: "#84cc16",
   },
   {
     id: "bk_10",
-    text: "অমর একুশে ও জয় বাংলার সামনে ব্যাচমেটদের সাথে ছবি তোলা",
+    text: "Take a group photo with batchmates in front of Amar Ekushey & Joy Bangla",
     doneCount: 478,
-    category: "ছবি",
+    category: "Photo",
     color: "bg-[#fff0f6] text-pink-950 border-pink-300",
     pinColor: "bg-red-600",
     tapeColor: "#ec4899",
@@ -523,75 +523,75 @@ interface YearbookCategory {
 const INITIAL_YEARBOOK: YearbookCategory[] = [
   {
     id: "yb_night_owl",
-    title: "রাতজাগা আড্ডাবাজ",
+    title: "Night Owl Legend",
     emoji: "🌙",
-    description: "রাত ৩টায় যাকে সবসময় শহীদ মিনার বা বটতলায় পাওয়া যায়",
+    description: "Always found at Shaheed Minar or Bottola at 3 AM",
     tapeColor: "#3b82f6",
     rotation: "-rotate-1",
     nominees: [
-      { id: "nom_1", name: "তানভীর আহমেদ", dept: "সিএসই", votes: 48 },
-      { id: "nom_2", name: "রাকিব হাসান", dept: "ইংরেজি", votes: 36 },
-      { id: "nom_3", name: "আসিফ ইকবাল", dept: "পদার্থবিজ্ঞান", votes: 29 },
+      { id: "nom_1", name: "Tanvir Ahmed", dept: "CSE", votes: 48 },
+      { id: "nom_2", name: "Rakib Hasan", dept: "English", votes: 36 },
+      { id: "nom_3", name: "Asif Iqbal", dept: "Physics", votes: 29 },
     ],
   },
   {
     id: "yb_note_savior",
-    title: "নোট কিং ও ত্রাতা",
+    title: "Note King & Savior",
     emoji: "📚",
-    description: "পরীক্ষার আগের রাতে যার খাতা ছাড়া ক্লাসের কারও উপায় ছিল না",
+    description: "Whose notebook saved the entire class the night before exams",
     tapeColor: "#10b981",
     rotation: "rotate-2",
     nominees: [
-      { id: "nom_4", name: "সাদিয়া ইসলাম", dept: "ফার্মেসি", votes: 62 },
-      { id: "nom_5", name: "আফরিন সুলতানা", dept: "অর্থনীতি", votes: 41 },
+      { id: "nom_4", name: "Sadia Islam", dept: "Pharmacy", votes: 62 },
+      { id: "nom_5", name: "Afrin Sultana", dept: "Economics", votes: 41 },
     ],
   },
   {
     id: "yb_rockstar",
-    title: "ক্যাম্পাস রকস্টার",
+    title: "Campus Rockstar",
     emoji: "🎸",
-    description: "মুক্তমঞ্চে গিটার হাতে উঠলেই যার জন্য করতালির বন্যা বয়ে যেত",
+    description: "Drew a wave of cheers the moment they stepped on Muktamancha with a guitar",
     tapeColor: "#8b5cf6",
     rotation: "-rotate-2",
     nominees: [
-      { id: "nom_6", name: "আবির রায়হান", dept: "নাট্যকলা", votes: 55 },
-      { id: "nom_7", name: "সোহানুর রহমান", dept: "আইবিএ", votes: 34 },
+      { id: "nom_6", name: "Abir Raihan", dept: "Drama & Dramatics", votes: 55 },
+      { id: "nom_7", name: "Sohanur Rahman", dept: "IBA", votes: 34 },
     ],
   },
   {
     id: "yb_tea_addict",
-    title: "দিন-রাত চা খোর",
+    title: "24/7 Tea Addict",
     emoji: "☕",
-    description: "রক্তের বদলে যার শরীরে মুরাদ চত্বরের মালাই চা প্রবাহিত হয়",
+    description: "Runs on Murad Chattar malai tea instead of blood",
     tapeColor: "#f59e0b",
     rotation: "rotate-1",
     nominees: [
-      { id: "nom_8", name: "মেহেদী হাসান", dept: "ভূগোল", votes: 51 },
-      { id: "nom_9", name: "নাবিল আহমেদ", dept: "গণিত", votes: 38 },
+      { id: "nom_8", name: "Mehedi Hasan", dept: "Geography", votes: 51 },
+      { id: "nom_9", name: "Nabil Ahmed", dept: "Mathematics", votes: 38 },
     ],
   },
   {
     id: "yb_sleeper",
-    title: "চিরন্তন ঘুমকাতুরে",
+    title: "Eternal Sleepyhead",
     emoji: "😴",
-    description: "ক্লাস শুরু হলেই যার চোখ দুটি শান্তির ঘুমে ঢলে পড়ত",
+    description: "Fast asleep the very minute a lecture started",
     tapeColor: "#64748b",
     rotation: "-rotate-1",
     nominees: [
-      { id: "nom_10", name: "জুবায়ের আল মামুন", dept: "রসায়ন", votes: 45 },
-      { id: "nom_11", name: "ফারহান সাজিদ", dept: "প্রাণিবিদ্যা", votes: 39 },
+      { id: "nom_10", name: "Jubayer Al Mamun", dept: "Chemistry", votes: 45 },
+      { id: "nom_11", name: "Farhan Sajid", dept: "Zoology", votes: 39 },
     ],
   },
   {
     id: "yb_bcs",
-    title: "আগামীর বিসিএস বস",
+    title: "Future BCS Boss",
     emoji: "💼",
-    description: "প্রথম বর্ষ থেকেই যার পড়ার টেবিলে এমপিথ্রি আর ডাইজেস্টের স্তূপ",
+    description: "Desk stacked with MP3 guides and digests since freshman year",
     tapeColor: "#ef4444",
     rotation: "rotate-2",
     nominees: [
-      { id: "nom_12", name: "সাইফুল ইসলাম", dept: "সরকার ও রাজনীতি", votes: 58 },
-      { id: "nom_13", name: "কামরুল হাসান", dept: "আন্তর্জাতিক সম্পর্ক", votes: 44 },
+      { id: "nom_12", name: "Saiful Islam", dept: "Gov & Politics", votes: 58 },
+      { id: "nom_13", name: "Kamrul Hasan", dept: "International Relations", votes: 44 },
     ],
   },
 ];
@@ -600,10 +600,10 @@ const INITIAL_YEARBOOK: YearbookCategory[] = [
 // 6. CASSETTE SOUNDSCAPES
 // ==========================================
 const SOUNDSCAPES = [
-  { id: "birds", name: "শীতের অতিথি পাখির কলতান", icon: "🦆", track: "Side A • 01", type: "chirp" },
-  { id: "rickshaw", name: "প্রান্তিক গেটের রিকশার টুংটাং", icon: "🚲", track: "Side A • 02", type: "bell" },
-  { id: "drums", name: "মুক্তমঞ্চের নাটকের ড্রাম ও খোল", icon: "🥁", track: "Side B • 01", type: "drum" },
-  { id: "guitar", name: "শহীদ মিনারের মধ্যরাতের কর্ড", icon: "🎸", track: "Side B • 02", type: "guitar" },
+  { id: "birds", name: "Winter Migratory Birdsong", icon: "🦆", track: "Side A • 01", type: "chirp" },
+  { id: "rickshaw", name: "Prantik Gate Rickshaw Bells", icon: "🚲", track: "Side A • 02", type: "bell" },
+  { id: "drums", name: "Muktamancha Drums & Khol", icon: "🥁", track: "Side B • 01", type: "drum" },
+  { id: "guitar", name: "Shaheed Minar Midnight Chords", icon: "🎸", track: "Side B • 02", type: "guitar" },
 ];
 
 export default function MemoriesHub() {
@@ -637,28 +637,28 @@ export default function MemoriesHub() {
   const [voiceNotes, setVoiceNotes] = useState([
     {
       id: "vn_1",
-      author: "তানভীর (সিএসই)",
-      title: "মুক্তমঞ্চের শেষ নাটকের রাতের স্মৃতি",
+      author: "Tanvir (CSE)",
+      title: "Memories of the last play night at Muktamancha",
       duration: "0:24",
-      timeAgo: "২ ঘণ্টা আগে",
+      timeAgo: "2 hours ago",
       likes: 19,
       color: "bg-amber-100/70 border-amber-300",
     },
     {
       id: "vn_2",
-      author: "মৌসুমী (ইংরেজি)",
-      title: "বটতলার খিচুড়ি আর আড্ডার বন্ধুদের মিস করব",
+      author: "Moushumi (English)",
+      title: "I'll miss Bottola khichuri and our hangout crew",
       duration: "0:18",
-      timeAgo: "৫ ঘণ্টা আগে",
+      timeAgo: "5 hours ago",
       likes: 24,
       color: "bg-rose-100/70 border-rose-300",
     },
     {
       id: "vn_3",
-      author: "ফারহান (আইবিএ)",
-      title: "ট্রান্সপোর্টের শেষ বাসের গানগুলো!",
+      author: "Farhan (IBA)",
+      title: "Sing-alongs on the last Transport bus!",
       duration: "0:30",
-      timeAgo: "১ দিন আগে",
+      timeAgo: "1 day ago",
       likes: 31,
       color: "bg-sky-100/70 border-sky-300",
     },
@@ -804,14 +804,14 @@ export default function MemoriesHub() {
       }, 1000);
 
       toast({
-        title: "ক্যাসেট রেকর্ডিং শুরু হয়েছে 🎙️",
-        description: "সর্বোচ্চ ৪৫ সেকেন্ডের কণ্ঠবার্তা রেকর্ড করতে পারবেন।",
+        title: "Cassette recording started 🎙️",
+        description: "You can record a voice note up to 45 seconds long.",
       });
     } catch (err) {
       console.error("Mic error:", err);
       toast({
-        title: "মাইক্রোফোন চালু করা যায়নি",
-        description: "ব্রাউজারে মাইক্রোফোন ব্যবহারের পারমিশন দিন।",
+        title: "Could not access microphone",
+        description: "Please allow microphone permission in your browser.",
         variant: "destructive",
       });
     }
@@ -829,8 +829,8 @@ export default function MemoriesHub() {
   const handleSaveVoiceNote = () => {
     if (!audioNoteAuthor.trim() || !audioNoteTitle.trim()) {
       toast({
-        title: "তথ্য অসম্পূর্ণ",
-        description: "আপনার নাম এবং চিরকুটের একটি শিরোনাম লিখুন।",
+        title: "Incomplete info",
+        description: "Please enter your name and a title for your voice note.",
         variant: "destructive",
       });
       return;
@@ -841,7 +841,7 @@ export default function MemoriesHub() {
       author: audioNoteAuthor.trim(),
       title: audioNoteTitle.trim(),
       duration: `0:${recordingSeconds < 10 ? "0" + recordingSeconds : recordingSeconds}`,
-      timeAgo: "এইমাত্র",
+      timeAgo: "Just now",
       likes: 1,
       color: "bg-emerald-100/70 border-emerald-300",
     };
@@ -853,8 +853,8 @@ export default function MemoriesHub() {
 
     confetti({ particleCount: 60, spread: 60 });
     toast({
-      title: "ক্যাসেট ফিতায় সংরক্ষিত হয়েছে! 📼",
-      description: "ক্যাম্পাসের সোনালী স্মৃতিতে আপনার কণ্ঠ চিরস্থায়ী হলো।",
+      title: "Saved to cassette tape! 📼",
+      description: "Your voice is now preserved in our golden campus memories.",
     });
   };
 
@@ -870,7 +870,7 @@ export default function MemoriesHub() {
     setFoodVoted(updated);
     localStorage.setItem("ju52_food_votes", JSON.stringify(updated));
     confetti({ particleCount: 30, spread: 40 });
-    toast({ title: "বটতলার স্বাদে ভোট দেওয়া হয়েছে! 🍽️" });
+    toast({ title: "Vote cast for Bottola favorite! 🍽️" });
   };
 
   const toggleVorta = (vortaName: string) => {
@@ -888,17 +888,17 @@ export default function MemoriesHub() {
 
   // Dynamic Vorta Rank & Title based on user selection
   const vortaCount = checkedVortas.length;
-  let vortaTitle = "বটতলার নবাগত অতিথি 🌿";
-  let certificateRank = "খাদ্যপ্রেমী শিক্ষানবিস";
+  let vortaTitle = "Bottola First-Timer 🌿";
+  let certificateRank = "Foodie Apprentice";
   if (vortaCount >= 10) {
-    vortaTitle = "বটতলার অপরাজেয় ভোজনরসিক সম্রাট 👑";
-    certificateRank = "গ্র্যান্ডমাস্টার খাদক";
+    vortaTitle = "Supreme Bottola Foodie Emperor 👑";
+    certificateRank = "Grandmaster Foodie";
   } else if (vortaCount >= 7) {
-    vortaTitle = "ভর্তা স্পেশালিস্ট ক্যাম্পাশিয়ান 🎖️";
-    certificateRank = "সিনিয়র খাদ্যরসিক";
+    vortaTitle = "Vorta Specialist Campusian 🎖️";
+    certificateRank = "Senior Foodie";
   } else if (vortaCount >= 4) {
-    vortaTitle = "নিয়মিত খাদ্যপ্রেমী দোস্ত 😋";
-    certificateRank = "বটতলা রেগুলার";
+    vortaTitle = "Regular Bottola Foodie 😋";
+    certificateRank = "Bottola Regular";
   }
 
   // ========================================================
@@ -922,7 +922,7 @@ export default function MemoriesHub() {
 
     if (isDone) {
       confetti({ particleCount: 50, spread: 60 });
-      toast({ title: "বাকেট লিস্ট স্মৃতি সম্পন্ন! 📌✨" });
+      toast({ title: "Bucket list memory checked off! 📌✨" });
     }
   };
 
@@ -934,7 +934,7 @@ export default function MemoriesHub() {
       id: `bk_user_${Date.now()}`,
       text: newBucketText.trim(),
       doneCount: 1,
-      category: "কমিউনিটি চিরকুট",
+      category: "Community Note",
       color: "bg-[#fff2d6] text-amber-950 border-amber-300",
       pinColor: "bg-red-500",
       tapeColor: "#f59e0b",
@@ -944,7 +944,7 @@ export default function MemoriesHub() {
     setUserCheckedBuckets((prev) => ({ ...prev, [newItem.id]: true }));
     setNewBucketText("");
     confetti({ particleCount: 70, spread: 60 });
-    toast({ title: "নতুন বাকেট চিরকুট ডায়েরিতে পিন করা হয়েছে! 📝" });
+    toast({ title: "New bucket note pinned to the board! 📝" });
   };
 
   // ========================================================
@@ -970,7 +970,7 @@ export default function MemoriesHub() {
     setVotedNominees(updated);
     localStorage.setItem("ju52_nominee_votes", JSON.stringify(updated));
     confetti({ particleCount: 40, spread: 50 });
-    toast({ title: "লিজেন্ডকে ভোট দেওয়া হয়েছে! 🏆" });
+    toast({ title: "Vote cast for this legend! 🏆" });
   };
 
   const handleNominateSubmit = (e: React.FormEvent) => {
@@ -980,7 +980,7 @@ export default function MemoriesHub() {
     const newNominee: Nominee = {
       id: `nom_${Date.now()}`,
       name: nomineeName.trim(),
-      dept: nomineeDept.trim() || "৫২তম ব্যাচ",
+      dept: nomineeDept.trim() || "52nd Batch",
       votes: 1,
     };
 
@@ -996,7 +996,7 @@ export default function MemoriesHub() {
     setNomineeDept("");
     setNominateModalOpen(false);
     confetti({ particleCount: 60, spread: 60 });
-    toast({ title: "পোলারয়েড ওয়ালে বন্ধু নমিনেট করা হয়েছে! 📸" });
+    toast({ title: "Friend nominated to the Polaroid Wall! 📸" });
   };
 
   const completedBucketCount = Object.values(userCheckedBuckets).filter(Boolean).length;
@@ -1013,10 +1013,10 @@ export default function MemoriesHub() {
         <Link
           to="/"
           className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#EDE3D5]/90 dark:bg-stone-800/90 text-stone-700 dark:text-stone-300 text-xs font-bold shadow-xs border border-[#DFD3C1] dark:border-stone-700 hover:text-[#701222] hover:bg-white transition-all cursor-pointer"
-          title="হোমে ফিরে যান"
+          title="Back to Home"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline font-display">হোম</span>
+          <span className="hidden sm:inline font-display">Home</span>
         </Link>
       </div>
 
@@ -1024,10 +1024,10 @@ export default function MemoriesHub() {
       <div className="container max-w-sm sm:max-w-md mx-auto px-4 mb-4 sm:mb-6 relative z-20">
         <div className="grid grid-cols-4 bg-[#EDE3D5] dark:bg-stone-800/95 p-1 rounded-2xl shadow-xs border border-[#DFD3C1] dark:border-stone-700 gap-1">
           {[
-            { id: "bottola", label: "বটতলা", icon: Utensils },
-            { id: "audio", label: "ক্যাসেট", icon: Disc },
-            { id: "bucket", label: "বাকেট", icon: Pin },
-            { id: "yearbook", label: "ইয়ারবুক", icon: Trophy },
+            { id: "bottola", label: "Bottola", icon: Utensils },
+            { id: "audio", label: "Cassette", icon: Disc },
+            { id: "bucket", label: "Bucket", icon: Pin },
+            { id: "yearbook", label: "Yearbook", icon: Trophy },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -1069,17 +1069,17 @@ export default function MemoriesHub() {
 
               {/* Curved Maroon Tag */}
               <div className="inline-flex items-center justify-center px-4 sm:px-5 py-1.5 rounded-full bg-[#701222] text-white text-xs sm:text-sm font-bold shadow-xs tracking-wide border border-amber-400/30">
-                <span>জাহাঙ্গীরনগর বিশ্ববিদ্যালয় • বটতলা বাঙালির ঐতিহ্য</span>
+                <span>Jahangirnagar University • Bottola Heritage</span>
               </div>
 
               {/* Main Heading */}
-              <h1 className="text-2xl sm:text-3xl font-black font-display text-[#701222] dark:text-[#f87171] flex items-center justify-center gap-2 mt-3 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black font-serif text-[#701222] dark:text-[#f87171] flex items-center justify-center gap-2 mt-3 tracking-tight">
                 <span>{vortaTitle}</span>
               </h1>
 
               {/* Subtitle - Clean, Natural, Perfectly Balanced */}
               <p className="text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mt-1.5 max-w-sm mx-auto leading-relaxed">
-                ১২টি ঐতিহ্যবাহী পদের মধ্যে আপনি <strong className="text-stone-900 dark:text-stone-100 font-bold">{vortaCount}টি টেস্ট করেছেন</strong>
+                You&apos;ve tried <strong className="text-stone-900 dark:text-stone-100 font-bold font-mono">{vortaCount}</strong> out of <span className="font-mono">12</span> classic dishes
               </p>
 
               {/* Glowing Concentric Circular Badge with Central Mandala Watermark */}
@@ -1095,11 +1095,11 @@ export default function MemoriesHub() {
                   
                   {/* Deep Maroon Circle */}
                   <div className="w-full h-full rounded-full bg-gradient-to-br from-[#7D1526] via-[#610E1D] to-[#3B0711] flex flex-col items-center justify-center text-white border border-amber-300/30 shadow-inner px-2 py-1">
-                    <span className="text-3xl sm:text-4xl font-black font-display tracking-tight text-white leading-none">
+                    <span className="text-3xl sm:text-4xl font-black font-mono tracking-tight text-white leading-none">
                       {vortaCount}/12
                     </span>
                     <span className="text-[10px] sm:text-[11px] font-bold text-amber-200 mt-1 uppercase tracking-wider text-center">
-                      টেস্ট করেছেন
+                      Tested
                     </span>
                   </div>
                 </div>
@@ -1111,10 +1111,10 @@ export default function MemoriesHub() {
               {/* Subheader Tan Bar with Score Pill */}
               <div className="rounded-xl sm:rounded-2xl bg-[#E8DFD3] dark:bg-stone-800/80 px-4 sm:px-5 py-2.5 flex items-center justify-between shadow-xs mb-4">
                 <span className="text-xs sm:text-sm font-bold text-[#3B2C22] dark:text-stone-200 font-display">
-                  ভর্তার নাম (ক্লিক করে "টেস্টেড" করতে স্ট্যাম্প দিন):
+                  Vorta Menu (click to stamp &ldquo;Tested&rdquo;):
                 </span>
-                <span className="bg-[#EA6825] text-white text-xs font-black px-3.5 py-1 rounded-full shadow-xs tracking-wide shrink-0">
-                  স্কোর: {Math.round((vortaCount / 12) * 100)}%
+                <span className="bg-[#EA6825] text-white text-xs font-mono font-black px-3.5 py-1 rounded-full shadow-xs tracking-wide shrink-0">
+                  Score: {Math.round((vortaCount / 12) * 100)}%
                 </span>
               </div>
             </div>
@@ -1164,7 +1164,7 @@ export default function MemoriesHub() {
                     {isChecked && (
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none rounded-2xl bg-red-600/[0.03]">
                         <div className="border-2 border-red-600 text-red-600 dark:text-red-500 font-black text-[11px] sm:text-xs px-2.5 py-0.5 rounded tracking-widest uppercase transform -rotate-12 shadow-xs bg-white/95 dark:bg-stone-900/95 animate-in zoom-in-90 duration-150">
-                          টেস্টেড! ✓
+                          TESTED! ✓
                         </div>
                       </div>
                     )}
@@ -1179,10 +1179,10 @@ export default function MemoriesHub() {
                 <div>
                   <h3 className="text-lg sm:text-xl font-black font-display text-stone-900 dark:text-stone-100 flex items-center gap-2">
                     <Flame className="w-5 h-5 text-amber-500" />
-                    <span>বটতলার সিগনেচার স্পেশাল মিলস ও আড্ডা</span>
+                    <span>Bottola Signature Meals &amp; Hangouts</span>
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    আপনার প্রিয় জাবি খাবারে ভোট দিয়ে ব্যাচের শীর্ষ স্বাদ নির্বাচন করুন
+                    Vote for your favorite JU eats to crown the batch&apos;s top flavor
                   </p>
                 </div>
               </div>
@@ -1202,7 +1202,7 @@ export default function MemoriesHub() {
                         <p className="text-[11px] text-stone-500 line-clamp-1">{item.desc}</p>
                         <span className="text-[10px] font-bold text-rose-600 flex items-center gap-1 mt-1 font-display">
                           <Heart className="w-3 h-3 fill-rose-500" />
-                          {item.votes} ভোট
+                          <span className="font-mono">{item.votes}</span> votes
                         </span>
                       </div>
                     </div>
@@ -1218,7 +1218,7 @@ export default function MemoriesHub() {
                           : "bg-[#8B1538] hover:bg-[#68001a] text-white"
                       }`}
                     >
-                      {foodVoted[item.id] ? "ভোট সম্পন্ন ✓" : "ভোট দিন"}
+                      {foodVoted[item.id] ? "Voted ✓" : "Vote"}
                     </Button>
                   </div>
                 ))}
@@ -1251,8 +1251,8 @@ export default function MemoriesHub() {
                   <div className="text-[9px] font-mono font-bold text-stone-500 uppercase tracking-widest">
                     JAHANGIRNAGAR UNIVERSITY 52ND BATCH RECORDING
                   </div>
-                  <div className="text-base font-black font-display text-[#800020] tracking-wide mt-0.5">
-                    "স্মৃতির মুক্তমঞ্চ ও লেকের গান • সাইড এ"
+                  <div className="text-base font-black font-serif text-[#800020] tracking-wide mt-0.5">
+                    &ldquo;Echoes of Muktamancha &amp; the Lake • Side A&rdquo;
                   </div>
                 </div>
 
@@ -1302,7 +1302,7 @@ export default function MemoriesHub() {
               <div className="bg-white dark:bg-[#1a1c22] border border-stone-200 dark:border-stone-800 rounded-3xl p-5 shadow-sm">
                 <h3 className="text-sm font-bold font-display flex items-center gap-2 mb-2">
                   <Mic className="w-4 h-4 text-primary" />
-                  <span>কণ্ঠ চিরকুট রেকর্ড করুন</span>
+                  <span>Record a Voice Note</span>
                 </h3>
                 <div className="flex flex-col items-center justify-center py-6 bg-stone-50 dark:bg-stone-900 rounded-2xl border-2 border-dashed border-stone-200 dark:border-stone-700 mb-3">
                   <button
@@ -1314,7 +1314,7 @@ export default function MemoriesHub() {
                   >
                     {isRecording ? <MicOff className="w-6 h-6" /> : <Mic className="w-6 h-6" />}
                   </button>
-                  <span className="text-sm font-bold font-display text-foreground mt-2">
+                  <span className="text-sm font-bold font-mono text-foreground mt-2">
                     0:{recordingSeconds < 10 ? `0${recordingSeconds}` : recordingSeconds} / 0:45
                   </span>
                 </div>
@@ -1323,19 +1323,19 @@ export default function MemoriesHub() {
                   <div className="space-y-2.5">
                     <audio src={recordedAudioUrl} controls className="w-full h-8" />
                     <Input
-                      placeholder="নাম ও বিভাগ *"
+                      placeholder="Name & Department *"
                       value={audioNoteAuthor}
                       onChange={(e) => setAudioNoteAuthor(e.target.value)}
                       className="h-8 text-xs rounded-xl"
                     />
                     <Input
-                      placeholder="চিরকুটের শিরোনাম *"
+                      placeholder="Voice note title *"
                       value={audioNoteTitle}
                       onChange={(e) => setAudioNoteTitle(e.target.value)}
                       className="h-8 text-xs rounded-xl"
                     />
                     <Button onClick={handleSaveVoiceNote} className="w-full h-8 text-xs font-bold bg-[#8B1538] text-white">
-                      সংরক্ষণ করুন
+                      Save Note
                     </Button>
                   </div>
                 )}
@@ -1344,7 +1344,7 @@ export default function MemoriesHub() {
               <div className="bg-white dark:bg-[#1a1c22] border border-stone-200 dark:border-stone-800 rounded-3xl p-5 shadow-sm">
                 <h3 className="text-sm font-bold font-display flex items-center gap-2 mb-3">
                   <Music className="w-4 h-4 text-primary" />
-                  <span>বন্ধুদের ক্যাসেট ফিতা</span>
+                  <span>Friends&apos; Cassette Tapes</span>
                 </h3>
                 <div className="space-y-2.5">
                   {voiceNotes.map((note) => (
@@ -1374,18 +1374,18 @@ export default function MemoriesHub() {
             <div className="rounded-2xl bg-[#EDE4D8] dark:bg-stone-800/80 p-4 sm:p-5 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300">
-                  ৭০০ একর বাকেট ডায়েরি
+                  700-Acre Bucket Diary
                 </span>
-                <h3 className="text-base sm:text-lg font-black font-display text-stone-900 dark:text-stone-100">
-                  ক্যাম্পাস ছাড়ার আগে অন্তত একবার করতেই হবে!
+                <h3 className="text-base sm:text-lg font-black font-serif text-stone-900 dark:text-stone-100">
+                  Things to do at least once before leaving campus!
                 </h3>
                 <p className="text-xs text-stone-600 dark:text-stone-400 mt-0.5">
-                  সম্পন্ন হয়েছে: <strong className="text-foreground">{completedBucketCount}</strong> / {bucketItems.length} টি
+                  Completed: <strong className="text-foreground font-mono">{completedBucketCount}</strong> / <span className="font-mono">{bucketItems.length}</span>
                 </p>
               </div>
 
               <div className="text-right">
-                <span className="text-3xl font-black text-[#8B1538] dark:text-amber-400 font-display">
+                <span className="text-3xl font-black text-[#8B1538] dark:text-amber-400 font-mono">
                   {Math.round((completedBucketCount / Math.max(1, bucketItems.length)) * 100)}%
                 </span>
               </div>
@@ -1393,13 +1393,13 @@ export default function MemoriesHub() {
 
             <form onSubmit={handleAddCustomBucket} className="flex gap-2 bg-white dark:bg-stone-800 p-2 rounded-xl border border-stone-200 dark:border-stone-700">
               <Input
-                placeholder="নতুন বাকেট স্মৃতি যোগ করতে লিখুন..."
+                placeholder="Add a new bucket list memory..."
                 value={newBucketText}
                 onChange={(e) => setNewBucketText(e.target.value)}
                 className="h-9 text-xs border-0 focus-visible:ring-0 shadow-none"
               />
               <Button type="submit" size="sm" className="h-8 font-bold text-xs rounded-lg bg-[#8B1538] text-white">
-                যোগ করুন
+                Add
               </Button>
             </form>
 
@@ -1432,7 +1432,7 @@ export default function MemoriesHub() {
                       </div>
                     </div>
                     <span className="text-[10px] font-mono font-bold text-stone-500 shrink-0">
-                      {item.doneCount} জন
+                      {item.doneCount}
                     </span>
                   </div>
                 );
@@ -1452,9 +1452,9 @@ export default function MemoriesHub() {
               <div>
                 <h3 className="text-base font-bold font-display flex items-center gap-2">
                   <Award className="w-5 h-5 text-amber-500" />
-                  <span>ব্যাচ ইয়ারবুক ও হল অব ফেম</span>
+                  <span>Batch Yearbook &amp; Hall of Fame</span>
                 </h3>
-                <p className="text-xs text-muted-foreground">বন্ধুদের মজার সব খেতাবে ভোট দিন</p>
+                <p className="text-xs text-muted-foreground">Vote for your friends in fun campus titles</p>
               </div>
 
               <Button
@@ -1465,7 +1465,7 @@ export default function MemoriesHub() {
                 }}
                 className="text-xs font-bold rounded-xl bg-[#8B1538] text-white"
               >
-                + বন্ধু নমিনেট
+                + Nominate Friend
               </Button>
             </div>
 
@@ -1518,15 +1518,15 @@ export default function MemoriesHub() {
           <div className="w-full max-w-md bg-card border border-border p-6 rounded-3xl shadow-2xl">
             <h3 className="text-base font-bold font-display mb-1 flex items-center gap-2">
               <Trophy className="w-5 h-5 text-amber-500" />
-              <span>ইয়ারবুকে বন্ধু নমিনেট করুন</span>
+              <span>Nominate a Friend to the Yearbook</span>
             </h3>
             <p className="text-xs text-muted-foreground mb-4">
-              আপনার বন্ধুর নাম এবং বিভাগ লিখে নমিনেশন তালিকাভুক্ত করুন
+              Enter your friend&apos;s name and department to add them to the ballot
             </p>
 
             <form onSubmit={handleNominateSubmit} className="space-y-3">
               <div>
-                <label className="text-xs font-bold block mb-1">খেতাব ক্যাটাগরি</label>
+                <label className="text-xs font-bold block mb-1">Title Category</label>
                 <select
                   value={selectedCatId}
                   onChange={(e) => setSelectedCatId(e.target.value)}
@@ -1541,21 +1541,21 @@ export default function MemoriesHub() {
               </div>
 
               <div>
-                <label className="text-xs font-bold block mb-1">বন্ধুর পুরো নাম বা ডাকনাম *</label>
+                <label className="text-xs font-bold block mb-1">Friend&apos;s Full Name or Nickname *</label>
                 <Input
                   value={nomineeName}
                   onChange={(e) => setNomineeName(e.target.value)}
-                  placeholder="যেমন: সাকিব হাসান"
+                  placeholder="e.g. Sakib Hasan"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold block mb-1">বিভাগ (Department)</label>
+                <label className="text-xs font-bold block mb-1">Department</label>
                 <Input
                   value={nomineeDept}
                   onChange={(e) => setNomineeDept(e.target.value)}
-                  placeholder="যেমন: কম্পিউটার সায়েন্স অ্যান্ড ইঞ্জিনিয়ারিং"
+                  placeholder="e.g. Computer Science & Engineering"
                 />
               </div>
 
@@ -1565,10 +1565,10 @@ export default function MemoriesHub() {
                   variant="outline"
                   onClick={() => setNominateModalOpen(false)}
                 >
-                  বাতিল
+                  Cancel
                 </Button>
                 <Button type="submit" className="bg-[#8B1538] text-white font-bold hover:bg-[#68001a]">
-                  নমিনেট করুন
+                  Nominate
                 </Button>
               </div>
             </form>

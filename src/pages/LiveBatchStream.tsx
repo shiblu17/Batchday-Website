@@ -133,18 +133,18 @@ export default function LiveBatchStream() {
   };
 
   const handleDeleteReel = async (id: string) => {
-    if (!window.confirm("আপনি কি নিশ্চিতভাবে এই রিলসটি মুছে ফেলতে চান? এটি স্থায়ীভাবে মুছে যাবে।")) return;
+    if (!window.confirm("Are you sure you want to delete this reel? This action is permanent.")) return;
     try {
       const { error } = await supabase.from("gallery_photos").delete().eq("id", id);
       if (error) throw error;
       toast({
-        title: "রিলস ডিলিট হয়েছে",
-        description: "রিলসটি সফলভাবে মুছে ফেলা হয়েছে।",
+        title: "Reel deleted",
+        description: "The reel has been removed successfully.",
       });
       setReels((prev) => prev.filter((r) => r.id !== id));
     } catch (err: any) {
       toast({
-        title: "মুছে ফেলা ব্যর্থ হয়েছে",
+        title: "Delete failed",
         description: err.message,
         variant: "destructive",
       });
@@ -181,8 +181,8 @@ export default function LiveBatchStream() {
         });
 
         const parsed: ReelItem[] = videoRows.map((row: any) => {
-          let uploaderName = "ব্যাচমেট";
-          let department = "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়";
+          let uploaderName = "Batchmate";
+          let department = "Jahangirnagar University";
           let caption = "";
 
           let fileId: string | undefined;
@@ -271,7 +271,7 @@ export default function LiveBatchStream() {
       if (!isBackground) {
         console.error("Error fetching reels:", err);
         toast({
-          title: "রিলস লোড হতে পারেনি",
+          title: "Failed to load reels",
           description: err.message,
           variant: "destructive",
         });
@@ -367,22 +367,22 @@ export default function LiveBatchStream() {
       <div className="hidden xl:flex fixed right-10 bottom-24 flex-col gap-2.5 z-30 text-xs text-zinc-400 bg-zinc-950/70 backdrop-blur-xl p-4 rounded-3xl border border-white/10 shadow-2xl">
         <span className="text-[11px] font-bold text-white mb-1 flex items-center gap-1.5">
           <Smartphone className="w-3.5 h-3.5 text-amber-400" />
-          কিবোর্ড শর্টকাট
+          Keyboard Shortcuts
         </span>
         <div className="flex items-center justify-between gap-4 text-[11px]">
-          <span>পরবর্তী রিলস</span>
+          <span>Next Reel</span>
           <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-white text-[10px]">
             ↓ / J
           </kbd>
         </div>
         <div className="flex items-center justify-between gap-4 text-[11px]">
-          <span>পূর্ববর্তী রিলস</span>
+          <span>Previous Reel</span>
           <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-white text-[10px]">
             ↑ / K
           </kbd>
         </div>
         <div className="flex items-center justify-between gap-4 text-[11px]">
-          <span>মিউট / আনমিউট</span>
+          <span>Mute / Unmute</span>
           <kbd className="px-1.5 py-0.5 rounded bg-white/10 font-mono text-white text-[10px]">
             M
           </kbd>
@@ -403,7 +403,7 @@ export default function LiveBatchStream() {
             to="/"
             onClick={handleBackToHome}
             className="w-10 h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-xl border border-white/20 text-white flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.5)] active:scale-90 transition-transform pointer-events-auto"
-            title="হোমে ফিরে যান"
+            title="Back to Home"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -414,10 +414,10 @@ export default function LiveBatchStream() {
               <button
                 onClick={() => setViewMode("reels")}
                 className="h-9 px-3.5 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-xl border border-white/20 text-white flex items-center gap-1.5 text-xs font-semibold shadow-lg active:scale-95 transition-all"
-                title="রিলস ভিউতে ফিরে যান"
+                title="Back to Reels view"
               >
                 <Smartphone className="w-3.5 h-3.5 text-amber-400" />
-                <span>রিলস</span>
+                <span>Reels</span>
               </button>
               <Button
                 size="sm"
@@ -425,7 +425,7 @@ export default function LiveBatchStream() {
                 className="bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white font-semibold text-xs px-3.5 rounded-full shadow-[0_0_15px_rgba(244,63,94,0.35)] border border-white/20 h-9 gap-1.5 active:scale-95 transition-all"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-200" />
-                <span>রিলস ড্রপ</span>
+                <span>Drop Reel</span>
               </Button>
             </div>
           )}
@@ -439,7 +439,7 @@ export default function LiveBatchStream() {
               <Film className="w-6 h-6 text-amber-400 absolute inset-0 m-auto" />
             </div>
             <p className="text-xs text-zinc-400 font-mono">
-              রিলস প্রস্তুত হচ্ছে...
+              Loading reels...
             </p>
           </div>
         ) : reels.length === 0 ? (
@@ -448,18 +448,17 @@ export default function LiveBatchStream() {
               <Film className="w-8 h-8" />
             </div>
             <h2 className="text-base font-bold text-white mb-1">
-              এখনো কোনো রিলস ড্রপ হয়নি
+              No reels dropped yet
             </h2>
             <p className="text-xs text-zinc-400 max-w-xs mb-6">
-              ক্যাম্পাসের আড্ডা, মুহূর্ত ও আনন্দ সবার সাথে শেয়ার করতে প্রথম রিলসটি
-              তুমিই ড্রপ করো!
+              Be the first to share campus hangouts, moments, and joy with the whole batch!
             </p>
             <Button
               onClick={() => setUploadOpen(true)}
               className="bg-gradient-to-r from-amber-500 to-rose-600 text-white rounded-full text-xs font-semibold px-5 h-9 shadow-lg shadow-amber-600/20"
             >
               <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-              রিলস ড্রপ করো
+              Drop a Reel
             </Button>
           </div>
         ) : viewMode === "grid" ? (
@@ -492,7 +491,7 @@ export default function LiveBatchStream() {
                           handleDeleteReel(reel.id);
                         }}
                         className="p-1 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white backdrop-blur-md shadow-md active:scale-90 transition-transform"
-                        title="রিলস ডিলিট"
+                        title="Delete reel"
                       >
                         <Trash2 className="w-3 h-3" />
                       </button>
@@ -535,17 +534,17 @@ export default function LiveBatchStream() {
                     <Film className="w-10 h-10 text-amber-400" />
                   </div>
                   <h3 className="text-2xl font-black text-white tracking-wide mb-2">
-                    রিলস ফিড প্রস্তুত! ✨
+                    Reels feed is ready! ✨
                   </h3>
                   <p className="text-sm text-zinc-400 max-w-xs mb-8 leading-relaxed">
-                    আগের পরীক্ষামূলক রিলসগুলো পরিষ্কার করা হয়েছে। হাই-স্পিড ১৫০ GB ক্লাউডিনারি সিডিএন-এ প্রথম রিলসটি তুমিই ড্রপ করো!
+                    Previous test reels have been cleared. Be the first to drop a reel on our high-speed 150 GB Cloudinary CDN!
                   </p>
                   <Button
                     onClick={() => setUploadOpen(true)}
                     className="h-12 px-7 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white font-bold text-base shadow-xl shadow-amber-500/25 hover:scale-105 active:scale-95 transition-all"
                   >
                     <Sparkles className="w-5 h-5 mr-2" />
-                    প্রথম রিলস ড্রপ করো
+                    Drop the First Reel
                   </Button>
                 </div>
               ) : (
@@ -598,14 +597,14 @@ export default function LiveBatchStream() {
           <button
             onClick={() => navigateReel("up")}
             className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 backdrop-blur-xl shadow-lg transition-transform active:scale-90"
-            title="পূর্ববর্তী রিলস"
+            title="Previous Reel"
           >
             <ChevronUp className="w-4 h-4" />
           </button>
           <button
             onClick={() => navigateReel("down")}
             className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 backdrop-blur-xl shadow-lg transition-transform active:scale-90"
-            title="পরবর্তী রিলস"
+            title="Next Reel"
           >
             <ChevronDown className="w-4 h-4" />
           </button>
@@ -1092,14 +1091,14 @@ function ReelPlayerCard({
     if (navigator.share) {
       navigator.share({
         title: `JU 52 Reels: @${reel.uploaderName}`,
-        text: reel.caption || "জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ব্যাচ-ডে রিলস",
+        text: reel.caption || "Jahangirnagar University Batch Day Reels",
         url: shareUrl,
       });
     } else {
       navigator.clipboard.writeText(shareUrl);
       toast({
-        title: "রিলস লিংক কপি হয়েছে! 🔗",
-        description: "বন্ধুদের সাথে মেসেঞ্জার বা হোয়াটসঅ্যাপে শেয়ার করো।",
+        title: "Reel link copied! 🔗",
+        description: "Share it with friends on Messenger or WhatsApp.",
       });
     }
   };
@@ -1220,7 +1219,7 @@ function ReelPlayerCard({
           className="absolute top-16 left-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 backdrop-blur-xl text-white text-xs font-semibold shadow-lg shadow-amber-950/60 animate-pulse transition-all cursor-pointer active:scale-95 border border-white/25"
         >
           <VolumeX className="w-4 h-4 text-white" />
-          <span>শব্দ শুনতে ট্যাপ করুন 🔊</span>
+          <span>Tap for Sound 🔊</span>
         </button>
       )}
 
@@ -1228,7 +1227,7 @@ function ReelPlayerCard({
       {hasError && (
         <div className="absolute inset-0 bg-black/85 z-20 flex flex-col items-center justify-center gap-3 p-4 text-center">
           <Film className="w-10 h-10 text-rose-500/80" />
-          <p className="text-xs text-zinc-300">ভিডিওটি লোড করা সম্ভব হয়নি।</p>
+          <p className="text-xs text-zinc-300">Could not load this video.</p>
           {reel.fileId && (
             <Button
               size="sm"
@@ -1239,7 +1238,7 @@ function ReelPlayerCard({
               className="bg-rose-600 hover:bg-rose-500 text-white text-xs rounded-full px-4"
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
-              আবার চেষ্টা করো
+              Try Again
             </Button>
           )}
         </div>
@@ -1292,14 +1291,14 @@ function ReelPlayerCard({
           onPointerUp={handleDropTrigger}
           onTouchEnd={handleDropTrigger}
           className="flex flex-col items-center gap-0.5 group transition-transform active:scale-110 cursor-pointer select-none touch-manipulation"
-          title="রিলস ড্রপ করুন"
+          title="Drop a Reel"
         >
           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-pink-500 p-[1.5px] shadow-[0_0_15px_rgba(244,63,94,0.45)] group-hover:shadow-[0_0_22px_rgba(244,63,94,0.65)] transition-all">
             <div className="w-full h-full rounded-full bg-black/80 flex items-center justify-center text-white">
               <Sparkles className="w-4 h-4 text-amber-300 group-hover:scale-110 transition-transform" />
             </div>
           </div>
-          <span className="text-[9px] font-bold text-amber-300 drop-shadow">ড্রপ</span>
+          <span className="text-[9px] font-bold text-amber-300 drop-shadow">Drop</span>
         </button>
 
         {/* 2. Grid Explorer Switcher */}
@@ -1311,12 +1310,12 @@ function ReelPlayerCard({
           }}
           onPointerDown={(e) => e.stopPropagation()}
           className="flex flex-col items-center gap-0.5 group transition-transform active:scale-110 cursor-pointer select-none touch-manipulation"
-          title="সব রিলস গ্রিড ভিউতে দেখুন"
+          title="View all reels in grid"
         >
           <div className="w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 border border-white/20 flex items-center justify-center text-white shadow-lg transition-all group-hover:scale-105">
             <LayoutGrid className="w-4 h-4 text-zinc-200" />
           </div>
-          <span className="text-[9px] font-medium text-zinc-300">গ্রিড</span>
+          <span className="text-[9px] font-medium text-zinc-300">Grid</span>
         </button>
 
         {/* 3. Game-Style Fullscreen Toggle (Hides mobile browser top bar) */}
@@ -1328,7 +1327,7 @@ function ReelPlayerCard({
           }}
           onPointerDown={(e) => e.stopPropagation()}
           className="flex flex-col items-center gap-0.5 group transition-transform active:scale-110 cursor-pointer select-none touch-manipulation"
-          title={isFullscreen ? "ফুলস্ক্রিন বন্ধ" : "গেমের মত ফুলস্ক্রিন করুন"}
+          title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
         >
           <div
             className={`w-9 h-9 rounded-full border flex items-center justify-center shadow-lg transition-all group-hover:scale-105 ${
@@ -1344,7 +1343,7 @@ function ReelPlayerCard({
             )}
           </div>
           <span className="text-[9px] font-medium text-zinc-300">
-            {isFullscreen ? "ছোট" : "ফুল"}
+            {isFullscreen ? "Exit" : "Full"}
           </span>
         </button>
 
@@ -1376,12 +1375,12 @@ function ReelPlayerCard({
           }}
           onPointerDown={(e) => e.stopPropagation()}
           className="flex flex-col items-center gap-0.5 group transition-transform active:scale-110 cursor-pointer select-none touch-manipulation"
-          title="শেয়ার"
+          title="Share"
         >
           <div className="w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 border border-white/20 flex items-center justify-center text-white shadow-lg transition-all">
             <Share2 className="w-4 h-4 text-zinc-200" />
           </div>
-          <span className="text-[9px] font-medium text-zinc-300">শেয়ার</span>
+          <span className="text-[9px] font-medium text-zinc-300">Share</span>
         </button>
 
         {/* 6. Sound Toggle Button */}
@@ -1393,7 +1392,7 @@ function ReelPlayerCard({
           }}
           onPointerDown={(e) => e.stopPropagation()}
           className="flex flex-col items-center gap-0.5 group transition-transform active:scale-110 cursor-pointer select-none touch-manipulation"
-          title={isMuted ? "সাউন্ড চালু করুন" : "মিউট করুন"}
+          title={isMuted ? "Turn sound on" : "Mute"}
         >
           <div className="w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 border border-white/20 flex items-center justify-center text-white shadow-lg transition-all">
             {isMuted ? (
@@ -1414,12 +1413,12 @@ function ReelPlayerCard({
             onClick={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
             className="flex flex-col items-center gap-0.5 group transition-transform active:scale-110 cursor-pointer select-none touch-manipulation"
-            title="রিলস এডমিন কন্ট্রোল"
+            title="Reels Admin Controls"
           >
             <div className="w-8 h-8 rounded-full bg-amber-500/30 hover:bg-amber-500/40 border border-amber-500/50 flex items-center justify-center text-amber-300 shadow-md transition-all">
               <Shield className="w-3.5 h-3.5" />
             </div>
-            <span className="text-[8px] text-amber-300 font-medium">এডমিন</span>
+            <span className="text-[8px] text-amber-300 font-medium">Admin</span>
           </Link>
         )}
 
@@ -1433,12 +1432,12 @@ function ReelPlayerCard({
             }}
             onPointerDown={(e) => e.stopPropagation()}
             className="flex flex-col items-center gap-0.5 group transition-transform active:scale-110 cursor-pointer select-none touch-manipulation"
-            title="রিলস ডিলিট করুন (এডমিন)"
+            title="Delete reel (Admin)"
           >
             <div className="w-8 h-8 rounded-full bg-rose-500/30 hover:bg-rose-500/40 border border-rose-500/50 flex items-center justify-center text-rose-400 shadow-lg transition-all group-hover:scale-105">
               <Trash2 className="w-3.5 h-3.5" />
             </div>
-            <span className="text-[8px] text-rose-400 font-medium">মুছুন</span>
+            <span className="text-[8px] text-rose-400 font-medium">Delete</span>
           </button>
         )}
       </div>
@@ -1505,7 +1504,7 @@ function ReelPlayerCard({
               <span className="truncate">
                 {reel.audioTitle
                   ? `${reel.audioTitle} • ${reel.audioArtist}`
-                  : `অরিজিনাল ভিডিও সাউন্ড • @${reel.uploaderName}`}
+                  : `Original Video Audio • @${reel.uploaderName}`}
               </span>
             </div>
           </div>

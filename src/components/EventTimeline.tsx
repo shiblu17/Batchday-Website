@@ -78,7 +78,7 @@ export default function EventTimeline() {
         <div className="text-center mb-10 md:mb-14 relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
             <Clock className="w-3.5 h-3.5" />
-            {isLocked ? "ইভেন্টের সময়সূচি • অতি শীঘ্রই আসছে" : "ইভেন্টের পূর্ণাঙ্গ সময়সূচি"}
+            {isLocked ? "Event Schedule • Coming Soon" : "Full Event Schedule"}
           </div>
           <motion.h2 
             initial={{ opacity: 0, y: -20 }}
@@ -86,7 +86,7 @@ export default function EventTimeline() {
             viewport={{ once: true }}
             className="font-display text-3xl md:text-5xl font-extrabold text-foreground mb-4"
           >
-            ইভেন্ট <span className="text-primary">টাইমলাইন</span>
+            Event <span className="text-primary">Timeline</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -96,8 +96,8 @@ export default function EventTimeline() {
             className="text-muted-foreground text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
           >
             {isLocked
-              ? "৫২তম ব্যাচ ডের সকল জমকালো আয়োজন, কনসার্ট ও সাংস্কৃতিক উৎসবের আকর্ষণীয় সময়সূচি প্রস্তুত করা হচ্ছে।"
-              : "কখন, কোথায়, কী হবে বিস্তারিত জেনে নাও! সবার আগে সঠিক জায়গায় উপস্থিত থেকে ব্যাচ ডের প্রতিটি মুহূর্ত উপভোগ করো।"}
+              ? "An exciting schedule covering all celebrations, concerts, and cultural programs for the 52nd Batch Day is being finalized."
+              : "Find out what's happening, when, and where! Be there first and enjoy every moment of Batch Day."}
           </motion.p>
         </div>
 
@@ -133,16 +133,16 @@ export default function EventTimeline() {
               </h3>
               
               <p className="font-display font-bold text-lg sm:text-xl text-foreground mb-3">
-                ইভেন্টের চূড়ান্ত সময়সূচি খুব শীঘ্রই আসছে!
+                The final event schedule is coming very soon!
               </p>
               
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-md mx-auto mb-6">
-                জাহাঙ্গীরনগর বিশ্ববিদ্যালয় ৫২তম ব্যাচ ডের প্রতিটি জমকালো আয়োজন ও উৎসবের পূর্ণাঙ্গ শিডিউল প্রস্তুত হচ্ছে। চূড়ান্ত পর্বগুলো খুব শীঘ্রই এখানে উন্মুক্ত করা হবে।
+                We are putting together the complete schedule for every grand segment and celebration of the Jahangirnagar University 52nd Batch Day. The finalized lineup will be revealed right here soon.
               </p>
 
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-700 dark:text-amber-300 shadow-xs">
                 <Sparkles className="w-4 h-4 text-amber-500 animate-spin [animation-duration:4s]" />
-                <span>আমাদের সাথেই থাকুন • চোখ রাখুন এই পেজে</span>
+                <span>Stay tuned • Keep an eye on this page</span>
               </div>
             </motion.div>
 
@@ -151,7 +151,7 @@ export default function EventTimeline() {
               <div className="pt-6 border-t border-dashed border-amber-500/30">
                 <div className="max-w-2xl mx-auto mb-8 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 text-center font-bold flex items-center justify-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-amber-500 shrink-0" />
-                  <span>অ্যাডমিন প্রিভিউ: টাইমলাইন বর্তমানে লকড রয়েছে (ভিজিটররা শুধু উপরের Coming Soon দেখবে)। নিচে আপনার সাজানো ইভেন্টগুলোর প্রিভিউ:</span>
+                  <span>Admin Preview: The timeline is currently locked (visitors only see the Coming Soon card above). Below is a preview of your scheduled events:</span>
                 </div>
                 
                 {/* Admin Live Timeline Preview */}
@@ -203,8 +203,8 @@ export default function EventTimeline() {
         ) : events.length === 0 ? (
           <div className="text-center py-12 bg-card rounded-2xl border-2 border-dashed border-border flex flex-col items-center">
             <AlertCircle className="h-12 w-12 text-muted-foreground mb-3" />
-            <h3 className="text-lg font-bold text-foreground">কোনো ইভেন্ট সিডিউল পাওয়া যায়নি!</h3>
-            <p className="text-muted-foreground text-sm">অ্যাডমিন প্যানেল থেকে টাইমলাইন আপডেট করা হলে এখানে দেখা যাবে।</p>
+            <h3 className="text-lg font-bold text-foreground">No event schedule found!</h3>
+            <p className="text-muted-foreground text-sm">Once the timeline is updated from the admin panel, events will appear here.</p>
           </div>
         ) : (
           /* UNLOCKED STATE: FULL TIMELINE VIEW */

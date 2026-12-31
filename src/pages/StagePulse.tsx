@@ -11,11 +11,11 @@ interface FlyingParticle {
 }
 
 const REACTIONS = [
-  { type: "heart", emoji: "❤️", label: "লাভ", color: "from-rose-500 to-pink-600" },
-  { type: "fire", emoji: "🔥", label: "আগুন", color: "from-amber-500 to-orange-600" },
-  { type: "clap", emoji: "👏", label: "তালি", color: "from-emerald-500 to-teal-600" },
-  { type: "rock", emoji: "🎸", label: "রক অন", color: "from-purple-500 to-indigo-600" },
-  { type: "energy", emoji: "⚡", label: "হাইপ", color: "from-yellow-400 to-amber-500" },
+  { type: "heart", emoji: "❤️", label: "Love", color: "from-rose-500 to-pink-600" },
+  { type: "fire", emoji: "🔥", label: "Fire", color: "from-amber-500 to-orange-600" },
+  { type: "clap", emoji: "👏", label: "Clap", color: "from-emerald-500 to-teal-600" },
+  { type: "rock", emoji: "🎸", label: "Rock On", color: "from-purple-500 to-indigo-600" },
+  { type: "energy", emoji: "⚡", label: "Hype", color: "from-yellow-400 to-amber-500" },
 ];
 
 export default function StagePulse() {
@@ -195,7 +195,7 @@ export default function StagePulse() {
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
             <span className="text-xs font-bold uppercase tracking-wider text-primary">
-              মুক্তমঞ্চ লাইভ পালস
+              Mukto Mancha Live Pulse
             </span>
           </div>
 
@@ -206,7 +206,7 @@ export default function StagePulse() {
             className="gap-2 text-xs"
           >
             {isProjectorMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-            {isProjectorMode ? "নরমাল মোড" : "প্রজেক্টর মোড (Fullscreen)"}
+            {isProjectorMode ? "Normal Mode" : "Projector Mode (Fullscreen)"}
           </Button>
         </div>
 
@@ -229,10 +229,10 @@ export default function StagePulse() {
 
           <div className="space-y-1">
             <div className="text-3xl sm:text-5xl font-black font-mono tracking-tight text-primary">
-              {totalCheers.toLocaleString("bn-BD")}
+              {totalCheers.toLocaleString("en-US")}
             </div>
             <p className="text-xs text-muted-foreground uppercase tracking-widest">
-              সর্বমোট লাইভ চিয়ার ও রিঅ্যাকশন
+              Total Live Cheers & Reactions
             </p>
           </div>
 
@@ -240,7 +240,7 @@ export default function StagePulse() {
           {userCombo > 2 && (
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 text-white font-black text-sm shadow-lg animate-bounce">
               <Zap className="w-4 h-4 fill-white" />
-              <span>{userCombo}X হাইপ কম্বো! 🔥</span>
+              <span>{userCombo}X Hype Combo! 🔥</span>
             </div>
           )}
         </div>
@@ -254,7 +254,7 @@ export default function StagePulse() {
             >
               <span className="text-xl sm:text-3xl">{r.emoji}</span>
               <span className="text-xs sm:text-base font-bold font-mono text-foreground mt-1">
-                {counts[r.type]?.toLocaleString("bn-BD") || 0}
+                {counts[r.type]?.toLocaleString("en-US") || 0}
               </span>
               <span className="text-[10px] text-muted-foreground hidden sm:inline">
                 {r.label}
@@ -266,7 +266,7 @@ export default function StagePulse() {
         {/* Audience Mobile Tapping Pad */}
         <div className="space-y-3 pt-4">
           <div className="text-center text-xs font-semibold text-muted-foreground">
-            আপনার ফোন থেকে ট্যাপ করে মঞ্চে শক্তি পাঠান! 👇
+            Tap on your phone to send energy to the stage! 👇
           </div>
 
           <div className="grid grid-cols-5 gap-2 sm:gap-4">

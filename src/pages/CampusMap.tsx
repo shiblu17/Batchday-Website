@@ -29,75 +29,75 @@ interface SpotMemory {
 const SPOTS: CampusSpot[] = [
   {
     id: "shahid-minar",
-    name: "কেন্দ্রীয় শহীদ মিনার",
+    name: "Central Shaheed Minar",
     category: "culture",
     coords: { x: 45, y: 35 },
     emoji: "🏛️",
-    lore: "দেশের অন্যতম দৃষ্টিনন্দন ও সুউচ্চ শহীদ মিনার। ভোরবেলা বা গোধূলির আলোয় ক্যাম্পাসের সবচেয়ে শান্ত জায়গা।",
-    funFact: "একুশে ফেব্রুয়ারি ও বিশেষ রাতে এখানে হাজারো মোমের আলো এক অপার্থিব রূপ সৃষ্টি করে।",
+    lore: "One of the most striking and tallest Shaheed Minars in the country. The quietest spot on campus at dawn or dusk.",
+    funFact: "On Ekushey February and special nights, thousands of candles turn it into an unforgettable sight.",
   },
   {
     id: "muktamancha",
-    name: "মুক্তমঞ্চ",
+    name: "Muktamancha",
     category: "culture",
     coords: { x: 52, y: 45 },
     emoji: "🎭",
-    lore: "সাংস্কৃতিক রাজধানী জাহাঙ্গীরনগরের প্রাণকেন্দ্র। নাটক, কনসার্ট আর বন্ধুদের গোল হয়ে গান গাওয়ার স্বর্গরাজ্য।",
-    funFact: "সেলিম আল দীনের অমর নাটকের বহু ঐতিহাসিক মুহূর্তের সাক্ষী এই উন্মুক্ত মঞ্চ।",
+    lore: "The cultural heart of Jahangirnagar. A paradise for plays, concerts, and friends singing in a circle under the open sky.",
+    funFact: "This open-air stage has witnessed countless historic moments of Selim Al Deen's timeless plays.",
   },
   {
     id: "bottola",
-    name: "বটতলা",
+    name: "Bottola",
     category: "food",
     coords: { x: 40, y: 58 },
     emoji: "🍲",
-    lore: "ক্যাম্পাসের অবিচ্ছেদ্য অংশ। ৫০ রকমের স্পেশাল ভর্তা, ভাত আর বন্ধুদের চিরচেনা হাসিমুখের আড্ডা।",
-    funFact: "ক্যাম্পাস জীবনের অর্ধেক গল্পই বটতলার টেবিল আর চায়ের কাপে লেখা হয়েছে।",
+    lore: "An inseparable part of campus life. Fifty varieties of special vorta, steaming rice, and endless laughter with friends.",
+    funFact: "Half of campus life's stories were written over Bottola tables and cups of tea.",
   },
   {
     id: "tarzan-point",
-    name: "টারজান পয়েন্ট",
+    name: "Tarzan Point",
     category: "nature",
     coords: { x: 30, y: 40 },
     emoji: "🌿",
-    lore: "গাছের ডালপালা আর সবুজ অরণ্যে ঘেরা একটি রোমাঞ্চকর আড্ডা জোন।",
-    funFact: "এখানে আড্ডা না দিলে জাহাঙ্গীরনগরের ছাত্রত্বই পূর্ণতা পায় না!",
+    lore: "An adventurous hangout spot tucked beneath overhanging branches and lush greenery.",
+    funFact: "Student life at Jahangirnagar isn't complete without at least one hangout here!",
   },
   {
     id: "transport",
-    name: "ট্রান্সপোর্ট চত্বর",
+    name: "Transport Chattar",
     category: "adda",
     coords: { x: 55, y: 65 },
     emoji: "🚌",
-    lore: "লাল বাসের মিলনমেলা। ঢাকা যাওয়া-আসার অনুভূতি, রাত ৯টার আড্ডা আর কেটলির গরম চা।",
-    funFact: "ক্যাম্পাসের বহু প্রেম আর বন্ধুত্বের প্রথম সূচনা হয়েছে এই ট্রান্সপোর্টের বাসস্ট্যান্ডেই।",
+    lore: "The gathering hub of the iconic red buses — Dhaka commutes, 9 PM hangouts, and hot kettle tea.",
+    funFact: "Countless friendships and love stories first began right at this bus stop.",
   },
   {
     id: "lotus-lake",
-    name: "লাল পদ্ম লেক ও অতিথি পাখি",
+    name: "Red Lotus Lake & Migratory Birds",
     category: "nature",
     coords: { x: 62, y: 30 },
     emoji: "🪷",
-    lore: "শীতকালে হাজার হাজার অতিথি পাখির কলতান আর ফোটা পদ্মের স্নিগ্ধতা।",
-    funFact: "শীতের সকালে লেকের পাড়ে কুয়াশা ভেদ করে সূর্য ওঠার দৃশ্য জাহাঙ্গীরনগরের পরম উপহার।",
+    lore: "Thousands of migratory birds in winter and the serenity of blooming red lotuses.",
+    funFact: "Watching the winter sunrise pierce the mist over the lake is Jahangirnagar's greatest gift.",
   },
   {
     id: "zahir-raihan",
-    name: "জহির রায়হান অডিটোরিয়াম ও ক্যাফেটেরিয়া",
+    name: "Zahir Raihan Auditorium & Cafeteria",
     category: "culture",
     coords: { x: 48, y: 50 },
     emoji: "🎬",
-    lore: "ফিল্ম ফেস্টিভ্যাল, কনভোকেশন রিহার্সাল আর কেন্দ্রীয় ক্যাফেটেরিয়ার গরম সিঙ্গাড়া।",
-    funFact: "ক্লাস ফাঁকি দিয়ে ক্যাফেটেরিয়ার লম্বা বারান্দায় আড্ডা দেওয়া ছিল নিত্যদিনের রুটিন।",
+    lore: "Film festivals, convocation rehearsals, and crispy hot singaras from the Central Cafeteria.",
+    funFact: "Skipping class to hang out on the long cafeteria veranda was a daily ritual.",
   },
   {
     id: "prantik",
-    name: "প্রান্তিক গেট",
+    name: "Prantik Gate",
     category: "adda",
     coords: { x: 22, y: 70 },
     emoji: "🚪",
-    lore: "ক্যাম্পাস থেকে বাইরে বের হওয়া কিংবা দূর থেকে প্রিয় ক্যাম্পাসে ফিরে আসার চিরচেনা প্রবেশদ্বার।",
-    funFact: "মধ্যরাতের নাশতা আর খিচুড়ির লোভনীয় গন্তব্য।",
+    lore: "The familiar gateway for heading out into the city or coming back home to campus from afar.",
+    funFact: "The irresistible late-night destination for snacks and khichuri.",
   },
 ];
 
@@ -186,17 +186,17 @@ export default function CampusMap() {
             {
               id: "seed-1",
               spotId: "bottola",
-              authorName: "রাকিব ও বন্ধুরা",
-              dept: "অর্থনীতি",
-              text: "বৃষ্টির দিনে ক্লাস শেষে বটতলায় ডিমভর্তা আর গরম খিচুড়ির সেই স্বাদ কোনোদিন ভুলব না!",
+              authorName: "Rakib & Friends",
+              dept: "Economics",
+              text: "I'll never forget the taste of egg vorta and hot khichuri at Bottola after a rainy-day class!",
               created_at: new Date().toISOString(),
             },
             {
               id: "seed-2",
               spotId: "muktamancha",
-              authorName: "তানভীর",
-              dept: "সিএসই",
-              text: "কনসার্টের রাতে সবার সাথে হাত তুলে একসঙ্গে গান গাওয়ার সেই উন্মাদনা আজও হৃদয়ে বাজে।",
+              authorName: "Tanvir",
+              dept: "CSE",
+              text: "The rush of raising our hands and singing together on concert night still echoes in my heart.",
               created_at: new Date().toISOString(),
             },
           ].filter((m) => m.spotId === spotId)
@@ -210,7 +210,7 @@ export default function CampusMap() {
   const handleAddMemory = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!authorName.trim() || !memoryText.trim()) {
-      toast({ title: "নাম এবং স্মৃতি লিখুন", variant: "destructive" });
+      toast({ title: "Please enter your name and memory", variant: "destructive" });
       return;
     }
 
@@ -231,8 +231,8 @@ export default function CampusMap() {
     setMemoryText("");
 
     toast({
-      title: "স্মৃতি পিন করা হয়েছে! 📍",
-      description: `${selectedSpot.name}-এ আপনার স্মৃতি সফলভাবে যুক্ত হলো।`,
+      title: "Memory pinned! 📍",
+      description: `Your memory has been pinned to ${selectedSpot.name}.`,
     });
 
     // 2. Backup to localStorage
@@ -269,24 +269,24 @@ export default function CampusMap() {
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-semibold">
             <Compass className="w-4 h-4" />
-            ৭০০ একরের ইন্টারঅ্যাক্টিভ মেমোরি ম্যাপ
+            Interactive 700-Acre Memory Map
           </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-foreground">
-            ক্যাম্পাস মেমোরি ম্যাপ
+            Campus Memory Map
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-            ক্যাম্পাসের প্রিয় জায়গাগুলোতে ঘুরে আসুন এবং আপনার ব্যাচের সোনালী স্মৃতিগুলো সেই স্পটে পিন করে রেখে যান।
+          <p className="font-body text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
+            Explore your favorite spots across campus and pin your golden batch memories right where they happened.
           </p>
         </div>
 
         {/* Category Filters */}
         <div className="flex flex-wrap items-center justify-center gap-2">
           {[
-            { id: "all", label: "সব স্পট", icon: Compass },
-            { id: "culture", label: "ঐতিহ্য ও সংস্কৃতি", icon: Music },
-            { id: "food", label: "খাবারের আড্ডা", icon: Coffee },
-            { id: "nature", label: "লেক ও প্রকৃতি", icon: Trees },
-            { id: "adda", label: "আড্ডা জোন", icon: MessageSquare },
+            { id: "all", label: "All Spots", icon: Compass },
+            { id: "culture", label: "Culture & Heritage", icon: Music },
+            { id: "food", label: "Food Hangouts", icon: Coffee },
+            { id: "nature", label: "Lakes & Nature", icon: Trees },
+            { id: "adda", label: "Hangout Zones", icon: MessageSquare },
           ].map((cat) => {
             const Icon = cat.icon;
             return (
@@ -320,7 +320,7 @@ export default function CampusMap() {
                 </div>
 
                 <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-background/80 backdrop-blur-md text-[11px] font-bold text-foreground border border-border">
-                  🗺️ ৭০০ একর ক্যাম্পাস মানচিত্র (ক্লিক করে নির্বাচন করুন)
+                  🗺️ 700-Acre Campus Map (click a pin to explore)
                 </div>
 
                 {/* Spot Markers placed across the canvas */}
@@ -398,18 +398,18 @@ export default function CampusMap() {
                     className="gap-1.5 text-xs"
                   >
                     <Plus className="w-3.5 h-3.5" />
-                    {isAddingMemory ? "বাতিল" : "স্মৃতি পিন করুন"}
+                    {isAddingMemory ? "Cancel" : "Pin Memory"}
                   </Button>
                 </div>
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-body">
                   {selectedSpot.lore}
                 </p>
 
-                <div className="p-3 rounded-xl bg-primary/5 border border-primary/15 text-xs text-muted-foreground">
-                  <strong className="text-primary font-bold">ক্যাম্পাস ঐতিহ্য: </strong>
+                <div className="p-3 rounded-xl bg-primary/5 border border-primary/15 text-xs text-muted-foreground font-body">
+                  <strong className="text-primary font-bold">Campus Lore: </strong>
                   {selectedSpot.funFact}
                 </div>
 
@@ -418,21 +418,21 @@ export default function CampusMap() {
                   <form onSubmit={handleAddMemory} className="p-3.5 rounded-xl border border-border bg-muted/30 space-y-3 animate-in fade-in duration-200">
                     <div className="font-semibold text-xs text-foreground flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-primary" />
-                      {selectedSpot.name}-এ আপনার স্মৃতি যুক্ত করুন
+                      Add your memory to {selectedSpot.name}
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
                       <Input
                         value={authorName}
                         onChange={(e) => setAuthorName(e.target.value)}
-                        placeholder="আপনার নাম *"
+                        placeholder="Your Name *"
                         className="text-xs h-8"
                         required
                       />
                       <Input
                         value={authorDept}
                         onChange={(e) => setAuthorDept(e.target.value)}
-                        placeholder="বিভাগ"
+                        placeholder="Department"
                         className="text-xs h-8"
                       />
                     </div>
@@ -440,14 +440,14 @@ export default function CampusMap() {
                     <Textarea
                       value={memoryText}
                       onChange={(e) => setMemoryText(e.target.value)}
-                      placeholder="এই জায়গায় কাটানো আপনার সেরা স্মৃতি..."
+                      placeholder="Your best memory from this spot..."
                       className="text-xs"
                       rows={2}
                       required
                     />
 
-                    <Button type="submit" size="sm" className="w-full text-xs">
-                      পিন সম্পন্ন করুন 📍
+                    <Button type="submit" size="sm" className="w-full text-xs font-display">
+                      Pin It 📍
                     </Button>
                   </form>
                 )}
@@ -455,13 +455,13 @@ export default function CampusMap() {
                 {/* Memories Pinned at this spot */}
                 <div className="space-y-2.5 pt-2">
                   <div className="text-xs font-bold text-foreground flex items-center justify-between">
-                    <span>পিন করা স্মৃতিসমূহ ({memories.length})</span>
+                    <span>Pinned Memories (<span className="font-mono">{memories.length}</span>)</span>
                   </div>
 
                   <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                     {memories.length === 0 ? (
-                      <div className="text-center py-6 text-xs text-muted-foreground border border-dashed rounded-lg">
-                        এখনো কোনো স্মৃতি পিন করা হয়নি। প্রথম স্মৃতিটি আপনিই যোগ করুন!
+                      <div className="text-center py-6 text-xs text-muted-foreground border border-dashed rounded-lg font-body">
+                        No memories pinned here yet. Be the first to add one!
                       </div>
                     ) : (
                       memories.map((m) => (
@@ -471,8 +471,8 @@ export default function CampusMap() {
                         >
                           <div className="flex items-center justify-between font-semibold text-foreground">
                             <span>{m.authorName} ({m.dept})</span>
-                            <span className="text-[10px] text-muted-foreground font-normal">
-                              {new Date(m.created_at).toLocaleDateString("bn-BD")}
+                            <span className="text-[10px] font-mono text-muted-foreground font-normal">
+                              {new Date(m.created_at).toLocaleDateString("en-US")}
                             </span>
                           </div>
                           <p className="text-muted-foreground italic">

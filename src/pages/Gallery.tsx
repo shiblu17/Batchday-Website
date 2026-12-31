@@ -84,9 +84,9 @@ export default function GalleryPage() {
         className="mb-8"
       >
         <RoyalPageHeader
-          badge="JU-52 স্মৃতির অ্যালবাম"
-          title="📸 মেমোরি গ্যালারি"
-          subtitle="৫২তম ব্যাচের প্রিয় মুহূর্ত ও ক্যাম্পাসের স্মৃতিগুলো"
+          badge="JU-52 Memory Album"
+          title="📸 Memory Gallery"
+          subtitle="Favorite moments and campus memories of the 52nd Batch"
         />
         
         <div className="-mx-4 sm:-mx-8 md:-mx-0">
@@ -108,9 +108,9 @@ export default function GalleryPage() {
             <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center shadow-sm mb-6">
               <ImageIcon className="h-10 w-10 text-muted-foreground/60" />
             </div>
-            <h3 className="font-display text-2xl font-bold text-foreground">স্মৃতিগুলো এখনো জমা হয়নি!</h3>
-            <p className="text-muted-foreground text-sm mt-3 max-w-xs mx-auto">
-              ৫২তম ব্যাচের মেমোরি গ্যালারিটি এখনো খালি আছে। অ্যাডমিন থেকে ছবি আপলোড করলেই এখানে ভেসে উঠবে।
+            <h3 className="font-serif text-2xl font-bold text-foreground">No memories uploaded yet!</h3>
+            <p className="font-body text-muted-foreground text-sm mt-3 max-w-xs mx-auto">
+              The 52nd Batch memory gallery is empty for now. Photos will appear here once uploaded by an admin.
             </p>
           </motion.div>
         </div>
@@ -150,9 +150,9 @@ export default function GalleryPage() {
               <Button 
                 onClick={() => setPage(p => p + 1)} 
                 variant="outline" 
-                className="rounded-full px-8 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm font-semibold"
+                className="rounded-full px-8 bg-white border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm font-display font-semibold"
               >
-                আরো ছবি দেখুন
+                Load More Photos
               </Button>
             </div>
           )}

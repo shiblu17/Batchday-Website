@@ -79,50 +79,50 @@ interface RolePreset {
 
 const ROLE_PRESETS: RolePreset[] = [
   {
-    name: "রিলস মডারেটর",
-    roleTitle: "রিলস মডারেটর",
+    name: "Reels Moderator",
+    roleTitle: "Reels Moderator",
     sections: ["reels"],
     badgeColor: "bg-purple-500/10 text-purple-600 border-purple-500/20",
     icon: Film,
   },
   {
-    name: "কনফেশন মডারেটর",
-    roleTitle: "কনফেশন মডারেটর",
+    name: "Confession Moderator",
+    roleTitle: "Confession Moderator",
     sections: ["confessions"],
     badgeColor: "bg-pink-500/10 text-pink-600 border-pink-500/20",
     icon: MessageCircleHeart,
   },
   {
-    name: "গেট স্ক্যানার",
-    roleTitle: "গেট ভেরিফায়ার",
+    name: "Gate Scanner",
+    roleTitle: "Gate Verifier",
     sections: ["scanner"],
     badgeColor: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
     icon: QrCode,
   },
   {
-    name: "পেমেন্ট ভেরিফায়ার",
-    roleTitle: "পেমেন্ট অফিসার",
+    name: "Payment Verifier",
+    roleTitle: "Payment Officer",
     sections: ["payments"],
     badgeColor: "bg-amber-500/10 text-amber-600 border-amber-500/20",
     icon: CreditCard,
   },
   {
-    name: "মিডিয়া ও গ্যালারি",
-    roleTitle: "মিডিয়া টিম",
+    name: "Media & Gallery",
+    roleTitle: "Media Team",
     sections: ["gallery", "reels"],
     badgeColor: "bg-blue-500/10 text-blue-600 border-blue-500/20",
     icon: ImageIcon,
   },
   {
-    name: "শিক্ষার্থী ডেটাবেজ অ্যাডমিন",
-    roleTitle: "ডেটাবেজ মডারেটর",
+    name: "Student Database Admin",
+    roleTitle: "Database Moderator",
     sections: ["students"],
     badgeColor: "bg-blue-500/10 text-blue-600 border-blue-500/20",
     icon: GraduationCap,
   },
   {
-    name: "অল-রাউন্ডার (নন-ফাইন্যান্স)",
-    roleTitle: "ইভেন্ট কো-অর্ডিনেটর",
+    name: "All-Rounder (Non-Finance)",
+    roleTitle: "Event Coordinator",
     sections: ["reels", "confessions", "scanner", "gallery", "leaderboard", "timeline"],
     badgeColor: "bg-primary/10 text-primary border-primary/20",
     icon: Sparkles,
@@ -166,7 +166,7 @@ export default function AdminRoles() {
       const data = await fetchModerators();
       setModerators(data);
     } catch (err) {
-      toast.error("মডারেটরদের তালিকা লোড করতে সমস্যা হয়েছে");
+      toast.error("Failed to load moderator list");
     } finally {
       setIsLoading(false);
     }
@@ -177,7 +177,7 @@ export default function AdminRoles() {
     setFormId(null);
     setFormName("");
     setFormEmail("");
-    setFormRoleTitle("মডারেটর");
+    setFormRoleTitle("Moderator");
     setFormPassword("");
     setFormAllowedSections(["reels"]);
     setFormIsActive(true);
@@ -202,7 +202,7 @@ export default function AdminRoles() {
   const handleApplyPreset = (preset: RolePreset) => {
     setFormRoleTitle(preset.roleTitle);
     setFormAllowedSections(preset.sections);
-    toast.info(`'${preset.name}' প্রিসেট সক্রিয় করা হয়েছে`);
+    toast.info(`'${preset.name}' preset applied`);
   };
 
   // Toggle individual section permission
@@ -229,17 +229,17 @@ export default function AdminRoles() {
     const cleanTitle = formRoleTitle.trim();
 
     if (!cleanName || !cleanEmail || !cleanTitle) {
-      toast.error("অনুগ্রহ করে নাম, ইমেইল এবং পদবী পূরণ করুন");
+      toast.error("Please fill in name, email, and role title");
       return;
     }
 
     if (!formId && !formPassword.trim()) {
-      toast.error("নতুন মডারেটরের জন্য পাসওয়ার্ড প্রদান করা আবশ্যক");
+      toast.error("A password is required for new moderators");
       return;
     }
 
     if (formAllowedSections.length === 0) {
-      toast.error("কমপক্ষে একটি সেকশনের অনুমতি নির্বাচন করুন");
+      toast.error("Please select at least one section permission");
       return;
     }
 
@@ -272,7 +272,7 @@ export default function AdminRoles() {
         // Creating new
         const exists = updatedList.some((m) => m.email.toLowerCase() === cleanEmail);
         if (exists) {
-          toast.error("এই ইমেইল দিয়ে ইতিমধ্যে একজন মডারেটর রয়েছে!");
+          toast.error("A moderator with this email already exists!");
           setIsSaving(false);
           return;
         }
@@ -297,13 +297,13 @@ export default function AdminRoles() {
         setModerators(updatedList);
         setIsDialogOpen(false);
         toast.success(
-          formId ? "মডারেটরের তথ্য সফলভাবে আপডেট হয়েছে!" : "নতুন মডারেটর সফলভাবে তৈরি হয়েছে!"
+          formId ? "Moderator updated successfully!" : "New moderator created successfully!"
         );
       } else {
-        toast.error("তথ্য সেভ করতে ব্যর্থ হয়েছে। পুনরায় চেষ্টা করুন।");
+        toast.error("Failed to save changes. Please try again.");
       }
     } catch (err) {
-      toast.error("একটি অপ্রত্যাশিত ত্রুটি ঘটেছে");
+      toast.error("An unexpected error occurred");
     } finally {
       setIsSaving(false);
     }
@@ -318,10 +318,10 @@ export default function AdminRoles() {
     const success = await saveModerators(updated);
     if (success) {
       toast.success(
-        mod.isActive ? `'${mod.name}' ডিঅ্যাক্টিভ করা হয়েছে` : `'${mod.name}' সক্রিয় করা হয়েছে`
+        mod.isActive ? `'${mod.name}' deactivated` : `'${mod.name}' activated`
       );
     } else {
-      toast.error("স্ট্যাটাস আপডেট করতে সমস্যা হয়েছে");
+      toast.error("Failed to update status");
       loadModeratorsList();
     }
   };
@@ -337,12 +337,12 @@ export default function AdminRoles() {
         setModerators(updated);
         setIsDeleteDialogOpen(false);
         setSelectedModerator(null);
-        toast.success("মডারেটর মুছে ফেলা হয়েছে!");
+        toast.success("Moderator deleted!");
       } else {
-        toast.error("মুছতে সমস্যা হয়েছে");
+        toast.error("Failed to delete moderator");
       }
     } catch {
-      toast.error("ব্যর্থ হয়েছে");
+      toast.error("Delete failed");
     } finally {
       setIsSaving(false);
     }
@@ -351,7 +351,7 @@ export default function AdminRoles() {
   // Password Reset
   const handleResetPassword = async () => {
     if (!selectedModerator || !newPassword.trim()) {
-      toast.error("নতুন পাসওয়ার্ড লিখুন");
+      toast.error("Please enter a new password");
       return;
     }
     setIsSaving(true);
@@ -366,13 +366,13 @@ export default function AdminRoles() {
       if (success) {
         setModerators(updated);
         setIsPasswordResetOpen(false);
-        toast.success(`'${selectedModerator.name}' এর পাসওয়ার্ড পরিবর্তন করা হয়েছে!`);
+        toast.success(`Password updated for '${selectedModerator.name}'!`);
         setNewPassword("");
       } else {
-        toast.error("পাসওয়ার্ড আপডেট ব্যর্থ হয়েছে");
+        toast.error("Failed to update password");
       }
     } catch {
-      toast.error("ত্রুটি ঘটেছে");
+      toast.error("An error occurred");
     } finally {
       setIsSaving(false);
     }
@@ -380,9 +380,9 @@ export default function AdminRoles() {
 
   // Copy Login credentials snippet
   const handleCopyCredentials = (mod: ModeratorUser) => {
-    const text = `🔐 JU-52 ব্যাচ ডে অ্যাডমিন অ্যাক্সেস\n👤 নাম: ${mod.name}\n🏷️ পদবী: ${mod.roleTitle}\n📧 ইমেইল: ${mod.email}\n🌐 লগইন লিংক: https://batchday52ju.xyz/admin/login\n\n📌 আপনার অনুমোদিত সেকশনসমূহে কাজ শুরু করার জন্য উপরের লিংকে গিয়ে লগইন করুন।`;
+    const text = `🔐 JU-52 Batch Day Admin Access\n👤 Name: ${mod.name}\n🏷️ Role: ${mod.roleTitle}\n📧 Email: ${mod.email}\n🌐 Login Link: https://batchday52ju.xyz/admin/login\n\n📌 Log in using the link above to access your assigned sections.`;
     navigator.clipboard.writeText(text);
-    toast.success("লগইন নির্দেশিকা ক্লিপবোর্ডে কপি হয়েছে!");
+    toast.success("Login instructions copied to clipboard!");
   };
 
   // Filter moderators by search query
@@ -397,9 +397,9 @@ export default function AdminRoles() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-6">
         <ShieldAlert className="w-12 h-12 text-destructive mb-3" />
-        <h2 className="text-xl font-bold">অ্যাক্সেস সংরক্ষিত</h2>
+        <h2 className="text-xl font-bold font-display">Access Restricted</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          শুধুমাত্র প্রধান সুপার অ্যাডমিন টিম ও পারমিশন নিয়ন্ত্রণ করতে পারবেন।
+          Only the Super Admin can manage team members and permissions.
         </p>
       </div>
     );
@@ -412,19 +412,18 @@ export default function AdminRoles() {
         <div className="relative z-10">
           <div className="flex items-center gap-2 mb-2">
             <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20 flex items-center gap-1">
-              👑 সুপার অ্যাডমিন কন্ট্রোল
+              👑 Super Admin Control
             </span>
             <span className="text-xs text-muted-foreground">
               {user?.email}
             </span>
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold font-display tracking-tight text-foreground flex items-center gap-3">
-            টিম ও রোল পারমিশন
+            Team & Role Permissions
             <ShieldCheck className="w-7 h-7 text-primary shrink-0" />
           </h1>
           <p className="text-sm text-muted-foreground mt-1 max-w-2xl">
-            স্বেচ্ছাসেবক ও সহকারীদের পুরো অ্যাডমিন কন্ট্রোল না দিয়ে কেবল নির্দিষ্ট সেকশনের
-            (রিলস, কনফেশনস, স্ক্যানার বা গ্যালারি) চেক-বক্স পারমিশন প্রদান করুন।
+            Grant volunteers and moderators targeted section access (Reels, Confessions, Scanner, Gallery, etc.) without full admin privileges.
           </p>
         </div>
 
@@ -437,11 +436,11 @@ export default function AdminRoles() {
             className="gap-2"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
-            রিফ্রেশ
+            Refresh
           </Button>
           <Button onClick={handleOpenAdd} className="gap-2 shadow-md shadow-primary/20">
             <UserPlus className="w-4 h-4" />
-            + নতুন মডারেটর
+            New Moderator
           </Button>
         </div>
 
@@ -456,7 +455,7 @@ export default function AdminRoles() {
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-medium text-muted-foreground">মোট মডারেটর</p>
+            <p className="text-xs font-medium text-muted-foreground">Total Moderators</p>
             <p className="text-2xl font-bold font-display">{moderators.length}</p>
           </div>
         </div>
@@ -466,7 +465,7 @@ export default function AdminRoles() {
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-medium text-muted-foreground">সক্রিয় সহকারী</p>
+            <p className="text-xs font-medium text-muted-foreground">Active Moderators</p>
             <p className="text-2xl font-bold font-display text-emerald-600">
               {moderators.filter((m) => m.isActive).length}
             </p>
@@ -478,9 +477,9 @@ export default function AdminRoles() {
             <Shield className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-xs font-medium text-muted-foreground">নিরাপত্তা এনক্রিপশন</p>
+            <p className="text-xs font-medium text-muted-foreground">Security Encryption</p>
             <p className="text-sm font-semibold text-blue-600 flex items-center gap-1 mt-1">
-              <Check className="w-4 h-4" /> SHA-256 সল্টেড
+              <Check className="w-4 h-4" /> SHA-256 Salted
             </p>
           </div>
         </div>
@@ -491,14 +490,14 @@ export default function AdminRoles() {
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="নাম, ইমেইল বা পদবী খুঁজুন..."
+            placeholder="Search by name, email, or role..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 h-10"
           />
         </div>
         <div className="text-xs text-muted-foreground self-end sm:self-center">
-          দেখাচ্ছে: {filteredModerators.length} জন মডারেটর
+          Showing {filteredModerators.length} moderator{filteredModerators.length === 1 ? "" : "s"}
         </div>
       </div>
 
@@ -506,23 +505,23 @@ export default function AdminRoles() {
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-24 gap-3 bg-card border border-border rounded-2xl">
           <RefreshCw className="w-8 h-8 animate-spin text-primary" />
-          <p className="text-sm text-muted-foreground">মডারেটরদের তালিকা লোড হচ্ছে...</p>
+          <p className="text-sm text-muted-foreground">Loading moderators...</p>
         </div>
       ) : filteredModerators.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center bg-card border border-dashed border-border rounded-2xl p-6">
           <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-3 text-muted-foreground">
             <Users className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold">কোনো মডারেটর পাওয়া যায়নি</h3>
+          <h3 className="text-lg font-bold">No moderators found</h3>
           <p className="text-sm text-muted-foreground mt-1 max-w-md">
             {searchQuery
-              ? "আপনার সার্চ অনুসন্ধানের সাথে কোনো মডারেটর মেলেনি।"
-              : "এখনও কাউকে মডারেটর হিসেবে যুক্ত করা হয়নি। নির্দিষ্ট সেকশনের দায়িত্ব দিতে নতুন মডারেটর যুক্ত করুন।"}
+              ? "No moderators match your search query."
+              : "No moderators have been added yet. Add a moderator to assign specific section permissions."}
           </p>
           {!searchQuery && (
             <Button onClick={handleOpenAdd} className="mt-4 gap-2">
               <UserPlus className="w-4 h-4" />
-              প্রথম মডারেটর যুক্ত করুন
+              Add First Moderator
             </Button>
           )}
         </div>
@@ -559,7 +558,7 @@ export default function AdminRoles() {
                       <Switch
                         checked={mod.isActive}
                         onCheckedChange={() => handleToggleStatus(mod)}
-                        title={mod.isActive ? "সক্রিয় (ক্লিক করে নিষ্ক্রিয় করুন)" : "নিষ্ক্রিয়"}
+                        title={mod.isActive ? "Active (click to deactivate)" : "Inactive"}
                       />
                     </div>
                   </div>
@@ -576,14 +575,14 @@ export default function AdminRoles() {
                           : "bg-destructive/10 text-destructive"
                       }`}
                     >
-                      {mod.isActive ? "সক্রিয়" : "নিষ্ক্রিয়"}
+                      {mod.isActive ? "Active" : "Inactive"}
                     </span>
                   </div>
 
                   {/* Allowed Sections Badges */}
                   <div className="mb-4">
                     <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-2">
-                      অনুমোদিত সেকশন ({mod.allowedSections?.length || 0})
+                      Allowed Sections ({mod.allowedSections?.length || 0})
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {mod.allowedSections?.map((secKey) => {
@@ -614,10 +613,10 @@ export default function AdminRoles() {
                     size="sm"
                     className="h-8 px-2 text-xs gap-1 text-muted-foreground hover:text-foreground"
                     onClick={() => handleCopyCredentials(mod)}
-                    title="লগইন নির্দেশিকা কপি করুন"
+                    title="Copy login instructions"
                   >
                     <Copy className="w-3.5 h-3.5" />
-                    কপি লিংক
+                    Copy Link
                   </Button>
 
                   <div className="flex items-center gap-1">
@@ -630,7 +629,7 @@ export default function AdminRoles() {
                         setNewPassword("");
                         setIsPasswordResetOpen(true);
                       }}
-                      title="পাসওয়ার্ড পরিবর্তন"
+                      title="Reset password"
                     >
                       <Key className="w-3.5 h-3.5" />
                     </Button>
@@ -639,7 +638,7 @@ export default function AdminRoles() {
                       size="icon"
                       className="h-8 w-8 text-muted-foreground hover:text-foreground"
                       onClick={() => handleOpenEdit(mod)}
-                      title="এডিট করুন"
+                      title="Edit"
                     >
                       <Edit className="w-3.5 h-3.5" />
                     </Button>
@@ -651,7 +650,7 @@ export default function AdminRoles() {
                         setSelectedModerator(mod);
                         setIsDeleteDialogOpen(true);
                       }}
-                      title="মুছে ফেলুন"
+                      title="Delete"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>
@@ -669,10 +668,10 @@ export default function AdminRoles() {
           <DialogHeader>
             <DialogTitle className="text-xl font-bold font-display flex items-center gap-2">
               {formId ? <Edit className="w-5 h-5 text-primary" /> : <UserPlus className="w-5 h-5 text-primary" />}
-              {formId ? "মডারেটরের তথ্য পরিবর্তন করুন" : "নতুন মডারেটর যুক্ত করুন"}
+              {formId ? "Edit Moderator" : "Add New Moderator"}
             </DialogTitle>
             <DialogDescription>
-              সহকারী বা ভলান্টিয়ারের তথ্য দিন এবং তারা কোন কোন সেকশনে কাজ করবেন তা নির্ধারণ করুন।
+              Enter volunteer details and choose which sections they can access.
             </DialogDescription>
           </DialogHeader>
 
@@ -681,11 +680,11 @@ export default function AdminRoles() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label htmlFor="mod-name" className="text-xs font-semibold">
-                  নাম <span className="text-destructive">*</span>
+                  Name <span className="text-destructive">*</span>
                 </Label>
                 <Input
                   id="mod-name"
-                  placeholder="যেমন: তানভীর হাসান"
+                  placeholder="e.g. Tanvir Hasan"
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   required
@@ -694,7 +693,7 @@ export default function AdminRoles() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="mod-email" className="text-xs font-semibold">
-                  ইমেইল অ্যাড্রেস <span className="text-destructive">*</span>
+                  Email Address <span className="text-destructive">*</span>
                 </Label>
                 <Input
                   id="mod-email"
@@ -708,11 +707,11 @@ export default function AdminRoles() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="mod-role" className="text-xs font-semibold">
-                  পদবী / রোল টাইটেল <span className="text-destructive">*</span>
+                  Role Title <span className="text-destructive">*</span>
                 </Label>
                 <Input
                   id="mod-role"
-                  placeholder="যেমন: রিলস মডারেটর / গেট ভেরিফায়ার"
+                  placeholder="e.g. Reels Moderator / Gate Verifier"
                   value={formRoleTitle}
                   onChange={(e) => setFormRoleTitle(e.target.value)}
                   required
@@ -721,13 +720,13 @@ export default function AdminRoles() {
 
               <div className="space-y-1.5">
                 <Label htmlFor="mod-pass" className="text-xs font-semibold">
-                  {formId ? "নতুন পাসওয়ার্ড (পরিবর্তন করতে চাইলে)" : "লগইন পাসওয়ার্ড *" }
+                  {formId ? "New Password (optional)" : "Login Password *" }
                 </Label>
                 <div className="relative">
                   <Input
                     id="mod-pass"
                     type={showPassword ? "text" : "password"}
-                    placeholder={formId ? "অপরিবর্তিত রাখতে ফাঁকা রাখুন" : "একটি শক্তিশালী পাসওয়ার্ড দিন"}
+                    placeholder={formId ? "Leave blank to keep current password" : "Enter a strong password"}
                     value={formPassword}
                     onChange={(e) => setFormPassword(e.target.value)}
                     required={!formId}
@@ -749,7 +748,7 @@ export default function AdminRoles() {
               <div className="flex items-center justify-between">
                 <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-primary" />
-                  এক-ক্লিকে রোল প্রিসেট বাছাই করুন
+                  1-Click Role Presets
                 </Label>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -772,10 +771,10 @@ export default function AdminRoles() {
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                    অনুমোদিত সেকশনসমূহ ({formAllowedSections.length}/{ADMIN_SECTIONS.length})
+                    Allowed Sections ({formAllowedSections.length}/{ADMIN_SECTIONS.length})
                   </Label>
                   <p className="text-[11px] text-muted-foreground">
-                    যে যে সেকশনে টিক চিহ্ন থাকবে, এই মডারেটর শুধুমাত্র সেগুলোতে প্রবেশ করতে পারবেন।
+                    This moderator will only have access to the checked sections.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -786,7 +785,7 @@ export default function AdminRoles() {
                     className="h-7 text-[11px] px-2 text-primary"
                     onClick={handleSelectAll}
                   >
-                    সব সিলেক্ট
+                    Select All
                   </Button>
                   <Button
                     type="button"
@@ -795,7 +794,7 @@ export default function AdminRoles() {
                     className="h-7 text-[11px] px-2 text-muted-foreground"
                     onClick={handleDeselectAll}
                   >
-                    সব বাতিল
+                    Clear All
                   </Button>
                 </div>
               </div>
@@ -836,7 +835,7 @@ export default function AdminRoles() {
                               variant="outline"
                               className="text-[9px] px-1 py-0 bg-amber-500/10 text-amber-600 border-amber-500/30"
                             >
-                              সংবেদনশীল
+                              Sensitive
                             </Badge>
                           )}
                         </div>
@@ -853,9 +852,9 @@ export default function AdminRoles() {
             {/* Active Toggle */}
             <div className="flex items-center justify-between p-3 rounded-xl bg-muted/40 border border-border">
               <div>
-                <Label className="text-xs font-bold">অ্যাকাউন্ট স্ট্যাটাস</Label>
+                <Label className="text-xs font-bold">Account Status</Label>
                 <p className="text-[11px] text-muted-foreground">
-                  সক্রিয় রাখলে এই মডারেটর লগইন করতে পারবেন।
+                  When active, this moderator can sign in to the admin panel.
                 </p>
               </div>
               <Switch checked={formIsActive} onCheckedChange={setFormIsActive} />
@@ -868,11 +867,11 @@ export default function AdminRoles() {
                 onClick={() => setIsDialogOpen(false)}
                 disabled={isSaving}
               >
-                বাতিল
+                Cancel
               </Button>
               <Button type="submit" disabled={isSaving} className="gap-2">
                 {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-                {formId ? "আপডেট করুন" : "সংরক্ষণ করুন"}
+                {formId ? "Save Changes" : "Create Moderator"}
               </Button>
             </DialogFooter>
           </form>
@@ -883,26 +882,26 @@ export default function AdminRoles() {
       <Dialog open={isPasswordResetOpen} onOpenChange={setIsPasswordResetOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold flex items-center gap-2">
+            <DialogTitle className="text-lg font-bold font-display flex items-center gap-2">
               <Key className="w-5 h-5 text-primary" />
-              পাসওয়ার্ড পরিবর্তন করুন
+              Reset Password
             </DialogTitle>
             <DialogDescription>
-              {selectedModerator?.name} ({selectedModerator?.email}) এর জন্য একটি নতুন পাসওয়ার্ড সেট করুন।
+              Set a new password for {selectedModerator?.name} ({selectedModerator?.email}).
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">নতুন পাসওয়ার্ড</Label>
+              <Label className="text-xs font-semibold">New Password</Label>
               <Input
                 type="text"
-                placeholder="যেমন: ju52@secret2027"
+                placeholder="e.g. ju52@secret2027"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
               />
               <p className="text-[11px] text-muted-foreground">
-                পাসওয়ার্ডটি সেভ করে মডারেটরের সাথে শেয়ার করুন।
+                Save the password and share it securely with the moderator.
               </p>
             </div>
           </div>
@@ -913,10 +912,10 @@ export default function AdminRoles() {
               onClick={() => setIsPasswordResetOpen(false)}
               disabled={isSaving}
             >
-              বাতিল
+              Cancel
             </Button>
             <Button onClick={handleResetPassword} disabled={isSaving || !newPassword.trim()}>
-              {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : "পাসওয়ার্ড সেভ করুন"}
+              {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : "Save Password"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -926,14 +925,13 @@ export default function AdminRoles() {
       <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold text-destructive flex items-center gap-2">
+            <DialogTitle className="text-lg font-bold font-display text-destructive flex items-center gap-2">
               <AlertCircle className="w-5 h-5" />
-              মডারেটর মুছে ফেলবেন?
+              Delete Moderator?
             </DialogTitle>
             <DialogDescription>
-              আপনি কি নিশ্চিতভাবে{" "}
-              <strong className="text-foreground">{selectedModerator?.name}</strong> কে মডারেটর তালিকা
-              থেকে মুছে ফেলতে চান? এর ফলে তিনি আর অ্যাডমিন প্যানেলে লগইন করতে পারবেন না।
+              Are you sure you want to remove{" "}
+              <strong className="text-foreground">{selectedModerator?.name}</strong> from the moderators list? They will no longer be able to sign in to the admin panel.
             </DialogDescription>
           </DialogHeader>
 
@@ -943,7 +941,7 @@ export default function AdminRoles() {
               onClick={() => setIsDeleteDialogOpen(false)}
               disabled={isSaving}
             >
-              বাতিল
+              Cancel
             </Button>
             <Button
               variant="destructive"
@@ -952,7 +950,7 @@ export default function AdminRoles() {
               className="gap-2"
             >
               {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
-              হ্যাঁ, মুছে ফেলুন
+              Yes, Delete
             </Button>
           </DialogFooter>
         </DialogContent>

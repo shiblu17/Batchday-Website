@@ -307,7 +307,7 @@ export default function PianoTiles() {
           className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-colors py-1.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700/60"
         >
           <ArrowLeft className="w-4 h-4" />
-          গেম জোন
+          Game Zone
         </Link>
 
         {/* Live Score Counter */}
@@ -332,7 +332,7 @@ export default function PianoTiles() {
           <button
             onClick={toggleFullscreen}
             className="p-2 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-400 hover:text-white transition-colors"
-            title="ফুলস্ক্রিন"
+            title="Fullscreen"
           >
             {isFullscreen ? <Minimize className="w-4 h-4 text-sky-400" /> : <Maximize className="w-4 h-4" />}
           </button>
@@ -378,18 +378,18 @@ export default function PianoTiles() {
                   <Music className="w-8 h-8" />
                 </div>
 
-                <h2 className="text-2xl font-black font-display text-white mb-1">টাইল মিস হয়েছে!</h2>
-                <p className="text-sm text-slate-400 mb-6">রিদম বজায় রেখে ট্যাপ করো</p>
+                <h2 className="text-2xl font-black font-display text-white mb-1">Missed a Tile!</h2>
+                <p className="text-sm text-slate-400 mb-6">Stay on the beat and tap fast</p>
 
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6 shadow-inner">
                   <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-800/80">
-                    <span className="text-sm font-semibold text-slate-400">টাইলস কাউন্ট</span>
+                    <span className="text-sm font-semibold text-slate-400">Tiles Count</span>
                     <span className="text-2xl font-black text-white">{score}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5">
                       <Trophy className="w-4 h-4 text-amber-400" />
-                      সর্বোচ্চ রেকর্ড
+                      High Score
                     </span>
                     <span className="text-xl font-black text-amber-400">{Math.max(score, highScore)}</span>
                   </div>
@@ -404,7 +404,7 @@ export default function PianoTiles() {
                   className="w-full py-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-base shadow-xl shadow-sky-500/25 hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                 >
                   <RotateCcw className="w-5 h-5" />
-                  আবার খেলো (Replay)
+                  Play Again
                 </button>
               </motion.div>
             </div>
@@ -415,7 +415,7 @@ export default function PianoTiles() {
       {/* Start Game Modal - At Root Level */}
       {gameState === "start" && (
         <GameLoginModal
-          gameTitle="পিয়ানো টাইলস (Piano Tiles)"
+          gameTitle="Piano Tiles"
           onStart={handleStartGame}
         />
       )}
