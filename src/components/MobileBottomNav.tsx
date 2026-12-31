@@ -420,7 +420,7 @@ export default function MobileBottomNav() {
             className={`relative flex items-center justify-center w-16 h-16 rounded-full border-[5px] border-background dark:border-[#0f0f17] shadow-xl text-white transition-all cursor-pointer ${
               isOpen
                 ? "bg-primary shadow-primary/40"
-                : "bg-gradient-to-tr from-primary via-[#8A1538] to-[#500000] shadow-primary/40"
+                : "bg-gradient-to-tr from-[#7F1130] via-[#540A20] to-[#2C0510] shadow-primary/40 ring-1 ring-amber-300/30"
             }`}
           >
             <motion.div

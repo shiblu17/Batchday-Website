@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Loader2, ImageIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Sponsors from "@/components/Sponsors";
+import { RoyalPageHeader } from "@/components/AlponaBackdrop";
 
 function useGalleryPhotos(page: number) {
   const LIMIT = 24;
@@ -76,16 +77,17 @@ export default function GalleryPage() {
   const totalCount = queryData?.count || 0;
 
   return (
-    <div className="container py-6 md:py-8 pb-24 md:pb-8 px-4">
+    <div className="container py-8 md:py-12 pb-24 md:pb-12 px-4 min-h-screen">
       <motion.div 
         initial={{ opacity: 0, y: 20 }} 
         animate={{ opacity: 1, y: 0 }}
         className="mb-8"
       >
-        <div className="text-center md:text-left mb-6">
-          <h1 className="font-display text-2xl font-bold mb-1">📸 মেমোরি গ্যালারি</h1>
-          <p className="text-muted-foreground text-sm">৫২তম ব্যাচের স্মৃতিগুলো</p>
-        </div>
+        <RoyalPageHeader
+          badge="JU-52 স্মৃতির অ্যালবাম"
+          title="📸 মেমোরি গ্যালারি"
+          subtitle="৫২তম ব্যাচের প্রিয় মুহূর্ত ও ক্যাম্পাসের স্মৃতিগুলো"
+        />
         
         <div className="-mx-4 sm:-mx-8 md:-mx-0">
           <Sponsors type="gallery" />
@@ -97,17 +99,17 @@ export default function GalleryPage() {
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
         </div>
       ) : photos.length === 0 ? (
-        <div className="text-center py-32 bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200 mt-8 mx-2">
+        <div className="text-center py-28 bg-card/70 rounded-[2.5rem] border-2 border-dashed border-border mt-8 mx-2">
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             className="flex flex-col items-center"
           >
-            <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-sm mb-6">
-              <ImageIcon className="h-10 w-10 text-slate-300" />
+            <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center shadow-sm mb-6">
+              <ImageIcon className="h-10 w-10 text-muted-foreground/60" />
             </div>
-            <h3 className="font-display text-2xl font-bold text-slate-400">স্মৃতিগুলো এখনো জমা হয়নি!</h3>
-            <p className="text-slate-400 text-sm mt-3 max-w-xs mx-auto">
+            <h3 className="font-display text-2xl font-bold text-foreground">স্মৃতিগুলো এখনো জমা হয়নি!</h3>
+            <p className="text-muted-foreground text-sm mt-3 max-w-xs mx-auto">
               ৫২তম ব্যাচের মেমোরি গ্যালারিটি এখনো খালি আছে। অ্যাডমিন থেকে ছবি আপলোড করলেই এখানে ভেসে উঠবে।
             </p>
           </motion.div>

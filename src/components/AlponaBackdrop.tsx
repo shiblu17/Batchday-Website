@@ -350,3 +350,39 @@ export function SectionAlponaWatermark({ className = "" }: { className?: string 
     </svg>
   );
 }
+
+export function RoyalPageHeader({
+  badge,
+  title,
+  subtitle,
+}: {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+}) {
+  return (
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7F1130] via-[#540A20] to-[#2C0510] px-6 py-9 sm:py-11 text-center text-white shadow-xl shadow-primary/15 border border-amber-300/25 mb-8">
+      <SilkTextureOverlay />
+      <SectionAlponaWatermark className="absolute -top-16 -left-16 w-48 h-48 text-amber-200/[0.14] pointer-events-none" />
+      <SectionAlponaWatermark className="absolute -bottom-20 -right-16 w-56 h-56 text-amber-200/[0.14] pointer-events-none" />
+      <div className="relative z-10 max-w-xl mx-auto space-y-2.5">
+        {badge && (
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wide">
+            {badge}
+          </span>
+        )}
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-sm">
+          {title}
+        </h1>
+        {subtitle && (
+          <p className="text-sm sm:text-base text-amber-50/85 leading-relaxed">
+            {subtitle}
+          </p>
+        )}
+      </div>
+      <div className="absolute inset-x-0 bottom-0 h-5 opacity-60 pointer-events-none">
+        <AlponaBorderRibbon />
+      </div>
+    </div>
+  );
+}

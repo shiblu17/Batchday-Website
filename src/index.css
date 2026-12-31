@@ -27,89 +27,91 @@
 
 @layer base {
   :root {
-    --background: 210 20% 99%;
-    --foreground: 222 47% 11%;
+    /* Warm Festive Ivory & Royal JU Maroon Palette */
+    --background: 32 100% 97%;
+    --foreground: 343 45% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 343 45% 12%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 36 100% 99%;
+    --popover-foreground: 343 45% 12%;
 
-    --primary: 348 76% 36%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 343 76% 28%;
+    --primary-foreground: 40 100% 97%;
 
-    --secondary: 152 45% 42%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 38 92% 44%;
+    --secondary-foreground: 30 60% 10%;
 
-    --muted: 210 25% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 34 55% 93%;
+    --muted-foreground: 343 16% 40%;
 
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 38 92% 48%;
+    --accent-foreground: 30 60% 10%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 78% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 25% 89%;
-    --input: 214 25% 89%;
-    --ring: 348 76% 36%;
+    --border: 33 34% 85%;
+    --input: 33 34% 85%;
+    --ring: 343 76% 28%;
 
     --radius: 0.75rem;
 
-    --surface: 210 25% 96%;
+    --surface: 34 72% 94%;
 
-    --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 222 47% 11%;
-    --sidebar-primary: 348 76% 36%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 38 92% 50%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 214 25% 89%;
-    --sidebar-ring: 348 76% 36%;
+    --sidebar-background: 34 65% 97%;
+    --sidebar-foreground: 343 45% 12%;
+    --sidebar-primary: 343 76% 28%;
+    --sidebar-primary-foreground: 40 100% 97%;
+    --sidebar-accent: 38 92% 48%;
+    --sidebar-accent-foreground: 30 60% 10%;
+    --sidebar-border: 33 34% 85%;
+    --sidebar-ring: 343 76% 28%;
   }
 
   .dark {
-    --background: 222 47% 7%;
-    --foreground: 210 40% 98%;
+    /* Deep Velvet Wine-Night & Champagne Gold Palette */
+    --background: 342 52% 6%;
+    --foreground: 38 45% 95%;
 
-    --card: 222 47% 10%;
-    --card-foreground: 210 40% 98%;
+    --card: 342 46% 9%;
+    --card-foreground: 38 45% 95%;
 
-    --popover: 222 47% 10%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 342 48% 10%;
+    --popover-foreground: 38 45% 95%;
 
-    --primary: 348 80% 46%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 343 78% 48%;
+    --primary-foreground: 40 100% 98%;
 
-    --secondary: 152 45% 42%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 38 92% 52%;
+    --secondary-foreground: 30 60% 10%;
 
-    --muted: 217 33% 15%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 342 36% 14%;
+    --muted-foreground: 35 20% 70%;
 
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 40 94% 58%;
+    --accent-foreground: 30 60% 10%;
 
-    --destructive: 0 62% 30%;
+    --destructive: 0 65% 38%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 217 33% 16%;
-    --input: 217 33% 16%;
-    --ring: 348 80% 46%;
+    --border: 342 34% 20%;
+    --input: 342 34% 20%;
+    --ring: 40 94% 58%;
 
     --radius: 0.75rem;
 
-    --surface: 222 47% 9%;
+    --surface: 342 48% 8%;
 
-    --sidebar-background: 222 47% 10%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 348 80% 46%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 25 85% 55%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 345 20% 20%;
-    --sidebar-ring: 345 65% 50%;
+    --sidebar-background: 342 50% 7%;
+    --sidebar-foreground: 38 45% 95%;
+    --sidebar-primary: 343 78% 48%;
+    --sidebar-primary-foreground: 40 100% 98%;
+    --sidebar-accent: 40 94% 58%;
+    --sidebar-accent-foreground: 30 60% 10%;
+    --sidebar-border: 342 34% 20%;
+    --sidebar-ring: 40 94% 58%;
   }
 }
 
@@ -119,6 +121,17 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, hsl(var(--primary) / 0.045), transparent 36%),
+      radial-gradient(circle at 88% 18%, hsl(var(--accent) / 0.06), transparent 34%),
+      repeating-linear-gradient(
+        45deg,
+        hsl(var(--primary) / 0.018) 0px,
+        hsl(var(--primary) / 0.018) 1px,
+        transparent 1px,
+        transparent 18px
+      );
+    background-attachment: fixed;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;

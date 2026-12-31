@@ -45,7 +45,7 @@ export default function Sponsors({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className={`w-full ${mobileAspect} rounded-2xl overflow-hidden bg-white/40 border border-white/60 shadow-md backdrop-blur-md relative flex justify-center items-center p-1.5 bg-gradient-to-br from-rose-50/50 to-fuchsia-50/50`}
+          className={`w-full ${mobileAspect} rounded-2xl overflow-hidden bg-card/70 border border-border shadow-md backdrop-blur-md relative flex justify-center items-center p-1.5`}
         >
           <div className="w-full h-full rounded-xl overflow-hidden relative shadow-inner pointer-events-none bg-black">
             {ytId ? (
@@ -77,7 +77,7 @@ export default function Sponsors({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="rounded-[1.5rem] overflow-hidden bg-white/40 border border-white/60 shadow-md backdrop-blur-md relative flex justify-center items-center p-2 bg-gradient-to-br from-rose-50/50 to-fuchsia-50/50 h-28 lg:h-32 w-full"
+          className="rounded-[1.5rem] overflow-hidden bg-card/70 border border-border shadow-md backdrop-blur-md relative flex justify-center items-center p-2 h-28 lg:h-32 w-full"
         >
           <div className="w-full h-full rounded-[1.2rem] overflow-hidden relative shadow-inner pointer-events-none bg-black">
             {ytId ? (

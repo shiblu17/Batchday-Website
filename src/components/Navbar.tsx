@@ -57,8 +57,8 @@ export default function Navbar() {
         <div 
           className="relative overflow-hidden max-w-5xl mx-auto flex h-12 sm:h-13 items-center justify-between px-3.5 sm:px-5 rounded-full shadow-2xl shadow-black/35 border border-white/30 sm:border-amber-400/35 text-white pointer-events-auto transition-all"
         >
-          {/* Unified JU-52 Maroon Glass Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#4A0A1B]/92 via-[#701222]/88 to-[#4A0A1B]/92 backdrop-blur-xl pointer-events-none" />
+          {/* Unified Royal JU Maroon Glass Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#540A20]/95 via-[#7F1130]/92 to-[#540A20]/95 backdrop-blur-xl pointer-events-none" />
 
           {/* Curved Glass Top Specular Highlight */}
           <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none" />

@@ -6,6 +6,7 @@ import { MessageSquarePlus, MessageCircleHeart, ArrowLeft, Send, Loader2, Sparkl
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Sponsors from "@/components/Sponsors";
+import { RoyalPageHeader } from "@/components/AlponaBackdrop";
 
 interface Confession {
   id: string;
@@ -257,34 +258,30 @@ export default function Confessions() {
   const playingConfession = playingId ? confessions.find(c => c.id === playingId) : null;
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-blue-50/50 via-slate-50 to-rose-50/30">
-      <div className="container max-w-6xl py-8 min-h-[90vh] pb-24">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 px-2">
-        <div>
-          <h1 className="font-display text-4xl mt-4 md:mt-0 font-extrabold flex items-center gap-3">
-            <MessageCircleHeart className="w-10 h-10 text-rose-500" />
-            কনফেশন <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-fuchsia-600">ওয়াল</span>
-          </h1>
-          <p className="text-muted-foreground mt-2 max-w-md text-sm md:text-base">
-            মনের না বলা কথা, ব্যাচের মজার স্মৃতি বা সিক্রেট শেয়ার করো সবার সাথে! (তোমার পরিচয় সম্পূর্ণ গোপন থাকবে)
-          </p>
-        </div>
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="container max-w-6xl py-8 min-h-[90vh] pb-24 px-4">
+        <RoyalPageHeader
+          badge="JU-52 বেনামী মনের কথা"
+          title="💌 কনফেশন ওয়াল"
+          subtitle="মনের না বলা কথা, ব্যাচের মজার স্মৃতি বা সিক্রেট শেয়ার করো সবার সাথে! (তোমার পরিচয় সম্পূর্ণ গোপন থাকবে)"
+        />
+      <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center mb-8 gap-3">
         
-        <div className="flex flex-col sm:flex-row w-full md:w-auto items-stretch sm:items-center gap-3 shrink-0">
-          <div className="relative w-full sm:w-[220px] md:w-[280px]">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-rose-500 pointer-events-none" />
+        <div className="flex flex-col sm:flex-row w-full items-stretch sm:items-center justify-center gap-3">
+          <div className="relative w-full sm:w-[260px] md:w-[320px]">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-primary pointer-events-none" />
             <input
               type="text"
               placeholder="নিজের নাম খুঁজুন..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 sm:py-2.5 bg-white/90 dark:bg-card border border-rose-200 dark:border-rose-900/40 rounded-full text-sm font-medium placeholder:text-slate-500 dark:placeholder:text-slate-400 text-foreground focus:outline-none focus:ring-2 focus:ring-rose-500/50 shadow-sm transition-all"
+              className="w-full pl-11 pr-4 py-3 sm:py-2.5 bg-card border border-border rounded-full text-sm font-medium placeholder:text-muted-foreground text-foreground focus:outline-none focus:ring-2 focus:ring-primary/35 shadow-sm transition-all"
             />
           </div>
 
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-              <button className="flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-rose-600 text-white font-bold hover:shadow-lg hover:scale-105 active:scale-95 transition-all shadow-md shrink-0">
+              <button className="flex items-center justify-center gap-2 px-6 py-3 sm:py-2.5 rounded-full bg-gradient-to-r from-[#7F1130] to-[#540A20] hover:from-[#96153A] hover:to-[#690D27] text-white font-display font-bold hover:shadow-lg hover:scale-[1.02] active:scale-95 transition-all shadow-md shrink-0 cursor-pointer">
                 <MessageSquarePlus className="w-5 h-5" />
                 নতুন কনফেশন যুক্ত করো
               </button>

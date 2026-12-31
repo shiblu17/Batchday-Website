@@ -87,12 +87,12 @@ export default function Leaderboard() {
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-8 pb-20">
-      <div className="flex justify-center p-1.5 bg-gray-100 rounded-2xl w-full max-w-md mx-auto">
+      <div className="flex justify-center p-1.5 bg-muted/80 border border-border/70 rounded-2xl w-full max-w-md mx-auto shadow-xs">
         <button
           onClick={() => setActiveTab('departments')}
-          className={`flex-1 py-2.5 px-6 rounded-xl font-display font-bold text-sm transition-all ${
+          className={`flex-1 py-2.5 px-6 rounded-xl font-display font-bold text-sm transition-all cursor-pointer ${
             activeTab === 'departments' 
-              ? 'bg-white text-primary shadow-sm' 
+              ? 'bg-card text-primary shadow-sm ring-1 ring-border/60' 
               : 'text-muted-foreground hover:text-foreground'
           }`}
         >
@@ -100,9 +100,9 @@ export default function Leaderboard() {
         </button>
         <button
           onClick={() => setActiveTab('halls')}
-          className={`flex-1 py-2.5 px-6 rounded-xl font-display font-bold text-sm transition-all ${
+          className={`flex-1 py-2.5 px-6 rounded-xl font-display font-bold text-sm transition-all cursor-pointer ${
             activeTab === 'halls' 
-              ? 'bg-white text-primary shadow-sm' 
+              ? 'bg-card text-primary shadow-sm ring-1 ring-border/60' 
               : 'text-muted-foreground hover:text-foreground'
           }`}
         >
@@ -114,14 +114,14 @@ export default function Leaderboard() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="h-32 rounded-2xl bg-gray-100 animate-pulse flex flex-col gap-3 p-5">
+              <div key={i} className="h-32 rounded-2xl bg-card border border-border/60 animate-pulse flex flex-col gap-3 p-5">
                 <div className="flex gap-4 items-center">
-                  <div className="w-12 h-12 rounded-xl bg-gray-200" />
-                  <div className="h-6 w-48 bg-gray-200 rounded-lg" />
+                  <div className="w-12 h-12 rounded-xl bg-muted" />
+                  <div className="h-6 w-48 bg-muted rounded-lg" />
                 </div>
                 <div className="flex items-center gap-4 mt-1">
-                  <div className="flex-1 h-3 bg-gray-200 rounded-full" />
-                  <div className="w-10 h-6 bg-gray-200 rounded-lg" />
+                  <div className="flex-1 h-3 bg-muted rounded-full" />
+                  <div className="w-10 h-6 bg-muted rounded-lg" />
                 </div>
               </div>
             ))}
@@ -136,12 +136,12 @@ export default function Leaderboard() {
               className="space-y-4"
             >
               { (activeTab === 'departments' ? departments : halls).length === 0 ? (
-                <div className="text-center py-24 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200 mt-4">
-                  <div className="h-16 w-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-2xl">
+                <div className="text-center py-24 bg-card/60 rounded-3xl border-2 border-dashed border-border mt-4">
+                  <div className="h-16 w-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-2xl">
                     📊
                   </div>
-                  <h3 className="font-display text-xl font-bold text-gray-400">এখনো কোনো ডেটা নেই!</h3>
-                  <p className="text-gray-400 text-sm mt-2">রেজিস্ট্রেশন শুরু হলেই এখানে বিস্তারিত রেশিও দেখা যাবে।</p>
+                  <h3 className="font-display text-xl font-bold text-foreground">এখনো কোনো ডেটা নেই!</h3>
+                  <p className="text-muted-foreground text-sm mt-2">রেজিস্ট্রেশন শুরু হলেই এখানে বিস্তারিত রেশিও দেখা যাবে।</p>
                 </div>
               ) : (
                 (activeTab === 'departments' ? departments : halls).map((item, index) => (

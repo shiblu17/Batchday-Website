@@ -4,6 +4,7 @@ import { Search, Clock, CheckCircle, XCircle, Download, Loader2, CreditCard, Shi
 import QRCode from "qrcode";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { RoyalPageHeader } from "@/components/AlponaBackdrop";
 import Sponsors from "@/components/Sponsors";
 import {
   saveOfflinePass,
@@ -345,21 +346,15 @@ export default function StatusPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground py-12 px-4 pb-32 md:pb-12 flex flex-col">
-      <div className="max-w-xl mx-auto space-y-8 w-full flex-grow">
+    <div className="min-h-screen bg-background text-foreground py-8 px-4 pb-32 md:pb-12 flex flex-col">
+      <div className="max-w-xl mx-auto space-y-6 w-full flex-grow">
         
-        {/* Header Section */}
-        <div className="text-center space-y-2">
-          <motion.div 
-            initial={{ scale: 0 }} 
-            animate={{ scale: 1 }} 
-            className="w-16 h-16 bg-gradient-to-br from-[#7C1232] to-[#590C22] rounded-2xl mx-auto flex items-center justify-center shadow-lg shadow-primary/25 ring-1 ring-amber-300/30 mb-4"
-          >
-            <ShieldCheck className="text-amber-200 w-8 h-8" />
-          </motion.div>
-          <h1 className="font-display text-3xl sm:text-4xl font-black text-foreground tracking-tight">স্ট্যাটাস ও ডিজিটাল পাস</h1>
-          <p className="text-sm text-muted-foreground font-medium">নিরাপত্তার স্বার্থে রোল ও নিবন্ধিত ফোন নম্বর দিয়ে যাচাই করুন</p>
-        </div>
+        {/* Unified Royal Maroon + Alpona Header */}
+        <RoyalPageHeader
+          badge="JU-52 ডিজিটাল পাস"
+          title="স্ট্যাটাস ও এন্ট্রি পাস"
+          subtitle="নিরাপত্তার স্বার্থে রোল ও নিবন্ধিত ফোন নম্বর দিয়ে যাচাই করুন"
+        />
 
         {/* Secure Search Bar */}
         <form onSubmit={handleSearch} className="bg-card p-4 sm:p-5 rounded-3xl border border-border shadow-xl shadow-black/5 space-y-3">
@@ -389,7 +384,7 @@ export default function StatusPage() {
           <button
             type="submit"
             disabled={status === "loading"}
-            className="w-full bg-gradient-to-r from-[#7C1232] to-[#590C22] hover:from-[#8F163A] hover:to-[#69102A] text-white py-3.5 rounded-2xl font-display font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-50 text-sm sm:text-base shadow-lg shadow-primary/25 cursor-pointer"
+            className="w-full bg-gradient-to-r from-[#7F1130] to-[#540A20] hover:from-[#96153A] hover:to-[#690D27] text-white py-3.5 rounded-2xl font-display font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-50 text-sm sm:text-base shadow-lg shadow-primary/25 cursor-pointer"
           >
             {status === "loading" ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
             টিকিট ও স্ট্যাটাস যাচাই করুন
@@ -485,7 +480,7 @@ export default function StatusPage() {
                         <button 
                           onClick={downloadPDF}
                           disabled={downloadLoading}
-                          className="w-full bg-gradient-to-r from-[#7C1232] to-[#590C22] hover:from-[#8F163A] hover:to-[#69102A] text-white py-4 rounded-2xl font-display font-bold flex items-center justify-center gap-3 shadow-lg transition-all active:scale-95 disabled:opacity-75 cursor-pointer"
+                          className="w-full bg-gradient-to-r from-[#7F1130] to-[#540A20] hover:from-[#96153A] hover:to-[#690D27] text-white py-4 rounded-2xl font-display font-bold flex items-center justify-center gap-3 shadow-lg transition-all active:scale-95 disabled:opacity-75 cursor-pointer"
                         >
                           {downloadLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
                           অফিসিয়াল PDF ডাউনলোড করুন
