@@ -102,8 +102,20 @@ export default function EventTimeline() {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-12">
-            <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          <div className="max-w-4xl mx-auto space-y-6 py-4">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="rounded-3xl bg-card border border-border/60 p-6 animate-pulse flex items-start gap-4"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-muted shrink-0" />
+                <div className="flex-1 space-y-2.5">
+                  <div className="h-4 w-24 rounded-full bg-muted" />
+                  <div className="h-5 w-48 rounded bg-muted" />
+                  <div className="h-3.5 w-3/4 rounded bg-muted" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : isLocked ? (
           /* LOCKED STATE: COMING SOON VIEW */

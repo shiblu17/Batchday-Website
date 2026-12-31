@@ -396,8 +396,27 @@ export default function Confessions() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center items-center h-64">
-          <Loader2 className="w-10 h-10 animate-spin text-rose-500" />
+        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 mt-8 px-2">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div
+              key={i}
+              className="break-inside-avoid rounded-2xl bg-card border border-border/60 p-6 space-y-4 animate-pulse"
+            >
+              <div className="flex items-center justify-between">
+                <div className="h-4 w-24 rounded-full bg-muted" />
+                <div className="h-3 w-14 rounded bg-muted" />
+              </div>
+              <div className="space-y-2">
+                <div className="h-4 w-full rounded bg-muted" />
+                <div className="h-4 w-5/6 rounded bg-muted" />
+                {i % 2 === 0 && <div className="h-4 w-2/3 rounded bg-muted" />}
+              </div>
+              <div className="flex gap-2 pt-2">
+                <div className="h-7 w-14 rounded-full bg-muted" />
+                <div className="h-7 w-14 rounded-full bg-muted" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : confessions.length === 0 ? (
         <div className="text-center py-24 bg-card/60 backdrop-blur rounded-[2.5rem] border border-border mt-8 mx-2 shadow-sm">

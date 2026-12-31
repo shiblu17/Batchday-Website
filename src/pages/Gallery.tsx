@@ -95,8 +95,13 @@ export default function GalleryPage() {
       </motion.div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className="aspect-[4/5] rounded-2xl bg-muted/70 border border-border/50 animate-pulse"
+            />
+          ))}
         </div>
       ) : photos.length === 0 ? (
         <div className="text-center py-28 bg-card/70 rounded-[2.5rem] border-2 border-dashed border-border mt-8 mx-2">

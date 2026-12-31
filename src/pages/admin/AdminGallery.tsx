@@ -115,10 +115,7 @@ export default function AdminGallery() {
       const formData = new FormData();
       formData.append("image", compressedFile);
 
-      const apiKey = "85164bf284c589b1ac8c2f2408fdc3f5";
-      if (!apiKey) throw new Error("ImgBB API Key is missing");
-
-      const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+      const res = await fetch("/api/upload-image", {
         method: "POST",
         body: formData,
       });

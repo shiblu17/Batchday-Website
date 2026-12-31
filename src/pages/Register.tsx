@@ -554,14 +554,13 @@ export default function RegisterPage() {
     try {
       let photoUrl: string | null = null;
 
-      // Upload photo if provided (ImgBB with Supabase Storage fallback)
+      // Upload photo if provided (ImgBB via server-side proxy with Supabase Storage fallback)
       if (photo) {
         const formData = new FormData();
         formData.append("image", photo);
-        const apiKey = "85164bf284c589b1ac8c2f2408fdc3f5";
 
         try {
-          const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+          const res = await fetch("/api/upload-image", {
             method: "POST",
             body: formData,
           });

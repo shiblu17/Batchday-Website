@@ -1,9 +1,49 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Html5Qrcode } from "html5-qrcode";
 import { motion, AnimatePresence } from "framer-motion";
-import { Camera, CheckCircle, XCircle, ScanLine, Loader2, RefreshCw, X, Shirt, Utensils } from "lucide-react";
+import { Camera, CheckCircle, XCircle, ScanLine, Loader2, RefreshCw, X, Shirt, Utensils, Users, Volume2, VolumeX } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+
+function playScannerTone(type: "success" | "warn" | "error") {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    const now = ctx.currentTime;
+    if (type === "success") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.setValueAtTime(880, now + 0.08);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    } else if (type === "warn") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    } else {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(160, now + 0.2);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    }
+  } catch {
+    // Ignore audio errors on restricted devices
+  }
+}
 
 interface ScanResult {
   found: boolean;
@@ -25,7 +65,28 @@ export default function AdminScanner() {
   const [isScanning, setIsScanning] = useState(false);
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const [scanCount, setScanCount] = useState(0);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [liveStats, setLiveStats] = useState({ attended: 0, tshirt: 0, food: 0, total: 0 });
   const [result, setResult] = useState<ScanResult | null>(null);
+
+  const fetchLiveStats = useCallback(async () => {
+    const { data, error } = await supabase
+      .from("registrations")
+      .select("attended, tshirt_claimed, food_claimed, status")
+      .in("status", ["verified", "approved"]);
+    if (!error && data) {
+      setLiveStats({
+        total: data.length,
+        attended: data.filter((r) => Boolean(r.attended)).length,
+        tshirt: data.filter((r) => Boolean(r.tshirt_claimed)).length,
+        food: data.filter((r) => Boolean(r.food_claimed)).length,
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    void fetchLiveStats();
+  }, [fetchLiveStats]);
 
   const lookupQR = useCallback(async (code: string) => {
     const roll = code.replace("JU52-", "").trim();
@@ -61,7 +122,9 @@ export default function AdminScanner() {
       if (!reg.attended) {
         await supabase.from("registrations").update({ attended: true }).eq("roll", roll);
         setScanCount((c) => c + 1);
+        setLiveStats((prev) => ({ ...prev, attended: prev.attended + 1 }));
       }
+      if (soundEnabled) playScannerTone(reg.attended ? "warn" : "success");
       if (typeof navigator !== "undefined" && navigator.vibrate) {
         navigator.vibrate(reg.attended ? [60, 40, 60] : 120);
       }
@@ -78,12 +141,14 @@ export default function AdminScanner() {
         foodClaimed: Boolean(reg.food_claimed),
         status: "not_verified",
       });
+      if (soundEnabled) playScannerTone("error");
       toast({ title: "❌ Payment not verified", variant: "destructive" });
     } else {
       setResult({ found: false });
+      if (soundEnabled) playScannerTone("error");
       toast({ title: "❌ Registration not found", variant: "destructive" });
     }
-  }, [toast]);
+  }, [toast, soundEnabled]);
 
   const toggleClaimToken = async (field: "tshirt" | "food") => {
     if (!result?.roll || (result.status !== "success" && result.status !== "already")) return;
@@ -112,6 +177,12 @@ export default function AdminScanner() {
           }
         : null
     );
+    setLiveStats((prev) => ({
+      ...prev,
+      tshirt: isTshirt ? Math.max(0, prev.tshirt + (nextValue ? 1 : -1)) : prev.tshirt,
+      food: !isTshirt ? Math.max(0, prev.food + (nextValue ? 1 : -1)) : prev.food,
+    }));
+    if (soundEnabled) playScannerTone("success");
     toast({
       title: isTshirt
         ? nextValue
@@ -186,7 +257,7 @@ export default function AdminScanner() {
 
   return (
     <div className="max-w-lg mx-auto p-4">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex justify-between items-center mb-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-primary">QR Scanner</h1>
           {scanCount > 0 && (
@@ -195,12 +266,53 @@ export default function AdminScanner() {
             </p>
           )}
         </div>
-        <button 
-          onClick={() => { void startScanner(); }}
-          className="p-3 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-all"
-        >
-          <RefreshCw className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSoundEnabled((s) => !s)}
+            title={soundEnabled ? "Mute scanner chime" : "Enable scanner chime"}
+            aria-label={soundEnabled ? "Mute scanner chime" : "Enable scanner chime"}
+            className="p-3 rounded-full bg-card border border-border text-foreground hover:bg-muted transition-all cursor-pointer"
+          >
+            {soundEnabled ? <Volume2 className="h-5 w-5 text-primary" /> : <VolumeX className="h-5 w-5 text-muted-foreground" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void startScanner();
+              void fetchLiveStats();
+            }}
+            aria-label="Restart scanner and refresh stats"
+            className="p-3 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-all cursor-pointer"
+          >
+            <RefreshCw className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Live Gate Stats Bar */}
+      <div className="grid grid-cols-3 gap-2.5 mb-5">
+        <div className="rounded-2xl bg-card border border-border p-3 text-center shadow-sm">
+          <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <Users className="w-3 h-3 text-primary" /> Checked In
+          </div>
+          <p className="font-mono text-lg font-extrabold text-foreground mt-0.5">
+            {liveStats.attended}
+            <span className="text-[11px] font-medium text-muted-foreground">/{liveStats.total}</span>
+          </p>
+        </div>
+        <div className="rounded-2xl bg-card border border-border p-3 text-center shadow-sm">
+          <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <Shirt className="w-3 h-3 text-amber-600" /> T-Shirts
+          </div>
+          <p className="font-mono text-lg font-extrabold text-foreground mt-0.5">{liveStats.tshirt}</p>
+        </div>
+        <div className="rounded-2xl bg-card border border-border p-3 text-center shadow-sm">
+          <div className="flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+            <Utensils className="w-3 h-3 text-emerald-600" /> Food
+          </div>
+          <p className="font-mono text-lg font-extrabold text-foreground mt-0.5">{liveStats.food}</p>
+        </div>
       </div>
 
       {/* bKash Style Custom Scanner UI */}

@@ -7,6 +7,7 @@ import {
   Heart, Phone
 } from "lucide-react";
 import EventTimeline from "@/components/EventTimeline";
+import LiveEventBanner from "@/components/LiveEventBanner";
 import LeaderboardCard from "@/components/LeaderboardCard";
 import { supabase } from "@/integrations/supabase/client";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
@@ -238,6 +239,9 @@ export default function Index() {
           <AlponaBorderRibbon />
         </div>
       </section>
+
+      {/* Compact Next Up / Live Event Banner (auto-hides when timeline is locked) */}
+      <LiveEventBanner />
 
       {/* Event Info Cards */}
       <section className="relative z-10 -mt-8 pb-8 md:pb-12">

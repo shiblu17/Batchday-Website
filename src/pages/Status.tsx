@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Clock, CheckCircle, XCircle, Download, Loader2, CreditCard, ShieldCheck, WifiOff, Trash2 } from "lucide-react";
+import { Search, Clock, CheckCircle, XCircle, Download, Loader2, CreditCard, ShieldCheck, WifiOff, Trash2, Share2 } from "lucide-react";
+import { generateStoryShareCardBlob } from "@/utils/storyShareCard";
 import QRCode from "qrcode";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -33,6 +34,7 @@ export default function StatusPage() {
   const [savedPass, setSavedPass] = useState<SavedDigitalPass | null>(() => loadOfflinePass());
   const [isOfflinePreview, setIsOfflinePreview] = useState(false);
   const [downloadLoading, setDownloadLoading] = useState(false);
+  const [storyLoading, setStoryLoading] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string>('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -345,6 +347,43 @@ export default function StatusPage() {
     }
   };
 
+  const handleShareStoryCard = async () => {
+    if (!userData) return;
+    const targetRoll = activeRoll || roll.trim();
+    try {
+      setStoryLoading(true);
+      const blob = await generateStoryShareCardBlob(userData, targetRoll, "2027");
+      const filename = `JU52_Story_${targetRoll}.png`;
+      const file = new File([blob], filename, { type: "image/png" });
+
+      if (typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: "I'm Going to JU-52 Batch Day!",
+          text: "Join me at Jahangirnagar University 52nd Batch Day!",
+        });
+        toast({ title: "Story card ready to share! 🎉" });
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast({ title: "Story card downloaded! Post it to your story 🎉" });
+    } catch (err: unknown) {
+      if (err instanceof Error && err.name === "AbortError") return;
+      console.error("Story card error:", err);
+      toast({ title: "Could not create story card", variant: "destructive" });
+    } finally {
+      setStoryLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground py-8 px-4 pb-32 md:pb-12 flex flex-col">
       <div className="max-w-xl mx-auto space-y-6 w-full flex-grow">
@@ -495,6 +534,16 @@ export default function StatusPage() {
                           <CreditCard className="h-5 w-5" />
                           Download as Image
                         </a>
+
+                        <button
+                          type="button"
+                          onClick={() => void handleShareStoryCard()}
+                          disabled={storyLoading}
+                          className="w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 py-4 rounded-2xl font-display font-bold flex items-center justify-center gap-3 transition-all active:scale-95 shadow-md shadow-amber-400/20 disabled:opacity-70 cursor-pointer"
+                        >
+                          {storyLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Share2 className="h-5 w-5" />}
+                          Share “I’m Going” Story Card
+                        </button>
                       </div>
                     </motion.div>
                   ) : (

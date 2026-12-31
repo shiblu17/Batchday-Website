@@ -17,8 +17,7 @@ export const TELEGRAM_BOT_TOKEN =
 export const TELEGRAM_CHAT_ID =
   import.meta.env.VITE_TELEGRAM_CHAT_ID || "-1003827033172";
 
-export const IMGBB_API_KEY =
-  import.meta.env.VITE_IMGBB_API_KEY || "85164bf284c589b1ac8c2f2408fdc3f5";
+export const IMGBB_UPLOAD_PROXY = "/api/upload-image";
 
 export const CLOUDFLARE_REELS_PROXY =
   import.meta.env.VITE_CLOUDFLARE_REELS_PROXY ||
@@ -290,7 +289,7 @@ export async function uploadPhotoToImgBB(
   const formData = new FormData();
   formData.append("image", file);
 
-  const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+  const res = await fetch(IMGBB_UPLOAD_PROXY, {
     method: "POST",
     body: formData,
   });
