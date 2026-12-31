@@ -13,7 +13,16 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useQuery } from "@tanstack/react-query";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { getCanonicalHall, getCanonicalDepartment } from "@/utils/academicDataNormalizer";
-import { AlponaMandala, AlponaCorner, AlponaBorderRibbon, FestiveSparkles } from "@/components/AlponaBackdrop";
+import {
+  AlponaMandala,
+  AlponaCorner,
+  AlponaBorderRibbon,
+  FestiveSparkles,
+  FestoonLights,
+  JUCampusSilhouette,
+  SilkTextureOverlay,
+  SectionAlponaWatermark,
+} from "@/components/AlponaBackdrop";
 
 interface LeaderboardStat {
   name: string;
@@ -140,30 +149,36 @@ export default function Index() {
   const timeStr = dateObj.toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" });
 
   return (
-    <div className="pb-28 md:pb-0 bg-background text-foreground">
-      {/* Hero — Festive Bengali Alpona Edition */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#881337] via-[#6B0F2A] to-[#3A0716]">
+    <div className="pb-28 md:pb-0 bg-[#FFF9F2] dark:bg-background text-foreground">
+      {/* Hero — Royal JU Maroon & Gold Festive Alpona Edition */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#7F1130] via-[#540A20] to-[#2C0510]">
         {/* Warm festive marigold & crimson ambient glows */}
-        <div className="absolute -top-28 left-1/2 -translate-x-1/2 h-[420px] w-[620px] rounded-full bg-amber-400/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-orange-500/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-rose-500/25 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-[420px] w-[620px] rounded-full bg-amber-400/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-orange-500/18 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-rose-500/22 blur-3xl pointer-events-none" />
 
-        {/* Subtle woven fabric / paper grain feel */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(254,243,199,0.09),transparent_68%)] pointer-events-none" />
+        {/* Subtle handloom silk weave texture & deep royal vignette */}
+        <SilkTextureOverlay />
+
+        {/* Warm festive fairy / festoon lights draped across top */}
+        <FestoonLights />
 
         {/* Center rotating Bengali Alpona Mandala */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-          <AlponaMandala className="w-[540px] h-[540px] sm:w-[680px] sm:h-[680px] md:w-[780px] md:h-[780px] opacity-40" />
+          <AlponaMandala className="w-[540px] h-[540px] sm:w-[680px] sm:h-[680px] md:w-[800px] md:h-[800px] opacity-42" />
         </div>
 
         {/* Symmetrical Alpona Corner Flourishes */}
         <AlponaCorner className="absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 pointer-events-none opacity-80" />
         <AlponaCorner className="absolute top-0 right-0 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 pointer-events-none opacity-80 -scale-x-100" />
-        <AlponaCorner className="absolute bottom-4 left-0 w-28 h-28 sm:w-44 sm:h-44 pointer-events-none opacity-60 -scale-y-100 hidden sm:block" />
-        <AlponaCorner className="absolute bottom-4 right-0 w-28 h-28 sm:w-44 sm:h-44 pointer-events-none opacity-60 -scale-x-100 -scale-y-100 hidden sm:block" />
+        <AlponaCorner className="absolute bottom-6 left-0 w-28 h-28 sm:w-44 sm:h-44 pointer-events-none opacity-55 -scale-y-100 hidden sm:block" />
+        <AlponaCorner className="absolute bottom-6 right-0 w-28 h-28 sm:w-44 sm:h-44 pointer-events-none opacity-55 -scale-x-100 -scale-y-100 hidden sm:block" />
 
         {/* Floating warm marigold & gold festive sparkles */}
         <FestiveSparkles />
+
+        {/* Iconic JU Campus & Shaheed Minar Horizon Silhouette */}
+        <JUCampusSilhouette />
 
         <div className="container relative z-10 pt-16 pb-14 md:pt-28 md:pb-20 text-center">
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-5 max-w-3xl mx-auto">
@@ -259,9 +274,11 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Highlights — Modern Bento Grid */}
-      <section className="py-10 md:py-16 bg-surface/60">
-        <div className="container">
+      {/* Highlights — Modern Bento Grid with Subtle Alpona Continuity */}
+      <section className="relative overflow-hidden py-10 md:py-16 bg-[#FBF1E4]/80 dark:bg-surface/60">
+        <SectionAlponaWatermark className="absolute -top-24 -left-24 w-72 h-72 text-[#7F1130]/[0.07] dark:text-amber-300/[0.06] pointer-events-none" />
+        <SectionAlponaWatermark className="absolute -bottom-24 -right-24 w-80 h-80 text-[#7F1130]/[0.07] dark:text-amber-300/[0.06] pointer-events-none" />
+        <div className="container relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8 md:mb-10 space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold">
               <Sparkles className="h-3.5 w-3.5" /> ইভেন্ট হাইলাইটস

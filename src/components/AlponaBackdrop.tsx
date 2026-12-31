@@ -181,3 +181,172 @@ export function FestiveSparkles() {
     </div>
   );
 }
+
+const FESTOON_BULBS = [
+  { x: 60, y: 26, delay: 0.1 },
+  { x: 140, y: 42, delay: 0.7 },
+  { x: 220, y: 48, delay: 1.3 },
+  { x: 300, y: 40, delay: 0.4 },
+  { x: 380, y: 24, delay: 1.0 },
+  { x: 460, y: 40, delay: 1.6 },
+  { x: 540, y: 48, delay: 0.2 },
+  { x: 620, y: 42, delay: 0.9 },
+  { x: 700, y: 26, delay: 1.4 },
+  { x: 780, y: 42, delay: 0.5 },
+  { x: 860, y: 48, delay: 1.1 },
+  { x: 940, y: 40, delay: 1.8 },
+  { x: 1020, y: 24, delay: 0.3 },
+  { x: 1100, y: 40, delay: 0.8 },
+  { x: 1180, y: 48, delay: 1.5 },
+  { x: 1260, y: 42, delay: 0.6 },
+  { x: 1340, y: 26, delay: 1.2 },
+];
+
+export function FestoonLights() {
+  return (
+    <div className="absolute inset-x-0 top-0 h-24 overflow-hidden pointer-events-none select-none z-[1]" aria-hidden="true">
+      <svg
+        viewBox="0 0 1400 90"
+        preserveAspectRatio="none"
+        fill="none"
+        className="w-full h-full"
+      >
+        <defs>
+          <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fef9c3" stopOpacity="1" />
+            <stop offset="35%" stopColor="#fbbf24" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        {/* Draped golden wire */}
+        <path
+          d="M0 10 Q190 76 380 22 T700 24 T1020 22 T1400 10"
+          stroke="#fde68a"
+          strokeWidth="1.2"
+          strokeOpacity="0.45"
+        />
+
+        {FESTOON_BULBS.map((b, i) => (
+          <g key={i}>
+            <line x1={b.x} y1={b.y - 6} x2={b.x} y2={b.y} stroke="#fde68a" strokeWidth="1" strokeOpacity="0.5" />
+            <motion.circle
+              cx={b.x}
+              cy={b.y + 4}
+              r={18}
+              fill="url(#bulbGlow)"
+              animate={{ opacity: [0.35, 0.85, 0.35] }}
+              transition={{ duration: 2.8 + (i % 3) * 0.6, delay: b.delay, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.circle
+              cx={b.x}
+              cy={b.y + 4}
+              r={3.5}
+              fill="#fef9c3"
+              animate={{ opacity: [0.7, 1, 0.7] }}
+              transition={{ duration: 2.8 + (i % 3) * 0.6, delay: b.delay, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+export function JUCampusSilhouette() {
+  return (
+    <div className="absolute inset-x-0 bottom-7 h-28 sm:h-36 overflow-hidden pointer-events-none select-none" aria-hidden="true">
+      <svg
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        fill="none"
+        className="w-full h-full"
+      >
+        <defs>
+          <linearGradient id="juSilhouetteGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fde68a" stopOpacity="0.16" />
+            <stop offset="55%" stopColor="#3b0716" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#2c0510" stopOpacity="0.88" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 160 L0 120 Q45 96 90 120 Q125 88 165 116 L210 118 L225 96 L248 96 L260 118 L340 118
+             Q375 94 415 118 Q445 102 475 122 L570 122
+             L595 72 L612 64 L624 122 L642 42 L658 34 L672 122
+             L692 12 L714 12 L732 122
+             L752 34 L768 42 L786 122 L800 64 L817 72 L842 122
+             L945 122 Q980 96 1025 118 Q1065 86 1110 116
+             L1165 118 L1182 92 L1205 92 L1220 118 L1280 118
+             Q1325 90 1370 116 Q1405 100 1440 118 L1440 160 Z"
+          fill="url(#juSilhouetteGrad)"
+        />
+        {/* Subtle golden rim outline along the campus skyline */}
+        <path
+          d="M0 120 Q45 96 90 120 Q125 88 165 116 L210 118 L225 96 L248 96 L260 118 L340 118
+             Q375 94 415 118 Q445 102 475 122 L570 122
+             L595 72 L612 64 L624 122 L642 42 L658 34 L672 122
+             L692 12 L714 12 L732 122
+             L752 34 L768 42 L786 122 L800 64 L817 72 L842 122
+             L945 122 Q980 96 1025 118 Q1065 86 1110 116
+             L1165 118 L1182 92 L1205 92 L1220 118 L1280 118
+             Q1325 90 1370 116 Q1405 100 1440 118"
+          stroke="#fde68a"
+          strokeWidth="1.2"
+          strokeOpacity="0.28"
+        />
+      </svg>
+    </div>
+  );
+}
+
+export function SilkTextureOverlay() {
+  return (
+    <>
+      {/* Subtle handloom silk cross-weave grain */}
+      <div
+        className="absolute inset-0 opacity-[0.06] pointer-events-none mix-blend-overlay"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `repeating-linear-gradient(45deg, rgba(254,243,199,0.5) 0, rgba(254,243,199,0.5) 1px, transparent 1px, transparent 10px),
+                            repeating-linear-gradient(-45deg, rgba(254,243,199,0.35) 0, rgba(254,243,199,0.35) 1px, transparent 1px, transparent 10px)`,
+        }}
+      />
+      {/* Deep royal vignette framing */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        aria-hidden="true"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 42%, rgba(28, 3, 10, 0.55) 100%)",
+        }}
+      />
+    </>
+  );
+}
+
+export function SectionAlponaWatermark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 360 360"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="180" cy="180" r="165" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5 8" />
+      <circle cx="180" cy="180" r="142" stroke="currentColor" strokeWidth="1.8" />
+      {Array.from({ length: 12 }).map((_, i) => (
+        <g key={i} transform={`rotate(${i * 30} 180 180)`}>
+          <path
+            d="M180 34 C196 60 196 86 180 106 C164 86 164 60 180 34 Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          />
+          <circle cx="180" cy="48" r="2.5" fill="currentColor" />
+        </g>
+      ))}
+      <circle cx="180" cy="180" r="68" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="180" cy="180" r="32" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
