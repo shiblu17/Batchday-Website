@@ -298,64 +298,65 @@ const LudoGame = () => {
 
   if (!mode) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-orange-50 gap-12 p-6 animate-in fade-in duration-700">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#2a1810] via-[#1c100a] to-[#120a06] text-amber-50 gap-12 p-6 animate-in fade-in duration-700 relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.12)_0%,transparent_65%)]" />
         <Navbar />
-        <div className="text-center relative">
-          <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse" />
-          <div className="text-8xl mb-6 transform hover:rotate-12 transition-transform cursor-pointer drop-shadow-xl">🎲</div>
-          <h1 className="text-6xl font-black text-gray-900 mb-4 tracking-tighter">
-            JU Ludo <span className="text-primary italic">King</span>
+        <div className="text-center relative z-10">
+          <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-56 h-56 bg-amber-500/15 rounded-full blur-3xl -z-10 animate-pulse" />
+          <div className="text-8xl mb-6 transform hover:rotate-12 transition-transform cursor-pointer drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]">🎲</div>
+          <h1 className="font-display text-6xl font-black text-amber-50 mb-4 tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+            JU Ludo <span className="text-amber-400 italic">King</span>
           </h1>
-          <p className="text-gray-500 text-xl font-medium">Choose a game mode below</p>
+          <p className="text-amber-200/70 text-xl font-medium">Choose a game mode below</p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-6 w-full max-w-lg">
+        <div className="flex flex-col sm:flex-row gap-6 w-full max-w-lg relative z-10">
           {showMultiplayerMenu ? (
-            <div className="w-full flex flex-col gap-4 animate-in slide-in-from-right">
+            <div className="w-full flex flex-col gap-4 animate-in slide-in-from-right bg-[#2b1810]/85 backdrop-blur-md p-6 rounded-3xl border border-amber-500/25 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
               <div className="flex gap-2">
                 <Input 
                   placeholder="Enter 4-letter Room Code" 
                   value={joinCodeInput} 
                   onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
                   maxLength={4}
-                  className="text-center text-xl font-bold uppercase tracking-widest h-16 rounded-2xl"
+                  className="font-mono text-center text-xl font-bold uppercase tracking-widest h-16 rounded-2xl bg-[#180d08] border-amber-500/30 text-amber-300 placeholder:text-amber-200/30"
                 />
                 <Button 
                   onClick={handleJoinRoom}
                   disabled={joinCodeInput.length !== 4}
-                  className="h-16 px-8 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold"
+                  className="h-16 px-8 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold"
                 >
                   Join
                 </Button>
               </div>
-              <div className="text-center text-gray-500 font-bold">OR</div>
+              <div className="text-center text-amber-200/50 font-mono text-xs tracking-widest font-bold">OR</div>
               <Button 
                 onClick={() => startGame('multiplayer')} 
-                className="h-16 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-lg shadow-lg"
+                className="h-16 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-amber-950 font-display font-black text-lg shadow-lg shadow-amber-900/40"
               >
                 Create New Room
               </Button>
-              <Button variant="ghost" onClick={() => setShowMultiplayerMenu(false)}>Cancel</Button>
+              <Button variant="ghost" className="text-amber-200/70 hover:text-amber-100 hover:bg-amber-500/10" onClick={() => setShowMultiplayerMenu(false)}>Cancel</Button>
             </div>
           ) : (
             <>
               <Button 
                 onClick={() => startGame(2)} 
                 size="lg" 
-                className="flex-1 py-10 text-2xl font-black rounded-[32px] bg-white text-gray-800 border-4 border-gray-100 hover:border-primary hover:bg-primary/5 transition-all shadow-xl"
+                className="flex-1 py-10 text-2xl font-display font-black rounded-[28px] bg-gradient-to-b from-[#3d2316] to-[#26150c] text-amber-100 border-2 border-amber-500/30 hover:border-amber-400 hover:shadow-[0_0_28px_rgba(251,191,36,0.25)] transition-all shadow-[0_14px_30px_rgba(0,0,0,0.45)]"
               >
                 👥 2 Players
               </Button>
               <Button 
                 onClick={() => startGame(4)} 
                 size="lg" 
-                className="flex-1 py-10 text-2xl font-black rounded-[32px] bg-white text-gray-800 border-4 border-gray-100 hover:border-primary hover:bg-primary/5 transition-all shadow-xl"
+                className="flex-1 py-10 text-2xl font-display font-black rounded-[28px] bg-gradient-to-b from-[#3d2316] to-[#26150c] text-amber-100 border-2 border-amber-500/30 hover:border-amber-400 hover:shadow-[0_0_28px_rgba(251,191,36,0.25)] transition-all shadow-[0_14px_30px_rgba(0,0,0,0.45)]"
               >
                 👥👥 4 Players
               </Button>
               <Button 
                 onClick={() => setShowMultiplayerMenu(true)} 
                 size="lg" 
-                className="flex-1 py-10 text-2xl font-black rounded-[32px] bg-gradient-to-r from-indigo-500 to-purple-600 text-white border-4 border-transparent hover:opacity-90 transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)]"
+                className="flex-1 py-10 text-2xl font-display font-black rounded-[28px] bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-amber-950 border-2 border-amber-200/60 hover:brightness-110 transition-all shadow-[0_0_28px_rgba(245,158,11,0.4)]"
               >
                 🌐 Play Online
               </Button>
@@ -363,8 +364,8 @@ const LudoGame = () => {
           )}
         </div>
         
-        <div className="max-w-md text-center px-6">
-          <p className="text-sm text-gray-400 font-medium leading-relaxed">
+        <div className="max-w-md text-center px-6 relative z-10">
+          <p className="text-sm text-amber-200/55 font-medium leading-relaxed">
             Jump into a fun Ludo battle with friends or AI — complete with smooth gameplay and sound effects!
           </p>
         </div>
@@ -375,35 +376,38 @@ const LudoGame = () => {
   const diceDisplay = isRolling ? displayDice : (diceValue ?? 1);
 
   return (
-    <div className="min-h-screen flex flex-col items-center bg-[#FDFCFB] pb-10">
+    <div className="min-h-screen flex flex-col items-center pb-12 relative overflow-x-hidden bg-[radial-gradient(ellipse_at_top,#3c2415_0%,#24140c_55%,#140b06_100%)] text-amber-50">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(251,191,36,0.08)_0%,transparent_60%)]" />
       <Navbar />
 
       {mode === 'multiplayer' && roomId && (
         <div className="w-full flex justify-center mt-4 px-4 relative z-10">
-          <div className="bg-white/80 backdrop-blur-md px-6 py-3 rounded-full border border-indigo-100 shadow-md flex items-center gap-3">
-            <span className="text-gray-500 font-bold text-sm">Room Code:</span>
-            <span className="font-black text-2xl tracking-widest text-indigo-600">{roomId}</span>
+          <div className="bg-[#2b1810]/85 backdrop-blur-md px-6 py-2.5 rounded-full border border-amber-400/35 shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex items-center gap-3">
+            <span className="text-amber-200/70 font-mono uppercase tracking-wider font-bold text-xs">Room Code</span>
+            <span className="font-mono font-black text-2xl tracking-[0.2em] text-amber-300">{roomId}</span>
           </div>
         </div>
       )}
       
       {/* Header */}
-      <div className="w-full max-w-4xl px-4 py-4 flex items-center justify-between mt-4">
+      <div className="w-full max-w-4xl px-4 py-4 flex items-center justify-between mt-4 relative z-10">
         <div className="flex items-center gap-3">
-          <div className="bg-white shadow-md w-10 h-10 rounded-xl flex items-center justify-center border border-gray-100 text-xl">🎲</div>
-          <h1 className="text-2xl font-black text-gray-800 tracking-tight">JU Ludo King</h1>
+          <div className="bg-gradient-to-br from-amber-400/20 to-amber-900/40 shadow-[0_4px_14px_rgba(0,0,0,0.4)] w-10 h-10 rounded-xl flex items-center justify-center border border-amber-400/35 text-xl">🎲</div>
+          <h1 className="font-display text-2xl font-black text-amber-50 tracking-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
+            JU Ludo <span className="text-amber-400 italic">King</span>
+          </h1>
         </div>
         <Button 
           variant="outline" 
           onClick={restartGame}
-          className="rounded-full px-6 font-bold text-gray-600 border-gray-200 hover:bg-gray-50 bg-white"
+          className="rounded-full px-6 font-display font-bold text-amber-100 border-amber-400/35 hover:bg-amber-500/20 hover:text-white bg-[#2c1910]/80 backdrop-blur-sm shadow-md"
         >
           Reset Game
         </Button>
       </div>
 
       {/* Game grid container */}
-      <div className="w-full flex flex-col items-center gap-6 px-4" style={{ maxWidth: 'min(650px, 98vmin)' }}>
+      <div className="w-full flex flex-col items-center gap-6 px-4 relative z-10" style={{ maxWidth: 'min(660px, 98vmin)' }}>
         
         {/* Top players row */}
         <div className="w-full flex justify-between items-end">
@@ -429,21 +433,23 @@ const LudoGame = () => {
           />
         </div>
 
-        {/* Board with drop shadow */}
-        <div className="w-full relative z-10">
-          <LudoBoard
-            tokens={tokens}
-            activePlayers={activePlayers}
-            paths={paths}
-            validMoveTokens={validMoves}
-            currentPlayer={currentPlayer}
-            onTokenClick={handleTokenClick}
-          />
+        {/* Board with warm royal wood/velvet frame */}
+        <div className="w-full relative z-10 p-2.5 sm:p-3.5 rounded-[28px] bg-gradient-to-br from-[#6b3f22] via-[#4a2915] to-[#2c160a] border-2 border-amber-400/40 shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_2px_4px_rgba(255,215,150,0.28),inset_0_-4px_10px_rgba(0,0,0,0.6)]">
+          <div className="rounded-[20px] p-1.5 sm:p-2 bg-gradient-to-b from-[#1f0f09] to-[#2e160d] ring-1 ring-amber-300/25 shadow-[inset_0_4px_16px_rgba(0,0,0,0.75)]">
+            <LudoBoard
+              tokens={tokens}
+              activePlayers={activePlayers}
+              paths={paths}
+              validMoveTokens={validMoves}
+              currentPlayer={currentPlayer}
+              onTokenClick={handleTokenClick}
+            />
+          </div>
           
           {/* Instruction tooltip */}
           {diceRolled && validMoves.length > 0 && !isMoving && (
-            <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 animate-bounce flex items-center gap-2 bg-primary/90 text-white px-5 py-2 rounded-full text-sm font-bold shadow-xl border-2 border-white/20 whitespace-nowrap">
-              Go ahead, move your token! ✨
+            <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 animate-bounce flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 text-amber-950 px-5 py-2 rounded-full text-xs sm:text-sm font-mono font-black tracking-wide uppercase shadow-[0_8px_24px_rgba(245,158,11,0.45)] border border-amber-200/70 whitespace-nowrap">
+              Move your token ✨
             </div>
           )}
         </div>

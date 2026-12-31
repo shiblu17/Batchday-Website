@@ -14,6 +14,41 @@ interface PathBlock {
   hasCrystal: boolean;
 }
 
+interface TrailPoint {
+  x: number;
+  y: number;
+}
+
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  maxLife: number;
+  size: number;
+  color: string;
+}
+
+interface RingEffect {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  life: number;
+  maxLife: number;
+  color: string;
+}
+
+interface FloatingText {
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+  life: number;
+  maxLife: number;
+}
+
 const CANVAS_WIDTH = 400;
 const CANVAS_HEIGHT = 600;
 const BLOCK_SIZE = 36;
@@ -40,6 +75,47 @@ export default function ZigZag() {
   const pathBlocks = useRef<PathBlock[]>([]);
   const isFalling = useRef(false);
   const fallVy = useRef(0);
+
+  // Visual Juice Refs
+  const scoreRef = useRef(0);
+  const trail = useRef<TrailPoint[]>([]);
+  const particles = useRef<Particle[]>([]);
+  const rings = useRef<RingEffect[]>([]);
+  const floatingTexts = useRef<FloatingText[]>([]);
+  const shakeIntensity = useRef(0);
+  const animTime = useRef(0);
+
+  useEffect(() => {
+    scoreRef.current = score;
+  }, [score]);
+
+  const spawnBurst = useCallback((x: number, y: number, color: string, count: number, speedScale = 1, withRing = true) => {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = (1.2 + Math.random() * 2.6) * speedScale;
+      particles.current.push({
+        x,
+        y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        life: 0,
+        maxLife: 20 + Math.floor(Math.random() * 14),
+        size: 1.6 + Math.random() * 2.6,
+        color,
+      });
+    }
+    if (withRing) {
+      rings.current.push({
+        x,
+        y,
+        radius: 5,
+        maxRadius: 32 * speedScale,
+        life: 0,
+        maxLife: 24,
+        color,
+      });
+    }
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("zigzag_highscore");
@@ -102,6 +178,12 @@ export default function ZigZag() {
     fallVy.current = 0;
     ballDirection.current = "right";
     cameraY.current = 0;
+    trail.current = [];
+    particles.current = [];
+    rings.current = [];
+    floatingTexts.current = [];
+    shakeIntensity.current = 0;
+    scoreRef.current = 0;
     setScore(0);
     hasSubmittedScore.current = false;
     spawnInitialPath();
@@ -112,8 +194,9 @@ export default function ZigZag() {
     if (gameState !== "playing" || isFalling.current) return;
 
     ballDirection.current = ballDirection.current === "right" ? "left" : "right";
+    spawnBurst(ballX.current, ballY.current, "#fde047", 7, 0.85, false);
     audioSystem.playClick();
-  }, [gameState]);
+  }, [gameState, spawnBurst]);
 
   // Main Render & Physics
   useEffect(() => {
@@ -130,8 +213,31 @@ export default function ZigZag() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const render = () => {
-      ctx.fillStyle = "#090d16";
+      animTime.current += 1;
+      const t = animTime.current;
+
+      // Dynamic sky/atmosphere gradient shifting subtly as score climbs
+      const skyPhase = (scoreRef.current * 0.08) % 360;
+      const topHue = (224 + skyPhase * 0.45) % 360;
+      const midHue = (232 + skyPhase * 0.55) % 360;
+      const botHue = (248 + skyPhase * 0.65) % 360;
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
+      skyGrad.addColorStop(0, `hsl(${topHue}, 44%, 13%)`);
+      skyGrad.addColorStop(0.55, `hsl(${midHue}, 48%, 9%)`);
+      skyGrad.addColorStop(1, `hsl(${botHue}, 52%, 5%)`);
+      ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+      // Subtle atmospheric stars / dust motes
+      ctx.fillStyle = "rgba(226, 232, 240, 0.16)";
+      for (let i = 0; i < 18; i++) {
+        const sx = ((i * 73 + 29) % CANVAS_WIDTH);
+        const sy = ((i * 97 + t * 0.18 + cameraY.current * -0.08) % CANVAS_HEIGHT + CANVAS_HEIGHT) % CANVAS_HEIGHT;
+        const r = i % 3 === 0 ? 1.6 : 1;
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       if (gameState === "playing") {
         if (!isFalling.current) {
@@ -142,6 +248,10 @@ export default function ZigZag() {
             ballX.current -= SPEED;
           }
           ballY.current -= SPEED; // Always moving upwards in screen coords
+
+          // Record ball glow trail
+          trail.current.push({ x: ballX.current, y: ballY.current });
+          if (trail.current.length > 16) trail.current.shift();
 
           // Camera follow
           const targetCamY = ballY.current - CANVAS_HEIGHT / 2;
@@ -158,6 +268,8 @@ export default function ZigZag() {
             // Ball fell off the edge!
             isFalling.current = true;
             fallVy.current = 2;
+            shakeIntensity.current = 8.5;
+            spawnBurst(ballX.current, ballY.current, "#f43f5e", 16, 1.15, true);
             audioSystem.playGameOver();
           }
 
@@ -167,6 +279,8 @@ export default function ZigZag() {
               const dist = Math.hypot(b.x - ballX.current, b.y - ballY.current);
               if (dist < BALL_RADIUS + 12) {
                 b.hasCrystal = false;
+                spawnBurst(b.x, b.y, "#fb7185", 16, 1.15, true);
+                floatingTexts.current.push({ x: b.x, y: b.y - 10, text: "+2", color: "#fda4af", life: 0, maxLife: 32 });
                 audioSystem.playCoin();
                 setScore((s) => s + 2);
               }
@@ -207,48 +321,220 @@ export default function ZigZag() {
       }
 
       ctx.save();
+      if (shakeIntensity.current > 0.1) {
+        const sxOff = (Math.random() - 0.5) * shakeIntensity.current * 2;
+        const syOff = (Math.random() - 0.5) * shakeIntensity.current * 2;
+        ctx.translate(sxOff, syOff);
+        shakeIntensity.current *= 0.85;
+      } else {
+        shakeIntensity.current = 0;
+      }
       ctx.translate(0, -cameraY.current);
 
-      // Draw Isometric Path Blocks
-      pathBlocks.current.forEach((block) => {
-        const bx = block.x - BLOCK_SIZE / 2;
-        const by = block.y - BLOCK_SIZE / 2;
+      // Draw Isometric 3D-Shaded Path Blocks
+      const half = BLOCK_SIZE / 2;
+      const depth = 13;
+      const tileHue = (205 + skyPhase * 0.25) % 360;
 
-        ctx.fillStyle = "#1e293b";
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 6;
+      pathBlocks.current.forEach((block) => {
+        const cx = block.x;
+        const cy = block.y;
+
+        // Distinct 3D left face
+        ctx.fillStyle = `hsl(${tileHue}, 36%, 20%)`;
         ctx.beginPath();
-        ctx.roundRect(bx, by, BLOCK_SIZE, BLOCK_SIZE, 4);
+        ctx.moveTo(cx - half, cy);
+        ctx.lineTo(cx, cy + half * 0.7);
+        ctx.lineTo(cx, cy + half * 0.7 + depth);
+        ctx.lineTo(cx - half, cy + depth);
+        ctx.closePath();
         ctx.fill();
 
-        // 3D Depth bottom
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(bx, by + BLOCK_SIZE - 4, BLOCK_SIZE, 6);
+        // Distinct 3D right face (darker shadow side)
+        ctx.fillStyle = `hsl(${tileHue}, 42%, 12%)`;
+        ctx.beginPath();
+        ctx.moveTo(cx + half, cy);
+        ctx.lineTo(cx, cy + half * 0.7);
+        ctx.lineTo(cx, cy + half * 0.7 + depth);
+        ctx.lineTo(cx + half, cy + depth);
+        ctx.closePath();
+        ctx.fill();
 
-        // Crystal Collectible
+        // Lit isometric top face with subtle gradient
+        const topGrad = ctx.createLinearGradient(cx - half, cy - half * 0.7, cx + half, cy + half * 0.7);
+        topGrad.addColorStop(0, `hsl(${tileHue}, 45%, 36%)`);
+        topGrad.addColorStop(1, `hsl(${tileHue}, 38%, 26%)`);
+        ctx.fillStyle = topGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - half * 0.7);
+        ctx.lineTo(cx + half, cy);
+        ctx.lineTo(cx, cy + half * 0.7);
+        ctx.lineTo(cx - half, cy);
+        ctx.closePath();
+        ctx.fill();
+
+        // Crisp glowing top edge bevel
+        ctx.strokeStyle = `hsla(${tileHue}, 85%, 72%, 0.42)`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        // Sparkling Diamond Gem Collectible
         if (block.hasCrystal) {
-          ctx.fillStyle = "#f43f5e";
-          ctx.shadowColor = "#f43f5e";
-          ctx.shadowBlur = 12;
+          const bob = Math.sin(t * 0.1 + block.x * 0.05) * 3;
+          const gx = cx;
+          const gy = cy - 9 + bob;
+
+          // Gem shadow on tile
+          ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
           ctx.beginPath();
-          ctx.arc(block.x, block.y, 6, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy + 1, 5.5, 2.8, 0, 0, Math.PI * 2);
           ctx.fill();
+
+          // Gem halo glow
+          ctx.shadowColor = "#fb7185";
+          ctx.shadowBlur = 14;
+          const gemGrad = ctx.createLinearGradient(gx - 6, gy - 7, gx + 6, gy + 7);
+          gemGrad.addColorStop(0, "#ffe4e6");
+          gemGrad.addColorStop(0.5, "#f43f5e");
+          gemGrad.addColorStop(1, "#9f1239");
+          ctx.fillStyle = gemGrad;
+          ctx.beginPath();
+          ctx.moveTo(gx, gy - 8.5);
+          ctx.lineTo(gx + 6.5, gy);
+          ctx.lineTo(gx, gy + 8.5);
+          ctx.lineTo(gx - 6.5, gy);
+          ctx.closePath();
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Left bright facet
+          ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
+          ctx.beginPath();
+          ctx.moveTo(gx, gy - 8.5);
+          ctx.lineTo(gx - 6.5, gy);
+          ctx.lineTo(gx, gy - 1);
+          ctx.closePath();
+          ctx.fill();
+
+          // Periodic sparkle twinkle
+          const twinkle = Math.sin(t * 0.18 + block.y * 0.1);
+          if (twinkle > 0.65) {
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(twinkle - 0.65) * 2.5})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(gx - 5, gy - 7);
+            ctx.lineTo(gx + 5, gy - 7);
+            ctx.moveTo(gx, gy - 12);
+            ctx.lineTo(gx, gy - 2);
+            ctx.stroke();
+          }
         }
       });
 
+      // Ball glow trail
+      for (let i = 0; i < trail.current.length; i++) {
+        const tp = trail.current[i];
+        const ratio = (i + 1) / trail.current.length;
+        ctx.fillStyle = `rgba(250, 204, 21, ${ratio * 0.34})`;
+        ctx.beginPath();
+        ctx.arc(tp.x, tp.y - 3, BALL_RADIUS * ratio * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Soft contact shadow under ball when not falling
+      if (!isFalling.current) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+        ctx.beginPath();
+        ctx.ellipse(ballX.current, ballY.current + 3, BALL_RADIUS * 0.9, BALL_RADIUS * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       // Draw Rolling Neon Ball
+      const ballDrawY = ballY.current - 4;
       ctx.shadowColor = "#facc15";
-      ctx.shadowBlur = 18;
-      ctx.fillStyle = "#facc15";
+      ctx.shadowBlur = 20;
+      const ballGrad = ctx.createRadialGradient(
+        ballX.current - 3,
+        ballDrawY - 3,
+        1,
+        ballX.current,
+        ballDrawY,
+        BALL_RADIUS
+      );
+      ballGrad.addColorStop(0, "#fef9c3");
+      ballGrad.addColorStop(0.55, "#facc15");
+      ballGrad.addColorStop(1, "#d97706");
+      ctx.fillStyle = ballGrad;
       ctx.beginPath();
-      ctx.arc(ballX.current, ballY.current, BALL_RADIUS, 0, Math.PI * 2);
+      ctx.arc(ballX.current, ballDrawY, BALL_RADIUS, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Specular Inner Highlight
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.beginPath();
+      ctx.arc(ballX.current - 2.6, ballDrawY - 2.8, 2.7, 0, Math.PI * 2);
       ctx.fill();
 
-      // Inner Highlight
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(ballX.current - 2, ballY.current - 2, 3, 0, Math.PI * 2);
-      ctx.fill();
+      // Expanding rings
+      for (let i = rings.current.length - 1; i >= 0; i--) {
+        const r = rings.current[i];
+        r.life += 1;
+        if (r.life >= r.maxLife) {
+          rings.current.splice(i, 1);
+          continue;
+        }
+        const p = r.life / r.maxLife;
+        const radius = r.radius + (r.maxRadius - r.radius) * (1 - Math.pow(1 - p, 3));
+        ctx.strokeStyle = r.color;
+        ctx.globalAlpha = (1 - p) * 0.85;
+        ctx.lineWidth = Math.max(0.8, 2.6 * (1 - p));
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Spark & gem particles
+      for (let i = particles.current.length - 1; i >= 0; i--) {
+        const pt = particles.current[i];
+        pt.life += 1;
+        if (pt.life >= pt.maxLife) {
+          particles.current.splice(i, 1);
+          continue;
+        }
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vx *= 0.92;
+        pt.vy *= 0.92;
+        const alpha = 1 - pt.life / pt.maxLife;
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = pt.color;
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size * alpha, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      // Floating +2 pop
+      ctx.textAlign = "center";
+      ctx.font = "700 13px 'JetBrains Mono', monospace";
+      for (let i = floatingTexts.current.length - 1; i >= 0; i--) {
+        const ft = floatingTexts.current[i];
+        ft.life += 1;
+        if (ft.life >= ft.maxLife) {
+          floatingTexts.current.splice(i, 1);
+          continue;
+        }
+        const p = ft.life / ft.maxLife;
+        ctx.globalAlpha = 1 - p;
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y - p * 22);
+      }
+      ctx.globalAlpha = 1;
 
       ctx.restore();
 
@@ -259,7 +545,7 @@ export default function ZigZag() {
     return () => {
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
-  }, [gameState]);
+  }, [gameState, spawnBurst]);
 
   // Spacebar Listener
   useEffect(() => {
@@ -336,11 +622,11 @@ export default function ZigZag() {
         <div className="flex items-center gap-2">
           <div className="px-3 py-1 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-1.5">
             <Navigation className="w-3.5 h-3.5 text-yellow-400" />
-            <span className="text-base font-black text-yellow-400 font-mono">{score}</span>
+            <span className="text-base font-black text-yellow-400 font-['JetBrains_Mono',monospace]">{score}</span>
           </div>
           <div className="hidden xs:flex px-2.5 py-1 rounded-xl bg-slate-950/80 border border-slate-800 items-center gap-1">
             <Trophy className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-xs font-bold text-amber-400 font-mono">{highScore}</span>
+            <span className="text-xs font-bold text-amber-400 font-['JetBrains_Mono',monospace]">{highScore}</span>
           </div>
         </div>
 
@@ -390,20 +676,20 @@ export default function ZigZag() {
                   <Navigation className="w-8 h-8" />
                 </div>
 
-                <h2 className="text-2xl font-black font-display text-white mb-1">Fell Off the Edge!</h2>
-                <p className="text-sm text-slate-400 mb-6">Tap with precision to turn the corner</p>
+                <h2 className="text-2xl font-black font-['Outfit',sans-serif] text-white mb-1">Fell Off the Edge!</h2>
+                <p className="text-sm text-slate-400 mb-6 font-['Outfit',sans-serif]">Tap with precision to turn the corner</p>
 
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6 shadow-inner">
                   <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-800/80">
-                    <span className="text-sm font-semibold text-slate-400">Total Score</span>
-                    <span className="text-2xl font-black text-white">{score}</span>
+                    <span className="text-sm font-semibold text-slate-400 font-['Outfit',sans-serif]">Total Score</span>
+                    <span className="text-2xl font-black text-white font-['JetBrains_Mono',monospace]">{score}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5">
+                    <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5 font-['Outfit',sans-serif]">
                       <Trophy className="w-4 h-4 text-amber-400" />
                       High Score
                     </span>
-                    <span className="text-xl font-black text-amber-400">{Math.max(score, highScore)}</span>
+                    <span className="text-xl font-black text-amber-400 font-['JetBrains_Mono',monospace]">{Math.max(score, highScore)}</span>
                   </div>
                 </div>
 

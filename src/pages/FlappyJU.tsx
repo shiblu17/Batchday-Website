@@ -39,6 +39,7 @@ interface Particle {
   radius: number;
   alpha: number;
   color: string;
+  spark?: boolean;
 }
 
 interface FloatingText {
@@ -88,18 +89,19 @@ export default function FlappyJU() {
     mutedRef.current = muted;
   }, [muted]);
 
-  const spawnParticles = useCallback((x: number, y: number, color: string, count = 10) => {
+  const spawnParticles = useCallback((x: number, y: number, color: string, count = 10, spark = false) => {
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-      const speed = 1.6 + Math.random() * 3.4;
+      const speed = spark ? 1.8 + Math.random() * 3.8 : 1.6 + Math.random() * 3.4;
       particlesRef.current.push({
         x,
         y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 0.8,
-        radius: 2.5 + Math.random() * 3.5,
+        vy: Math.sin(angle) * speed - (spark ? 0.5 : 0.8),
+        radius: spark ? 2 + Math.random() * 2.8 : 2.5 + Math.random() * 3.5,
         alpha: 1,
         color,
+        spark,
       });
     }
   }, []);
@@ -241,34 +243,57 @@ export default function FlappyJU() {
       ctx.fill();
 
       // Subtle twinkling stars near top
-      ctx.fillStyle = "rgba(255,255,255,0.55)";
+      const pulse = cloudOffsetRef.current * 0.08;
       const stars = [
         [34, 48, 1.5], [96, 86, 1.2], [178, 38, 2], [244, 92, 1.3],
         [330, 56, 1.8], [372, 118, 1.2], [134, 124, 1.1],
       ];
-      for (const [sx, sy, sr] of stars) {
+      stars.forEach(([sx, sy, sr], idx) => {
+        ctx.fillStyle = `rgba(255, 250, 235, ${0.38 + 0.32 * Math.sin(pulse + idx * 1.4)})`;
         ctx.beginPath();
         ctx.arc(sx, sy, sr, 0, Math.PI * 2);
         ctx.fill();
-      }
+      });
 
-      // Parallax clouds
+      // Soft horizon atmospheric glow
+      const haze = ctx.createLinearGradient(0, PLAY_HEIGHT - 160, 0, PLAY_HEIGHT);
+      haze.addColorStop(0, "rgba(253, 186, 116, 0)");
+      haze.addColorStop(1, "rgba(253, 224, 71, 0.22)");
+      ctx.fillStyle = haze;
+      ctx.fillRect(0, PLAY_HEIGHT - 160, GAME_WIDTH, 160);
+
+      // Parallax clouds (far & mid depth layers)
       if (stateRef.current !== "gameover") {
         cloudOffsetRef.current = (cloudOffsetRef.current + 0.35 * dt) % (GAME_WIDTH + 160);
       }
-      const drawCloud = (cx: number, cy: number, scale: number) => {
-        ctx.fillStyle = "rgba(255, 241, 242, 0.16)";
+      const drawCloud = (cx: number, cy: number, scale: number, alpha = 0.16) => {
+        ctx.fillStyle = `rgba(255, 241, 242, ${alpha})`;
         ctx.beginPath();
         ctx.arc(cx, cy, 20 * scale, 0, Math.PI * 2);
         ctx.arc(cx + 18 * scale, cy - 8 * scale, 24 * scale, 0, Math.PI * 2);
         ctx.arc(cx + 40 * scale, cy, 18 * scale, 0, Math.PI * 2);
         ctx.fill();
       };
-      drawCloud((360 - cloudOffsetRef.current + 560) % 560 - 80, 120, 0.9);
-      drawCloud((140 - cloudOffsetRef.current * 0.7 + 560) % 560 - 80, 195, 1.15);
+      drawCloud((360 - cloudOffsetRef.current * 0.45 + 560) % 560 - 80, 96, 0.72, 0.1);
+      drawCloud((360 - cloudOffsetRef.current + 560) % 560 - 80, 128, 0.9, 0.16);
+      drawCloud((140 - cloudOffsetRef.current * 0.7 + 560) % 560 - 80, 195, 1.15, 0.14);
+
+      // Distant parallax rolling hills (atmospheric depth)
+      const hillShift = (cloudOffsetRef.current * 0.55) % GAME_WIDTH;
+      ctx.fillStyle = "rgba(76, 16, 40, 0.34)";
+      for (let h = -1; h <= 1; h++) {
+        const ox = h * GAME_WIDTH - hillShift;
+        ctx.beginPath();
+        ctx.moveTo(ox, PLAY_HEIGHT);
+        ctx.quadraticCurveTo(ox + 90, PLAY_HEIGHT - 128, ox + 200, PLAY_HEIGHT - 88);
+        ctx.quadraticCurveTo(ox + 310, PLAY_HEIGHT - 52, ox + 400, PLAY_HEIGHT - 102);
+        ctx.lineTo(ox + 400, PLAY_HEIGHT);
+        ctx.closePath();
+        ctx.fill();
+      }
 
       // Far campus silhouette (with JU Shaheed Minar-inspired arch)
-      ctx.fillStyle = "rgba(44, 8, 24, 0.52)";
+      ctx.fillStyle = "rgba(44, 8, 24, 0.56)";
       ctx.beginPath();
       ctx.moveTo(0, PLAY_HEIGHT);
       ctx.lineTo(0, PLAY_HEIGHT - 64);
@@ -291,6 +316,21 @@ export default function FlappyJU() {
       ctx.lineTo(400, PLAY_HEIGHT);
       ctx.closePath();
       ctx.fill();
+
+      // Subtle foreground parallax treeline silhouette for richer depth
+      const treeShift = (cloudOffsetRef.current * 1.15) % 200;
+      ctx.fillStyle = "rgba(26, 6, 16, 0.42)";
+      for (let tx = -200; tx < GAME_WIDTH + 200; tx += 100) {
+        const bx = tx - treeShift;
+        ctx.beginPath();
+        ctx.arc(bx + 20, PLAY_HEIGHT - 18, 26, Math.PI, 0);
+        ctx.arc(bx + 54, PLAY_HEIGHT - 14, 22, Math.PI, 0);
+        ctx.arc(bx + 84, PLAY_HEIGHT - 20, 24, Math.PI, 0);
+        ctx.lineTo(bx + 108, PLAY_HEIGHT);
+        ctx.lineTo(bx - 6, PLAY_HEIGHT);
+        ctx.closePath();
+        ctx.fill();
+      }
     };
 
     const drawPipes = () => {
@@ -461,19 +501,38 @@ export default function FlappyJU() {
     };
 
     const drawEffects = (dt: number) => {
-      // Particles
+      // Particles (including golden diamond sparks on pipe pass)
       particlesRef.current = particlesRef.current.filter((pt) => pt.alpha > 0.03);
       for (const pt of particlesRef.current) {
         pt.x += pt.vx * dt;
         pt.y += pt.vy * dt;
-        pt.vy += 0.14 * dt;
-        pt.alpha -= 0.032 * dt;
+        pt.vy += (pt.spark ? 0.08 : 0.14) * dt;
+        pt.alpha -= (pt.spark ? 0.028 : 0.032) * dt;
         ctx.save();
         ctx.globalAlpha = Math.max(0, pt.alpha);
         ctx.fillStyle = pt.color;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
-        ctx.fill();
+        if (pt.spark) {
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(Math.PI / 4);
+          ctx.shadowColor = "#fde047";
+          ctx.shadowBlur = 8;
+          const r = pt.radius * (0.7 + pt.alpha * 0.5);
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 1.4);
+          ctx.lineTo(r * 0.45, -r * 0.45);
+          ctx.lineTo(r * 1.4, 0);
+          ctx.lineTo(r * 0.45, r * 0.45);
+          ctx.lineTo(0, r * 1.4);
+          ctx.lineTo(-r * 0.45, r * 0.45);
+          ctx.lineTo(-r * 1.4, 0);
+          ctx.lineTo(-r * 0.45, -r * 0.45);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
 
@@ -484,7 +543,7 @@ export default function FlappyJU() {
         ft.alpha -= 0.028 * dt;
         ctx.save();
         ctx.globalAlpha = Math.max(0, ft.alpha);
-        ctx.font = "800 20px system-ui, sans-serif";
+        ctx.font = "800 22px 'Outfit', sans-serif";
         ctx.textAlign = "center";
         ctx.strokeStyle = "#451a03";
         ctx.lineWidth = 4;
@@ -556,7 +615,8 @@ export default function FlappyJU() {
                 text: "+1",
                 alpha: 1,
               });
-              spawnParticles(BIRD_X + 12, birdYRef.current, "#fde047", 7);
+              spawnParticles(BIRD_X + 12, birdYRef.current, "#fde047", 9, true);
+              spawnParticles(BIRD_X + 8, birdYRef.current, "#fef9c3", 4, true);
               if (!mutedRef.current) audioSystem.playCoin();
             }
           }
@@ -582,13 +642,13 @@ export default function FlappyJU() {
 
       // Live crisp score badge inside canvas during play
       if (stateRef.current === "playing") {
-        ctx.font = "900 44px system-ui, sans-serif";
+        ctx.font = "900 46px 'JetBrains Mono', monospace";
         ctx.textAlign = "center";
-        ctx.strokeStyle = "rgba(59, 10, 34, 0.75)";
-        ctx.lineWidth = 7;
-        ctx.strokeText(String(scoreRef.current), GAME_WIDTH / 2, 64);
+        ctx.strokeStyle = "rgba(59, 10, 34, 0.8)";
+        ctx.lineWidth = 8;
+        ctx.strokeText(String(scoreRef.current), GAME_WIDTH / 2, 66);
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(String(scoreRef.current), GAME_WIDTH / 2, 64);
+        ctx.fillText(String(scoreRef.current), GAME_WIDTH / 2, 66);
       }
 
       ctx.restore();

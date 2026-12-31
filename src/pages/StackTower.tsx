@@ -155,6 +155,48 @@ class StackSoundEngine {
   }
 }
 
+// Cached procedural textures for glossy block tops & soft vertical side gradients
+let cachedBlockTopTex: THREE.CanvasTexture | null = null;
+let cachedBlockSideTex: THREE.CanvasTexture | null = null;
+function getBlockFaceTextures() {
+  if (!cachedBlockTopTex) {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 128;
+    const g = c.getContext("2d");
+    if (g) {
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, 128, 128);
+      const grad = g.createLinearGradient(0, 0, 128, 128);
+      grad.addColorStop(0, "rgba(255,255,255,1)");
+      grad.addColorStop(0.55, "rgba(244,244,248,0.92)");
+      grad.addColorStop(1, "rgba(220,225,235,0.88)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 128, 128);
+      g.strokeStyle = "rgba(255,255,255,0.85)";
+      g.lineWidth = 6;
+      g.strokeRect(3, 3, 122, 122);
+    }
+    cachedBlockTopTex = new THREE.CanvasTexture(c);
+  }
+  if (!cachedBlockSideTex) {
+    const c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 128;
+    const g = c.getContext("2d");
+    if (g) {
+      const grad = g.createLinearGradient(0, 0, 0, 128);
+      grad.addColorStop(0, "#ffffff");
+      grad.addColorStop(0.18, "#f3f4f6");
+      grad.addColorStop(1, "#cfd4dc");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 128);
+    }
+    cachedBlockSideTex = new THREE.CanvasTexture(c);
+  }
+  return { topTex: cachedBlockTopTex, sideTex: cachedBlockSideTex };
+}
+
 export default function StackTower() {
   const [gameState, setGameState] = useState<"start" | "playing" | "gameover">("start");
   const [score, setScore] = useState(0);
@@ -218,6 +260,7 @@ export default function StackTower() {
     baseHue: number;
     cameraY: number;
     targetCameraY: number;
+    shakeIntensity: number;
     lastTime: number;
     animFrameId: number | null;
   } | null>(null);
@@ -247,20 +290,44 @@ export default function StackTower() {
     return { color, hue };
   };
 
-  const updateBackground = useCallback((hue: number) => {
+  const updateBackground = useCallback((hue: number, floorIndex = 0) => {
     if (!containerRef.current) return;
-    const topColor = `hsl(${hue}, 28%, 18%)`;
-    const botColor = `hsl(${(hue + 40) % 360}, 38%, 9%)`;
-    containerRef.current.style.background = `linear-gradient(180deg, ${topColor} 0%, ${botColor} 100%)`;
+    // Smooth vertical sky gradient that evolves with tower height
+    const heightRatio = Math.min(floorIndex / 45, 1);
+    const topHue = (hue + heightRatio * 28) % 360;
+    const midHue = (hue + 22 + heightRatio * 24) % 360;
+    const botHue = (hue + 46 + heightRatio * 18) % 360;
+    const topL = Math.max(10, 20 - heightRatio * 8);
+    const midL = Math.max(13, 17 - heightRatio * 4);
+    const botL = Math.max(6, 11 - heightRatio * 3);
+    const topColor = `hsl(${topHue}, 34%, ${topL}%)`;
+    const midColor = `hsl(${midHue}, 30%, ${midL}%)`;
+    const botColor = `hsl(${botHue}, 40%, ${botL}%)`;
+    containerRef.current.style.background = `linear-gradient(180deg, ${topColor} 0%, ${midColor} 52%, ${botColor} 100%)`;
   }, []);
 
   const createBlockMesh = (w: number, h: number, d: number, color: THREE.Color) => {
     const geometry = new THREE.BoxGeometry(w, h, d);
-    const material = new THREE.MeshLambertMaterial({
+    const { topTex, sideTex } = getBlockFaceTextures();
+    const sideMat = new THREE.MeshStandardMaterial({
       color: color,
-      reflectivity: 0.2,
+      map: sideTex,
+      roughness: 0.48,
+      metalness: 0.06,
     });
-    const mesh = new THREE.Mesh(geometry, material);
+    const topColor = color.clone().offsetHSL(0, 0.03, 0.07);
+    const topMat = new THREE.MeshStandardMaterial({
+      color: topColor,
+      map: topTex,
+      roughness: 0.22,
+      metalness: 0.12,
+    });
+    const bottomMat = new THREE.MeshStandardMaterial({
+      color: color.clone().multiplyScalar(0.82),
+      roughness: 0.6,
+      metalness: 0.04,
+    });
+    const mesh = new THREE.Mesh(geometry, [sideMat, sideMat, topMat, bottomMat, sideMat, sideMat]);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     return mesh;
@@ -273,7 +340,7 @@ export default function StackTower() {
 
     const floorIndex = state.stack.length;
     const { color, hue } = getFloorColor(floorIndex, state.baseHue);
-    updateBackground(hue);
+    updateBackground(hue, floorIndex);
 
     // Alternate Axis: odd floors 'x', even floors 'z'
     state.currentAxis = floorIndex % 2 === 1 ? "x" : "z";
@@ -330,7 +397,7 @@ export default function StackTower() {
     state.activeShockwaves = [];
 
     state.baseHue = Math.floor(Math.random() * 360);
-    updateBackground(state.baseHue);
+    updateBackground(state.baseHue, 0);
 
     state.currentSize = { x: CONFIG.initialWidth, z: CONFIG.initialDepth };
     state.currentAxis = "x";
@@ -338,6 +405,7 @@ export default function StackTower() {
     state.currentSpeed = CONFIG.baseSpeed;
     state.cameraY = 0;
     state.targetCameraY = 0;
+    state.shakeIntensity = 0;
 
     // Foundation Base Block
     const baseH = 8.0;
@@ -364,45 +432,67 @@ export default function StackTower() {
     spawnNextMovingBlock();
   }, [spawnNextMovingBlock, updateBackground]);
 
-  // Visual Effects: Shockwave & Particles
+  // Visual Effects: Golden Shockwave Ring, Subtle Screen Shake & Particles
   const triggerSnapEffects = (
     x: number,
     y: number,
     z: number,
     w: number,
     d: number,
-    color: THREE.Color
+    color: THREE.Color,
+    streak = 1
   ) => {
     const state = threeRef.current;
     if (!state) return;
 
-    // Expanding Shockwave Box
+    // Subtle tactile camera shake on PERFECT placement
+    state.shakeIntensity = Math.min(0.22, 0.09 + streak * 0.015);
+
+    // Expanding Golden Shockwave Ring
     const ringGeo = new THREE.PlaneGeometry(w, d);
     const ringEdges = new THREE.EdgesGeometry(ringGeo);
     const ringMat = new THREE.LineBasicMaterial({
-      color: 0xffffff,
+      color: 0xfde047,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.98,
       linewidth: 2,
     });
     const shockwave = new THREE.LineSegments(ringEdges, ringMat);
     shockwave.rotation.x = -Math.PI / 2;
-    shockwave.position.set(x, y + CONFIG.blockHeight / 2 + 0.02, z);
+    shockwave.position.set(x, y + CONFIG.blockHeight / 2 + 0.025, z);
     state.scene.add(shockwave);
 
     state.activeShockwaves.push({
       mesh: shockwave,
       scale: 1.0,
-      opacity: 0.95,
+      opacity: 0.98,
     });
 
-    // Perimeter Particles
+    // Secondary soft inner white highlight ring for crispness
+    const innerGeo = new THREE.PlaneGeometry(w * 0.98, d * 0.98);
+    const innerEdges = new THREE.EdgesGeometry(innerGeo);
+    const innerMat = new THREE.LineBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.75,
+    });
+    const innerWave = new THREE.LineSegments(innerEdges, innerMat);
+    innerWave.rotation.x = -Math.PI / 2;
+    innerWave.position.set(x, y + CONFIG.blockHeight / 2 + 0.03, z);
+    state.scene.add(innerWave);
+    state.activeShockwaves.push({
+      mesh: innerWave,
+      scale: 0.96,
+      opacity: 0.75,
+    });
+
+    // Perimeter Spark Particles
     const particleCount = 18;
     const pGeo = new THREE.BoxGeometry(0.08, 0.08, 0.08);
 
     for (let i = 0; i < particleCount; i++) {
       const pMat = new THREE.MeshBasicMaterial({
-        color: i % 2 === 0 ? 0xffffff : color,
+        color: i % 3 === 0 ? 0xfde047 : i % 2 === 0 ? 0xffffff : color,
         transparent: true,
         opacity: 1,
       });
@@ -472,7 +562,8 @@ export default function StackTower() {
         mesh.position.z,
         state.currentSize.x,
         state.currentSize.z,
-        state.currentBlock.color
+        state.currentBlock.color,
+        newCombo
       );
 
       // Ketchapp Bonus Expansion (+Size when combo reaches 8, 12, 16...)
@@ -486,9 +577,9 @@ export default function StackTower() {
         mesh.geometry.dispose();
         mesh.geometry = new THREE.BoxGeometry(state.currentSize.x, CONFIG.blockHeight, state.currentSize.z);
         soundEngine.current.playExpand();
-        setComboMessage("COMBO +SIZE!");
+        setComboMessage(`PERFECT ×${newCombo} • +SIZE`);
       } else {
-        setComboMessage(`PERFECT +${newCombo}`);
+        setComboMessage(`PERFECT ×${newCombo}`);
       }
 
       state.stack.push({
@@ -618,10 +709,13 @@ export default function StackTower() {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.78);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.82);
+    const hemiLight = new THREE.HemisphereLight(0xfffbeb, 0x1e293b, 0.35);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.92);
     dirLight.position.set(12, 28, 14);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 1024;
@@ -631,7 +725,7 @@ export default function StackTower() {
     dirLight.shadow.bias = -0.001;
     scene.add(dirLight);
 
-    const fillLight = new THREE.DirectionalLight(0xffffff, 0.3);
+    const fillLight = new THREE.DirectionalLight(0xffe4b5, 0.28);
     fillLight.position.set(-10, -5, -10);
     scene.add(fillLight);
 
@@ -651,11 +745,12 @@ export default function StackTower() {
       baseHue: Math.floor(Math.random() * 360),
       cameraY: 0,
       targetCameraY: 0,
+      shakeIntensity: 0,
       lastTime: performance.now(),
       animFrameId: null,
     };
 
-    updateBackground(threeRef.current.baseHue);
+    updateBackground(threeRef.current.baseHue, 0);
 
     const handleResize = () => {
       const state = threeRef.current;
@@ -751,10 +846,19 @@ export default function StackTower() {
         }
       }
 
-      // 5. Smooth Camera Tracking
+      // 5. Smooth Camera Tracking + Subtle PERFECT Screen Shake
       state.cameraY += (state.targetCameraY - state.cameraY) * 0.085;
-      state.camera.position.set(20, 20 + state.cameraY, 20);
-      state.camera.lookAt(0, state.cameraY, 0);
+      let shakeX = 0;
+      let shakeY = 0;
+      if (state.shakeIntensity > 0.002) {
+        shakeX = (Math.random() - 0.5) * 2 * state.shakeIntensity;
+        shakeY = (Math.random() - 0.5) * 2 * state.shakeIntensity;
+        state.shakeIntensity *= Math.pow(0.06, dt);
+      } else {
+        state.shakeIntensity = 0;
+      }
+      state.camera.position.set(20 + shakeX, 20 + state.cameraY + shakeY, 20);
+      state.camera.lookAt(shakeX * 0.35, state.cameraY + shakeY * 0.35, 0);
 
       state.renderer.render(state.scene, state.camera);
       state.animFrameId = requestAnimationFrame(animate);
@@ -861,9 +965,10 @@ export default function StackTower() {
         if ((e.target as HTMLElement)?.closest(".interactive-ui")) return;
         handleAction();
       }}
-      className="fixed inset-0 w-full h-[100dvh] overflow-hidden select-none z-50 transition-colors duration-500 touch-none flex flex-col justify-between"
+      className="fixed inset-0 w-full h-[100dvh] overflow-hidden select-none z-50 transition-[background] duration-700 touch-none flex flex-col justify-between"
       style={{
-        background: "linear-gradient(180deg, #1e2538 0%, #0d111d 100%)",
+        background: "linear-gradient(180deg, #1e2538 0%, #151b2b 52%, #0d111d 100%)",
+        fontFamily: "'Outfit', sans-serif",
       }}
     >
       {/* 3D WebGL Canvas */}
@@ -884,11 +989,17 @@ export default function StackTower() {
         {/* Live Score Counter (Center) */}
         {gameState === "playing" && (
           <div className="flex flex-col items-center pointer-events-none">
-            <span className="text-5xl sm:text-6xl font-black font-mono text-white/90 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+            <span
+              className="text-5xl sm:text-6xl font-black text-white/95 drop-shadow-[0_4px_14px_rgba(0,0,0,0.55)] tabular-nums"
+              style={{ fontFamily: "'JetBrains Mono', monospace" }}
+            >
               {score}
             </span>
             {comboMessage && (
-              <span className="text-xs sm:text-sm font-black text-amber-300 uppercase tracking-widest animate-bounce drop-shadow-md">
+              <span
+                className="mt-0.5 px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-xs sm:text-sm font-black text-amber-200 uppercase tracking-[0.14em] animate-bounce drop-shadow-[0_2px_10px_rgba(251,191,36,0.55)] backdrop-blur-sm"
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+              >
                 {comboMessage}
               </span>
             )}
@@ -937,7 +1048,10 @@ export default function StackTower() {
               <span>Ketchapp Official 3D Clone</span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl font-black font-display text-white tracking-tight drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
+            <h1
+              className="text-5xl sm:text-6xl font-black text-white tracking-tight drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
               STACK 3D
             </h1>
 
@@ -998,10 +1112,15 @@ export default function StackTower() {
             )}
 
             <div className="py-2">
-              <div className="text-6xl font-black font-mono text-white tracking-tight">
+              <div
+                className="text-6xl font-black text-white tracking-tight tabular-nums"
+                style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              >
                 {score}
               </div>
-              <p className="text-xs text-slate-400 mt-1">Tower Height (Floors)</p>
+              <p className="text-xs text-slate-400 mt-1" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                Tower Height (Floors)
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2 bg-slate-950/60 p-3 rounded-2xl border border-white/10 text-xs">

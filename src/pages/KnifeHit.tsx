@@ -337,6 +337,15 @@ class SlicedApplePiece {
     ctx.fillStyle = "#fff9d2";
     ctx.fillRect(this.side === -1 ? 0 : -3, -12, 3, 24);
 
+    // Subtle golden glint along the fresh slice edge
+    const glintAlpha = Math.max(0, Math.min(1, this.life * 1.25));
+    ctx.strokeStyle = `rgba(253, 224, 71, ${glintAlpha * 0.85})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(this.side === -1 ? 1.5 : -1.5, -13);
+    ctx.lineTo(this.side === -1 ? 1.5 : -1.5, 13);
+    ctx.stroke();
+
     ctx.restore();
   }
 }
@@ -538,6 +547,8 @@ export default function KnifeHit() {
   const particlesRef = useRef<Particle[]>([]);
   const logChunksRef = useRef<LogChunk[]>([]);
   const slicedApplesRef = useRef<SlicedApplePiece[]>([]);
+  const floatingTextsRef = useRef<{ x: number; y: number; vy: number; text: string; color: string; life: number; maxLife: number; mono?: boolean }[]>([]);
+  const hitRingRef = useRef<{ x: number; y: number; radius: number; alpha: number; color: string }[]>([]);
   const screenShakeRef = useRef(0);
   const lastTimeRef = useRef(performance.now());
   const currentStageRef = useRef(1);
@@ -909,6 +920,15 @@ export default function KnifeHit() {
 
           embeddedKnivesRef.current.push({ angle: relativeHitAngle });
 
+          // Subtle golden impact pulse on hit
+          hitRingRef.current.push({
+            x: log.x,
+            y: log.y + log.joltY + log.radius,
+            radius: 6,
+            alpha: 0.7,
+            color: log.isBoss ? "#fde047" : "#fbbf24",
+          });
+
           // Splinter Particles
           for (let p = 0; p < 12; p++) {
             const vx = (Math.random() - 0.5) * 6;
@@ -939,11 +959,33 @@ export default function KnifeHit() {
                 slicedApplesRef.current.push(new SlicedApplePiece(ax, ay, -1));
                 slicedApplesRef.current.push(new SlicedApplePiece(ax, ay, 1));
 
+                // Golden glint ring & floating +2 callout on apple slice
+                hitRingRef.current.push({ x: ax, y: ay, radius: 10, alpha: 0.95, color: "#fde047" });
+                floatingTextsRef.current.push({
+                  x: ax,
+                  y: ay - 14,
+                  vy: -1.4,
+                  text: "+2",
+                  color: "#fde047",
+                  life: 0.85,
+                  maxLife: 0.85,
+                  mono: true,
+                });
+
                 for (let j = 0; j < 14; j++) {
                   const jAngle = Math.random() * Math.PI * 2;
                   const jSpeed = 2 + Math.random() * 5;
                   particlesRef.current.push(
-                    new Particle(ax, ay, Math.cos(jAngle) * jSpeed, Math.sin(jAngle) * jSpeed, "#ff3838", 3, 0.45, "circle")
+                    new Particle(
+                      ax,
+                      ay,
+                      Math.cos(jAngle) * jSpeed,
+                      Math.sin(jAngle) * jSpeed,
+                      j % 3 === 0 ? "#fde047" : "#ff3838",
+                      j % 3 === 0 ? 2.5 : 3,
+                      0.45,
+                      "circle"
+                    )
                   );
                 }
               }
@@ -1069,6 +1111,46 @@ export default function KnifeHit() {
         ctx.restore();
       }
 
+      // 8. Golden Impact Pulse Rings
+      for (let i = hitRingRef.current.length - 1; i >= 0; i--) {
+        const ring = hitRingRef.current[i];
+        ring.radius += dt * 115;
+        ring.alpha -= dt * 2.8;
+        if (ring.alpha <= 0) {
+          hitRingRef.current.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ring.alpha);
+        ctx.strokeStyle = ring.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 9. Crisp Floating Score Callouts
+      for (let i = floatingTextsRef.current.length - 1; i >= 0; i--) {
+        const ft = floatingTextsRef.current[i];
+        ft.y += ft.vy * dt * 60;
+        ft.life -= dt;
+        if (ft.life <= 0) {
+          floatingTextsRef.current.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+        ctx.font = ft.mono ? "800 20px 'JetBrains Mono', monospace" : "800 18px 'Outfit', sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "rgba(13, 17, 23, 0.85)";
+        ctx.lineWidth = 4;
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+
       ctx.restore();
 
       animFrameId.current = requestAnimationFrame(loop);
@@ -1147,7 +1229,10 @@ export default function KnifeHit() {
   }, [gameState, nickname, throwKnife]);
 
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] bg-[#11141a] text-white flex items-center justify-center overflow-hidden select-none z-50">
+    <div
+      className="fixed inset-0 w-full h-[100dvh] bg-[#11141a] text-white flex items-center justify-center overflow-hidden select-none z-50"
+      style={{ fontFamily: "'Outfit', sans-serif" }}
+    >
       {/* Game Container (Fills 100% on mobile, max 440px on desktop) */}
       <div
         ref={containerRef}
@@ -1184,7 +1269,10 @@ export default function KnifeHit() {
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
-            <div className="text-3xl sm:text-4xl font-black font-mono text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)] tracking-tight">
+            <div
+              className="text-3xl sm:text-4xl font-black text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)] tracking-tight tabular-nums"
+              style={{ fontFamily: "'JetBrains Mono', monospace" }}
+            >
               {score}
             </div>
           </div>

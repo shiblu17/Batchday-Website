@@ -31,6 +31,49 @@ interface Obstacle {
   colorSwitched: boolean;
 }
 
+interface TrailPoint {
+  y: number;
+  color: string;
+}
+
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  maxLife: number;
+  size: number;
+  color: string;
+}
+
+interface RingEffect {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  life: number;
+  maxLife: number;
+  color: string;
+}
+
+interface FloatingText {
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+  life: number;
+  maxLife: number;
+}
+
+interface Stardust {
+  x: number;
+  y: number;
+  speed: number;
+  size: number;
+  alpha: number;
+}
+
 export default function ColorSwitch() {
   const [gameState, setGameState] = useState<"start" | "playing" | "gameover">("start");
   const [score, setScore] = useState(0);
@@ -50,6 +93,76 @@ export default function ColorSwitch() {
   const cameraY = useRef(0);
   const targetCameraY = useRef(0);
   const obstacles = useRef<Obstacle[]>([]);
+
+  // Visual Juice Refs
+  const trail = useRef<TrailPoint[]>([]);
+  const particles = useRef<Particle[]>([]);
+  const rings = useRef<RingEffect[]>([]);
+  const floatingTexts = useRef<FloatingText[]>([]);
+  const shakeIntensity = useRef(0);
+  const animTime = useRef(0);
+  const stardust = useRef<Stardust[]>(
+    Array.from({ length: 34 }, () => ({
+      x: Math.random() * CANVAS_WIDTH,
+      y: Math.random() * CANVAS_HEIGHT,
+      speed: 0.12 + Math.random() * 0.28,
+      size: 0.8 + Math.random() * 1.8,
+      alpha: 0.14 + Math.random() * 0.34,
+    }))
+  );
+
+  const spawnMultiShatter = useCallback((x: number, y: number, count = 26) => {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const spd = 2 + Math.random() * 4.5;
+      particles.current.push({
+        x,
+        y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd - 0.6,
+        life: 0,
+        maxLife: 34 + Math.floor(Math.random() * 20),
+        size: 2.2 + Math.random() * 3.4,
+        color: COLORS[i % COLORS.length].hex,
+      });
+    }
+    rings.current.push({
+      x,
+      y,
+      radius: 8,
+      maxRadius: 68,
+      life: 0,
+      maxLife: 28,
+      color: ballColor.current,
+    });
+    shakeIntensity.current = 11;
+  }, []);
+
+  const spawnColorBurst = useCallback((x: number, y: number, color: string, count: number, maxR: number) => {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = 1.4 + Math.random() * 2.8;
+      particles.current.push({
+        x,
+        y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        life: 0,
+        maxLife: 22 + Math.floor(Math.random() * 14),
+        size: 1.8 + Math.random() * 2.5,
+        color,
+      });
+    }
+    rings.current.push({
+      x,
+      y,
+      radius: 6,
+      maxRadius: maxR,
+      life: 0,
+      maxLife: 26,
+      color,
+    });
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("color_switch_highscore");
@@ -99,6 +212,11 @@ export default function ColorSwitch() {
     ballColor.current = getRandomColor();
     cameraY.current = 0;
     targetCameraY.current = 0;
+    trail.current = [];
+    particles.current = [];
+    rings.current = [];
+    floatingTexts.current = [];
+    shakeIntensity.current = 0;
 
     const obs: Obstacle[] = [];
     for (let i = 0; i < 5; i++) {
@@ -131,12 +249,46 @@ export default function ColorSwitch() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const render = () => {
-      ctx.fillStyle = "#0a0a14";
+      animTime.current += 1;
+      const t = animTime.current;
+
+      // Rich velvet dark gradient backdrop
+      const bgGrad = ctx.createRadialGradient(
+        CANVAS_WIDTH * 0.5,
+        CANVAS_HEIGHT * 0.38,
+        20,
+        CANVAS_WIDTH * 0.5,
+        CANVAS_HEIGHT * 0.52,
+        CANVAS_HEIGHT * 0.72
+      );
+      bgGrad.addColorStop(0, "#17102c");
+      bgGrad.addColorStop(0.55, "#0b0818");
+      bgGrad.addColorStop(1, "#040309");
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+      // Subtle drifting stardust particles
+      stardust.current.forEach((s) => {
+        s.y -= s.speed;
+        if (s.y < -4) {
+          s.y = CANVAS_HEIGHT + 4;
+          s.x = Math.random() * CANVAS_WIDTH;
+        }
+        const twinkle = 0.7 + 0.3 * Math.sin(t * 0.05 + s.x);
+        ctx.fillStyle = `rgba(226, 232, 240, ${s.alpha * twinkle})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      let triggeredGameOver = false;
 
       if (gameState === "playing") {
         ballVy.current += GRAVITY;
         ballY.current += ballVy.current;
+
+        trail.current.push({ y: ballY.current, color: ballColor.current });
+        if (trail.current.length > 14) trail.current.shift();
 
         const screenBallY = ballY.current - cameraY.current;
         if (screenBallY < CANVAS_HEIGHT / 2) {
@@ -145,9 +297,10 @@ export default function ColorSwitch() {
         cameraY.current += (targetCameraY.current - cameraY.current) * 0.1;
 
         if (ballY.current - cameraY.current > CANVAS_HEIGHT + 20) {
+          spawnMultiShatter(CANVAS_WIDTH / 2, ballY.current - 12);
           audioSystem.playGameOver();
           setGameState("gameover");
-          return;
+          triggeredGameOver = true;
         }
 
         const highestObs = obstacles.current[obstacles.current.length - 1];
@@ -159,10 +312,20 @@ export default function ColorSwitch() {
       }
 
       ctx.save();
+      if (shakeIntensity.current > 0.1) {
+        const sxOff = (Math.random() - 0.5) * shakeIntensity.current * 2;
+        const syOff = (Math.random() - 0.5) * shakeIntensity.current * 2;
+        ctx.translate(sxOff, syOff);
+        shakeIntensity.current *= 0.85;
+      } else {
+        shakeIntensity.current = 0;
+      }
       ctx.translate(0, -cameraY.current);
 
       obstacles.current.forEach((obs) => {
-        obs.angle += obs.speed;
+        if (gameState !== "gameover") {
+          obs.angle += obs.speed;
+        }
         const cx = CANVAS_WIDTH / 2;
         const cy = obs.y;
 
@@ -172,16 +335,25 @@ export default function ColorSwitch() {
             const startAngle = obs.angle + (i * Math.PI) / 2;
             const endAngle = startAngle + Math.PI / 2;
 
+            // Main glowing ring arc
             ctx.strokeStyle = COLORS[i].hex;
             ctx.lineWidth = thickness;
+            ctx.lineCap = "butt";
             ctx.shadowColor = COLORS[i].hex;
-            ctx.shadowBlur = 8;
-
+            ctx.shadowBlur = 12;
             ctx.beginPath();
             ctx.arc(cx, cy, obs.radius, startAngle, endAngle);
             ctx.stroke();
 
-            if (gameState === "playing") {
+            // Crisp specular edge highlight along outer rim
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, obs.radius + thickness * 0.3, startAngle + 0.03, endAngle - 0.03);
+            ctx.stroke();
+
+            if (gameState === "playing" && !triggeredGameOver) {
               const dx = cx - CANVAS_WIDTH / 2;
               const dy = cy - ballY.current;
               const dist = Math.sqrt(dx * dx + dy * dy);
@@ -194,9 +366,10 @@ export default function ColorSwitch() {
                 const segIndex = Math.floor(segAngle / (Math.PI / 2)) % 4;
 
                 if (COLORS[segIndex].hex !== ballColor.current) {
+                  spawnMultiShatter(CANVAS_WIDTH / 2, ballY.current);
                   audioSystem.playGameOver();
                   setGameState("gameover");
-                  return;
+                  triggeredGameOver = true;
                 }
               }
             }
@@ -212,46 +385,75 @@ export default function ColorSwitch() {
 
             ctx.strokeStyle = COLORS[i].hex;
             ctx.lineWidth = 14;
+            ctx.lineCap = "round";
             ctx.shadowColor = COLORS[i].hex;
-            ctx.shadowBlur = 8;
-
+            ctx.shadowBlur = 12;
             ctx.beginPath();
             ctx.moveTo(cx, cy);
             ctx.lineTo(ax, ay);
             ctx.stroke();
 
-            if (gameState === "playing") {
+            // Specular inner sheen along cross arm
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(armAngle) * (armLength - 4), cy + Math.sin(armAngle) * (armLength - 4));
+            ctx.stroke();
+
+            if (gameState === "playing" && !triggeredGameOver) {
               const distToCenter = Math.hypot(CANVAS_WIDTH / 2 - cx, ballY.current - cy);
               if (distToCenter < armLength + BALL_RADIUS) {
                 let ballAngle = Math.atan2(ballY.current - cy, CANVAS_WIDTH / 2 - cx);
                 if (ballAngle < 0) ballAngle += Math.PI * 2;
                 const diff = Math.abs(((ballAngle - armAngle + Math.PI) % (Math.PI * 2)) - Math.PI);
                 if (diff < 0.22 && COLORS[i].hex !== ballColor.current) {
+                  spawnMultiShatter(CANVAS_WIDTH / 2, ballY.current);
                   audioSystem.playGameOver();
                   setGameState("gameover");
-                  return;
+                  triggeredGameOver = true;
                 }
               }
             }
           }
+          // Center hub highlight
+          ctx.fillStyle = "rgba(255, 255, 255, 0.3)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         if (!obs.starCollected) {
-          ctx.fillStyle = "#ffffff";
+          const starPulse = 1 + 0.08 * Math.sin(t * 0.12 + cy * 0.01);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(starPulse, starPulse);
           ctx.shadowColor = "#facc15";
-          ctx.shadowBlur = 12;
-
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = "#fef08a";
           ctx.beginPath();
-          ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+          for (let p = 0; p < 10; p++) {
+            const rad = p % 2 === 0 ? 11.5 : 5;
+            const ang = (p * Math.PI) / 5 - Math.PI / 2;
+            const sx = Math.cos(ang) * rad;
+            const sy = Math.sin(ang) * rad;
+            if (p === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
           ctx.fill();
-
-          ctx.fillStyle = "#facc15";
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+          ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
 
-          if (gameState === "playing" && Math.abs(ballY.current - cy) < BALL_RADIUS + 12) {
+          if (gameState === "playing" && !triggeredGameOver && Math.abs(ballY.current - cy) < BALL_RADIUS + 12) {
             obs.starCollected = true;
+            spawnColorBurst(cx, cy, "#facc15", 14, 34);
+            floatingTexts.current.push({ x: cx, y: cy - 12, text: "+1", color: "#fef08a", life: 0, maxLife: 32 });
             audioSystem.playCoin();
             setScore((s) => s + 1);
           }
@@ -259,35 +461,120 @@ export default function ColorSwitch() {
 
         const switcherY = cy - obs.radius - 60;
         if (!obs.colorSwitched) {
+          ctx.save();
+          ctx.translate(cx, switcherY);
+          ctx.rotate(t * 0.03);
           for (let i = 0; i < 4; i++) {
             ctx.fillStyle = COLORS[i].hex;
             ctx.beginPath();
-            ctx.moveTo(cx, switcherY);
-            ctx.arc(cx, switcherY, 12, (i * Math.PI) / 2, ((i + 1) * Math.PI) / 2);
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, 12.5, (i * Math.PI) / 2, ((i + 1) * Math.PI) / 2);
             ctx.fill();
           }
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
 
-          if (gameState === "playing" && Math.abs(ballY.current - switcherY) < BALL_RADIUS + 14) {
+          if (gameState === "playing" && !triggeredGameOver && Math.abs(ballY.current - switcherY) < BALL_RADIUS + 14) {
             obs.colorSwitched = true;
             audioSystem.playJump();
             const otherColors = COLORS.filter((c) => c.hex !== ballColor.current);
             ballColor.current = otherColors[Math.floor(Math.random() * otherColors.length)].hex;
+            spawnColorBurst(cx, switcherY, ballColor.current, 16, 48);
           }
         }
       });
 
-      // Player Ball
-      ctx.shadowColor = ballColor.current;
-      ctx.shadowBlur = 18;
-      ctx.fillStyle = ballColor.current;
-      ctx.beginPath();
-      ctx.arc(CANVAS_WIDTH / 2, ballY.current, BALL_RADIUS, 0, Math.PI * 2);
-      ctx.fill();
+      // Smooth ball trail
+      if (gameState !== "gameover") {
+        for (let i = 0; i < trail.current.length; i++) {
+          const tp = trail.current[i];
+          const ratio = (i + 1) / trail.current.length;
+          ctx.globalAlpha = ratio * 0.36;
+          ctx.fillStyle = tp.color;
+          ctx.beginPath();
+          ctx.arc(CANVAS_WIDTH / 2, tp.y, BALL_RADIUS * ratio * 0.86, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
 
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(CANVAS_WIDTH / 2 - 2, ballY.current - 2, 3, 0, Math.PI * 2);
-      ctx.fill();
+        // Player Ball
+        ctx.shadowColor = ballColor.current;
+        ctx.shadowBlur = 20;
+        ctx.fillStyle = ballColor.current;
+        ctx.beginPath();
+        ctx.arc(CANVAS_WIDTH / 2, ballY.current, BALL_RADIUS, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.beginPath();
+        ctx.arc(CANVAS_WIDTH / 2 - 2.5, ballY.current - 2.5, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Expanding rings
+      for (let i = rings.current.length - 1; i >= 0; i--) {
+        const r = rings.current[i];
+        r.life += 1;
+        if (r.life >= r.maxLife) {
+          rings.current.splice(i, 1);
+          continue;
+        }
+        const p = r.life / r.maxLife;
+        const radius = r.radius + (r.maxRadius - r.radius) * (1 - Math.pow(1 - p, 3));
+        ctx.strokeStyle = r.color;
+        ctx.globalAlpha = (1 - p) * 0.9;
+        ctx.lineWidth = Math.max(1, 3.2 * (1 - p));
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Shatter & sparkle particles
+      for (let i = particles.current.length - 1; i >= 0; i--) {
+        const pt = particles.current[i];
+        pt.life += 1;
+        if (pt.life >= pt.maxLife) {
+          particles.current.splice(i, 1);
+          continue;
+        }
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.14;
+        pt.vx *= 0.96;
+        const alpha = 1 - pt.life / pt.maxLife;
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = pt.color;
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size * alpha, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      // Floating +1 text
+      ctx.textAlign = "center";
+      ctx.font = "700 13px 'JetBrains Mono', monospace";
+      for (let i = floatingTexts.current.length - 1; i >= 0; i--) {
+        const ft = floatingTexts.current[i];
+        ft.life += 1;
+        if (ft.life >= ft.maxLife) {
+          floatingTexts.current.splice(i, 1);
+          continue;
+        }
+        const p = ft.life / ft.maxLife;
+        ctx.globalAlpha = 1 - p;
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y - p * 22);
+      }
+      ctx.globalAlpha = 1;
 
       ctx.restore();
 
@@ -298,7 +585,7 @@ export default function ColorSwitch() {
     return () => {
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
-  }, [gameState, spawnObstacle]);
+  }, [gameState, spawnObstacle, spawnMultiShatter, spawnColorBurst]);
 
   // Spacebar Listener
   useEffect(() => {
@@ -375,11 +662,11 @@ export default function ColorSwitch() {
         <div className="flex items-center gap-2">
           <div className="px-3 py-1 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
-            <span className="text-base font-black text-yellow-400 font-mono">{score}</span>
+            <span className="text-base font-black text-yellow-400 font-['JetBrains_Mono',monospace]">{score}</span>
           </div>
           <div className="hidden xs:flex px-2.5 py-1 rounded-xl bg-slate-950/80 border border-slate-800 items-center gap-1">
             <Trophy className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-xs font-bold text-amber-400 font-mono">{highScore}</span>
+            <span className="text-xs font-bold text-amber-400 font-['JetBrains_Mono',monospace]">{highScore}</span>
           </div>
         </div>
 
@@ -429,20 +716,20 @@ export default function ColorSwitch() {
                   <Orbit className="w-8 h-8" />
                 </div>
 
-                <h2 className="text-2xl font-black font-display text-white mb-1">Wrong Color!</h2>
-                <p className="text-sm text-slate-400 mb-6">Match your ball color with the ring</p>
+                <h2 className="text-2xl font-black font-['Outfit',sans-serif] text-white mb-1">Wrong Color!</h2>
+                <p className="text-sm text-slate-400 mb-6 font-['Outfit',sans-serif]">Match your ball color with the ring</p>
 
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6 shadow-inner">
                   <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-800/80">
-                    <span className="text-sm font-semibold text-slate-400">Stars Earned</span>
-                    <span className="text-2xl font-black text-white">{score}</span>
+                    <span className="text-sm font-semibold text-slate-400 font-['Outfit',sans-serif]">Stars Earned</span>
+                    <span className="text-2xl font-black text-white font-['JetBrains_Mono',monospace]">{score}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5">
+                    <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5 font-['Outfit',sans-serif]">
                       <Trophy className="w-4 h-4 text-amber-400" />
                       High Score
                     </span>
-                    <span className="text-xl font-black text-amber-400">{Math.max(score, highScore)}</span>
+                    <span className="text-xl font-black text-amber-400 font-['JetBrains_Mono',monospace]">{Math.max(score, highScore)}</span>
                   </div>
                 </div>
 

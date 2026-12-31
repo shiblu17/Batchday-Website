@@ -372,7 +372,7 @@ export const TwentyNineBoard: React.FC = () => {
               <div className="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
                 🤖
               </div>
-              <h3 className="text-2xl font-black text-amber-400 mb-2">Single Player</h3>
+              <h3 className="font-display text-2xl font-black text-amber-400 mb-2">Single Player</h3>
               <p className="text-slate-300/80 text-sm mb-4 max-w-[240px]">
                 Challenge smart offline bots. Fast-paced, offline friendly, and perfect for practice.
               </p>
@@ -420,7 +420,7 @@ export const TwentyNineBoard: React.FC = () => {
               <div className="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">
                 👥
               </div>
-              <h3 className="text-2xl font-black text-amber-400 mb-2">Online Multiplayer</h3>
+              <h3 className="font-display text-2xl font-black text-amber-400 mb-2">Online Multiplayer</h3>
               <p className="text-slate-300/80 text-sm mb-6 max-w-[240px]">
                 Create a private lobby, invite your friends, or start with bots. Real-time gameplay.
               </p>
@@ -436,7 +436,7 @@ export const TwentyNineBoard: React.FC = () => {
 
         {lobbyTab === 'multiplayer_home' && (
           <div className="bg-[#3a2010]/80 backdrop-blur-md p-8 rounded-3xl border border-[#52321c] shadow-[0_20px_50px_rgba(0,0,0,0.6)] w-full max-w-md flex flex-col items-center">
-            <h3 className="text-2xl font-black text-amber-400 mb-6 uppercase tracking-wider">Multiplayer</h3>
+            <h3 className="font-display text-2xl font-black text-amber-400 mb-6 uppercase tracking-wider">Multiplayer</h3>
             
             <div className="w-full space-y-4 mb-8">
               <div>
@@ -480,7 +480,7 @@ export const TwentyNineBoard: React.FC = () => {
 
         {lobbyTab === 'join_room' && (
           <div className="bg-[#3a2010]/80 backdrop-blur-md p-8 rounded-3xl border border-[#52321c] shadow-[0_20px_50px_rgba(0,0,0,0.6)] w-full max-w-md flex flex-col items-center">
-            <h3 className="text-2xl font-black text-amber-400 mb-6 uppercase tracking-wider">Join Room</h3>
+            <h3 className="font-display text-2xl font-black text-amber-400 mb-6 uppercase tracking-wider">Join Room</h3>
             
             <div className="w-full space-y-4 mb-8">
               <div>
@@ -490,7 +490,7 @@ export const TwentyNineBoard: React.FC = () => {
                   value={joinCodeInput}
                   onChange={e => setJoinCodeInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="123 456"
-                  className="w-full bg-[#1e1008] border border-[#52321c] rounded-2xl px-5 py-4 text-amber-400 font-black text-3xl tracking-[0.3em] focus:outline-none focus:border-amber-400 text-center shadow-inner"
+                  className="w-full bg-[#1e1008] border border-[#52321c] rounded-2xl px-5 py-4 text-amber-400 font-mono font-black text-3xl tracking-[0.3em] focus:outline-none focus:border-amber-400 text-center shadow-inner"
                 />
               </div>
             </div>
@@ -527,13 +527,13 @@ export const TwentyNineBoard: React.FC = () => {
             Lobby Connected
           </div>
 
-          <h2 className="text-3xl md:text-4xl font-black text-amber-500 drop-shadow mb-2 uppercase tracking-wide">Private Lobby</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-black text-amber-500 drop-shadow mb-2 uppercase tracking-wide">Private Lobby</h2>
           
           {/* Room Code Display */}
           <div className="flex flex-col items-center my-6 p-4 bg-[#1e1008] border border-[#52321c] rounded-2xl shadow-inner w-full max-w-sm">
             <span className="text-[10px] text-amber-200/50 uppercase tracking-[0.2em] font-bold mb-1">Room Access Code</span>
             <div className="flex items-center gap-3">
-              <span className="text-4xl md:text-5xl font-black text-white tracking-[0.1em]">{roomCode}</span>
+              <span className="font-mono text-4xl md:text-5xl font-black text-white tracking-[0.1em]">{roomCode}</span>
               <button 
                 onClick={handleCopyCode}
                 className="p-2.5 bg-white/5 hover:bg-white/15 text-amber-300 border border-white/10 rounded-xl transition-all shadow-md active:scale-90"
@@ -737,7 +737,9 @@ export const TwentyNineBoard: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full h-full bg-[#2d1b11] overflow-hidden font-sans select-none flex justify-center text-white">
+    <div className="relative w-full h-full bg-[#120b09] overflow-hidden font-sans select-none flex justify-center text-white">
+      {/* Subtle overhead spotlight vignette over the room backdrop */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(251,191,36,0.08)_0%,rgba(26,15,10,0.45)_48%,rgba(8,4,3,0.92)_100%)] z-0" />
       
       {/* Game Message Toast */}
       <AnimatePresence>
@@ -841,7 +843,7 @@ export const TwentyNineBoard: React.FC = () => {
                 {state.scores.team2 === 0 && <span className="text-gray-500">-</span>}
               </div>
             </div>
-            <div className="text-amber-400 text-sm text-center pt-1">
+            <div className="font-mono text-amber-400 text-sm text-center pt-1 font-bold tracking-tight">
               {state.isSingleHand 
                 ? `Tricks: ${(state.bidWinner === 'bottom' || state.bidWinner === 'top') ? state.tricksWon.bottom.length + state.tricksWon.top.length : state.tricksWon.left.length + state.tricksWon.right.length}/8` 
                 : `Cards: ${state.roundPoints.team1} - ${state.roundPoints.team2}`}
@@ -932,21 +934,30 @@ export const TwentyNineBoard: React.FC = () => {
           );
         })}
       </div>
-      {/* The 3D Table */}
+      {/* The 3D Royal Velvet Table */}
       <div 
-        className="absolute top-[48%] sm:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92%] max-w-[420px] aspect-[8/9] sm:aspect-[4/5] shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col z-0 transition-colors duration-1000"
+        className="absolute top-[48%] sm:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92%] max-w-[420px] aspect-[8/9] sm:aspect-[4/5] shadow-[0_28px_70px_rgba(0,0,0,0.95),0_0_80px_rgba(245,158,11,0.08)] flex flex-col z-0 transition-colors duration-1000 overflow-hidden"
         style={state.settings.theme === 'green' ? {
           borderRadius: '50%',
-          background: '#155227',
-          backgroundImage: 'radial-gradient(circle, #207a3c 0%, #0d3618 100%)',
-          boxShadow: 'inset 0 0 50px rgba(0,0,0,0.9), inset 0 0 0 6px #5c3a21, inset 0 0 0 10px #2a160a, inset 0 0 0 16px #4a2e15'
+          background: '#0c3522',
+          backgroundImage: 'radial-gradient(ellipse at 50% 38%, #1e6b43 0%, #104529 46%, #072214 82%, #03110a 100%)',
+          boxShadow: 'inset 0 0 65px rgba(0,0,0,0.88), inset 0 0 0 6px #5c3a21, inset 0 0 0 10px #2a160a, inset 0 0 0 12px rgba(251,191,36,0.32), inset 0 0 0 16px #4a2e15'
         } : { 
           borderRadius: '50%',
-          background: '#854d27',
-          backgroundImage: 'linear-gradient(90deg, transparent 50%, rgba(255,255,255,0.03) 50%), repeating-linear-gradient(90deg, #7c4521 0px, #7c4521 30px, #633618 30px, #633618 32px)',
-          boxShadow: 'inset 0 0 50px rgba(0,0,0,0.9), inset 0 0 0 6px #d09a45, inset 0 0 0 10px #4a2e15, inset 0 0 0 16px #825a31'
+          background: '#3d1018',
+          backgroundImage: 'radial-gradient(ellipse at 50% 38%, #6d1f2d 0%, #48121c 46%, #290910 82%, #140408 100%)',
+          boxShadow: 'inset 0 0 65px rgba(0,0,0,0.88), inset 0 0 0 6px #d09a45, inset 0 0 0 10px #3a1d10, inset 0 0 0 12px rgba(251,191,36,0.3), inset 0 0 0 16px #6b4222'
         }}
-      />
+      >
+        {/* Overhead felt spotlight sheen */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 50% 34%, rgba(255,244,214,0.12) 0%, rgba(255,244,214,0.03) 36%, rgba(0,0,0,0.35) 100%)'
+          }}
+        />
+      </div>
 
       {/* Avatars */}
       <div className="absolute top-[48%] sm:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92%] max-w-[420px] aspect-[8/9] sm:aspect-[4/5] pointer-events-none z-30">
@@ -963,7 +974,7 @@ export const TwentyNineBoard: React.FC = () => {
             <div className="bg-white/90 px-2 py-0.5 rounded-sm text-[10px] font-bold text-black mb-1 shadow">
               {shortenName(state.players['top']?.name || 'Empty')}
             </div>
-            <div className={`w-12 h-12 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('top') ? 'border-amber-400 ring-4 ring-amber-400/50 shadow-[0_0_15px_rgba(251,191,36,0.6)]' : 'border-[#4a2e15]'}`}>
+            <div className={`w-12 h-12 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('top') ? 'border-amber-300 ring-4 ring-amber-400/75 shadow-[0_0_24px_rgba(251,191,36,0.85)] scale-105' : 'border-[#4a2e15]'}`}>
                <div className="w-8 h-8 bg-slate-500 rounded-full mb-[-8px]" />
             </div>
           </div>
@@ -983,7 +994,7 @@ export const TwentyNineBoard: React.FC = () => {
           <div className="bg-white/90 px-2 py-0.5 rounded-sm text-[10px] font-bold text-black mb-1 shadow whitespace-nowrap">
             {shortenName(state.players['left']?.name || 'Empty')}
           </div>
-          <div className={`w-12 h-12 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('left') ? 'border-amber-400 ring-4 ring-amber-400/50 shadow-[0_0_15px_rgba(251,191,36,0.6)]' : 'border-[#4a2e15]'}`}>
+          <div className={`w-12 h-12 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('left') ? 'border-amber-300 ring-4 ring-amber-400/75 shadow-[0_0_24px_rgba(251,191,36,0.85)] scale-105' : 'border-[#4a2e15]'}`}>
              <div className="w-8 h-8 bg-slate-500 rounded-full mb-[-8px]" />
           </div>
         </div>
@@ -1002,7 +1013,7 @@ export const TwentyNineBoard: React.FC = () => {
           <div className="bg-white/90 px-2 py-0.5 rounded-sm text-[10px] font-bold text-black mb-1 shadow whitespace-nowrap">
             {shortenName(state.players['right']?.name || 'Empty')}
           </div>
-          <div className={`w-12 h-12 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('right') ? 'border-amber-400 ring-4 ring-amber-400/50 shadow-[0_0_15px_rgba(251,191,36,0.6)]' : 'border-[#4a2e15]'}`}>
+          <div className={`w-12 h-12 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('right') ? 'border-amber-300 ring-4 ring-amber-400/75 shadow-[0_0_24px_rgba(251,191,36,0.85)] scale-105' : 'border-[#4a2e15]'}`}>
              <div className="w-8 h-8 bg-slate-500 rounded-full mb-[-8px]" />
           </div>
         </div>
@@ -1017,7 +1028,7 @@ export const TwentyNineBoard: React.FC = () => {
             {renderScoreCard(state.scores.team2, "They")}
             {state.roundPoints.team2 > 0 && (
               <div className="absolute inset-x-0 -bottom-8 flex justify-center pointer-events-none z-20">
-                <div className="bg-black/80 rounded-full w-6 h-6 flex items-center justify-center text-amber-400 font-bold text-[11px] shadow-lg border border-white/20">
+                <div className="bg-black/85 rounded-full w-6 h-6 flex items-center justify-center text-amber-400 font-mono font-bold text-[11px] shadow-lg border border-amber-400/30">
                   {state.roundPoints.team2}
                 </div>
               </div>
@@ -1046,7 +1057,7 @@ export const TwentyNineBoard: React.FC = () => {
             {renderScoreCard(state.scores.team1, "We")}
             {state.roundPoints.team1 > 0 && (
               <div className="absolute inset-x-0 -bottom-8 flex justify-center pointer-events-none z-20">
-                <div className="bg-black/80 rounded-full w-6 h-6 flex items-center justify-center text-amber-400 font-bold text-[11px] shadow-lg border border-white/20">
+                <div className="bg-black/85 rounded-full w-6 h-6 flex items-center justify-center text-amber-400 font-mono font-bold text-[11px] shadow-lg border border-amber-400/30">
                   {state.roundPoints.team1}
                 </div>
               </div>
@@ -1057,7 +1068,7 @@ export const TwentyNineBoard: React.FC = () => {
         {/* Center Played Cards */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full">
           {/* Top Played Card Slot */}
-          <div className="absolute top-[35%] left-1/2 -translate-x-1/2 z-10 scale-[0.65]">
+          <div className="absolute top-[35%] left-1/2 -translate-x-1/2 z-10 scale-[0.65] drop-shadow-[0_14px_20px_rgba(0,0,0,0.65)]">
             <AnimatePresence mode="wait">
               {state.currentTrick?.cards?.top && (
                 <motion.div 
@@ -1076,7 +1087,7 @@ export const TwentyNineBoard: React.FC = () => {
           </div>
 
           {/* Left Played Card Slot */}
-          <div className="absolute top-[45%] left-[25%] -translate-x-1/2 z-20 scale-[0.65]">
+          <div className="absolute top-[45%] left-[25%] -translate-x-1/2 z-20 scale-[0.65] drop-shadow-[0_14px_20px_rgba(0,0,0,0.65)]">
             <AnimatePresence mode="wait">
               {state.currentTrick?.cards?.left && (
                 <motion.div 
@@ -1095,7 +1106,7 @@ export const TwentyNineBoard: React.FC = () => {
           </div>
 
           {/* Right Played Card Slot */}
-          <div className="absolute top-[45%] right-[25%] translate-x-1/2 z-20 scale-[0.65]">
+          <div className="absolute top-[45%] right-[25%] translate-x-1/2 z-20 scale-[0.65] drop-shadow-[0_14px_20px_rgba(0,0,0,0.65)]">
             <AnimatePresence mode="wait">
               {state.currentTrick?.cards?.right && (
                 <motion.div 
@@ -1114,7 +1125,7 @@ export const TwentyNineBoard: React.FC = () => {
           </div>
 
           {/* Bottom Played Card Slot */}
-          <div className="absolute bottom-[25%] left-1/2 -translate-x-1/2 z-30 scale-[0.65]">
+          <div className="absolute bottom-[25%] left-1/2 -translate-x-1/2 z-30 scale-[0.65] drop-shadow-[0_14px_20px_rgba(0,0,0,0.65)]">
             <AnimatePresence mode="wait">
               {state.currentTrick?.cards?.bottom && (
                 <motion.div 
@@ -1135,7 +1146,7 @@ export const TwentyNineBoard: React.FC = () => {
           
           {/* Turn Indicator */}
           {state.phase === 'playing' && state.turn === 'bottom' && (
-             <div className="absolute bottom-[18%] left-1/2 -translate-x-1/2 text-white font-bold text-sm tracking-wide shadow-black drop-shadow-md animate-pulse">
+             <div className="absolute bottom-[18%] left-1/2 -translate-x-1/2 bg-black/55 backdrop-blur-sm border border-amber-400/40 px-3.5 py-1 rounded-full text-amber-300 font-mono font-bold text-xs uppercase tracking-[0.16em] shadow-[0_4px_16px_rgba(0,0,0,0.6)] animate-pulse whitespace-nowrap">
                Your Turn
              </div>
           )}
@@ -1325,14 +1336,14 @@ export const TwentyNineBoard: React.FC = () => {
         <div className="flex flex-col items-center mb-2 pointer-events-auto relative">
           {renderReactionBubble('bottom')}
           {isPlayerActive('bottom') && !isSpectator && (
-            <div className="absolute -top-6 bg-amber-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg border border-amber-600 animate-pulse z-50 whitespace-nowrap">
+            <div className="absolute -top-6 bg-gradient-to-r from-amber-500 to-amber-600 text-amber-950 font-mono text-[10px] font-black tracking-wider uppercase px-3 py-1 rounded-full shadow-[0_0_16px_rgba(251,191,36,0.55)] border border-amber-200/70 animate-pulse z-50 whitespace-nowrap">
               {state.phase === 'bidding' ? 'Your Turn to Bid' : (state.phase === 'dealing_2' ? 'Set Trump' : 'Your Turn')}
             </div>
           )}
-          <div className="bg-white/90 px-3 py-0.5 rounded-t-md text-[10px] font-bold text-black border-b border-black/20 shadow">
+          <div className="bg-white/90 px-3 py-0.5 rounded-t-md font-display text-[10px] font-bold text-black border-b border-black/20 shadow">
             {isSpectator ? (state.players['bottom']?.name || 'Player') : 'You'}
           </div>
-          <div className={`w-14 h-14 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('bottom') && !isSpectator ? 'border-amber-400 ring-4 ring-amber-400/50 shadow-[0_0_15px_rgba(251,191,36,0.6)]' : 'border-[#4a2e15]'}`}>
+          <div className={`w-14 h-14 bg-[#e0d6c8] rounded-full border-[3px] overflow-hidden shadow-lg flex items-end justify-center transition-all duration-300 ${isPlayerActive('bottom') && !isSpectator ? 'border-amber-300 ring-4 ring-amber-400/75 shadow-[0_0_26px_rgba(251,191,36,0.85)] scale-105' : 'border-[#4a2e15]'}`}>
              <div className="w-10 h-10 bg-slate-500 rounded-full mb-[-12px]" />
           </div>
         </div>
@@ -1360,7 +1371,7 @@ export const TwentyNineBoard: React.FC = () => {
              
              const isPlayable = state.turn === 'bottom' && state.phase === 'playing' && !isHiddenTrump && isValidSuit && !isSpectator;
              return (
-               <div key={card.id} className="w-[14vw] sm:w-[12vw] max-w-[70px] -ml-[6vw] sm:-ml-[3vw] md:-ml-6 first:ml-0 transform transition-transform hover:-translate-y-4 hover:z-50 cursor-pointer">
+               <div key={card.id} className="w-[14vw] sm:w-[12vw] max-w-[70px] -ml-[6vw] sm:-ml-[3vw] md:-ml-6 first:ml-0 transform transition-all duration-200 hover:-translate-y-5 hover:scale-105 hover:z-50 cursor-pointer drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)] hover:drop-shadow-[0_18px_24px_rgba(0,0,0,0.72)]">
                  {renderCard(card, 'bottom', isPlayable, isHiddenTrump)}
                </div>
              );
@@ -1372,7 +1383,7 @@ export const TwentyNineBoard: React.FC = () => {
       {state.phase === 'round_over' && (
         <div className={`absolute inset-0 ${state.lastRoundResult?.team1Won ? 'bg-green-900/90' : 'bg-red-900/90'} backdrop-blur-md z-50 overflow-y-auto flex flex-col items-center justify-start py-12 px-6 text-white text-center pointer-events-auto transition-colors duration-1000`}>
           <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center">
-            <h2 className={`text-4xl md:text-6xl font-black mb-2 drop-shadow-lg ${state.lastRoundResult?.team1Won ? 'text-green-400' : 'text-red-400'}`}>
+            <h2 className={`font-display text-4xl md:text-6xl font-black mb-2 drop-shadow-lg ${state.lastRoundResult?.team1Won ? 'text-green-400' : 'text-red-400'}`}>
               {state.lastRoundResult?.team1Won ? 'You Won the Round!' : 'You Lost the Round!'}
             </h2>
             
@@ -1382,14 +1393,14 @@ export const TwentyNineBoard: React.FC = () => {
                 <div className="flex-1 bg-gradient-to-br from-green-600/40 to-emerald-900/40 p-4 rounded-xl border border-green-500/30 shadow-inner">
                   <h3 className="text-sm font-bold text-green-200 mb-1">Team 1</h3>
                   <p className="text-xs text-green-100/50 mb-2">(You & AI Partner)</p>
-                  <p className="text-4xl font-black text-white">{state.scores.team1}</p>
-                  <p className="text-xs mt-2 text-green-300">Round Pts: {state.roundPoints.team1}</p>
+                  <p className="font-mono text-4xl font-black text-white">{state.scores.team1}</p>
+                  <p className="font-mono text-xs mt-2 text-green-300">Round Pts: {state.roundPoints.team1}</p>
                 </div>
                 <div className="flex-1 bg-gradient-to-br from-red-600/40 to-rose-900/40 p-4 rounded-xl border border-red-500/30 shadow-inner">
                   <h3 className="text-sm font-bold text-red-200 mb-1">Team 2</h3>
                   <p className="text-xs text-red-100/50 mb-2">(Left & Right)</p>
-                  <p className="text-4xl font-black text-white">{state.scores.team2}</p>
-                  <p className="text-xs mt-2 text-red-300">Round Pts: {state.roundPoints.team2}</p>
+                  <p className="font-mono text-4xl font-black text-white">{state.scores.team2}</p>
+                  <p className="font-mono text-xs mt-2 text-red-300">Round Pts: {state.roundPoints.team2}</p>
                 </div>
               </div>
             </div>
@@ -1427,12 +1438,12 @@ export const TwentyNineBoard: React.FC = () => {
                 <div className="flex-1 bg-gradient-to-br from-green-600/40 to-emerald-900/40 p-4 rounded-xl border border-green-500/30">
                   <h3 className="text-xs font-bold text-green-200">Team 1</h3>
                   <p className="text-[10px] text-green-100/50 mb-2">(You & Partner)</p>
-                  <p className="text-4xl font-black text-white">{state.scores.team1}</p>
+                  <p className="font-mono text-4xl font-black text-white">{state.scores.team1}</p>
                 </div>
                 <div className="flex-1 bg-gradient-to-br from-red-600/40 to-rose-900/40 p-4 rounded-xl border border-red-500/30">
                   <h3 className="text-xs font-bold text-red-200">Team 2</h3>
                   <p className="text-[10px] text-red-100/50 mb-2">(Left & Right)</p>
-                  <p className="text-4xl font-black text-white">{state.scores.team2}</p>
+                  <p className="font-mono text-4xl font-black text-white">{state.scores.team2}</p>
                 </div>
               </div>
             </div>

@@ -540,6 +540,17 @@ interface SparkParticle {
   initialLife: number;
 }
 
+interface FloatingCallout {
+  x: number;
+  y: number;
+  vy: number;
+  text: string;
+  color: string;
+  life: number;
+  initialLife: number;
+  mono?: boolean;
+}
+
 interface EngineCallbacks {
   onScoreChange: (score: number) => void;
   onLivesChange: (lives: number) => void;
@@ -579,6 +590,7 @@ class FruitNinjaEngine {
   juiceParticles: JuiceParticle[] = [];
   wallJuiceDrips: WallJuiceDrip[] = [];
   sparkParticles: SparkParticle[] = [];
+  floatingCallouts: FloatingCallout[] = [];
   swipePoints: { x: number; y: number; time: number }[] = [];
 
   state: "start" | "playing" | "gameover" = "start";
@@ -1043,6 +1055,18 @@ class FruitNinjaEngine {
       alpha: 0.9,
       droplets: createDropletOffsets(),
     });
+
+    // Crisp floating score callout on canvas
+    this.floatingCallouts.push({
+      x: screenX,
+      y: screenY - 10,
+      vy: -56,
+      text: `+${fruit.type.points}`,
+      color: "#ffda79",
+      life: 0.72,
+      initialLife: 0.72,
+      mono: true,
+    });
   }
 
   splitFruitIn3D(fruit: ActiveFruit, sliceAngle: number) {
@@ -1162,6 +1186,7 @@ class FruitNinjaEngine {
     this.juiceParticles = [];
     this.wallJuiceDrips = [];
     this.sparkParticles = [];
+    this.floatingCallouts = [];
     this.flashAlpha = 0;
     this.cameraShake = 0;
 
@@ -1401,6 +1426,30 @@ class FruitNinjaEngine {
           this.trailCtx.restore();
         }
 
+        // Crisp Floating Score Callouts
+        for (let i = this.floatingCallouts.length - 1; i >= 0; i--) {
+          const fc = this.floatingCallouts[i];
+          fc.y += fc.vy * dt;
+          fc.life -= dt;
+          if (fc.life <= 0) {
+            this.floatingCallouts.splice(i, 1);
+            continue;
+          }
+          const alpha = Math.max(0, fc.life / fc.initialLife);
+          this.trailCtx.save();
+          this.trailCtx.globalAlpha = alpha;
+          this.trailCtx.font = fc.mono
+            ? "800 24px 'JetBrains Mono', monospace"
+            : "900 26px 'Outfit', sans-serif";
+          this.trailCtx.textAlign = "center";
+          this.trailCtx.strokeStyle = "rgba(18, 11, 6, 0.85)";
+          this.trailCtx.lineWidth = 5;
+          this.trailCtx.strokeText(fc.text, fc.x, fc.y);
+          this.trailCtx.fillStyle = fc.color;
+          this.trailCtx.fillText(fc.text, fc.x, fc.y);
+          this.trailCtx.restore();
+        }
+
         // Explosion White Flash
         if (this.flashAlpha > 0) {
           this.trailCtx.save();
@@ -1550,7 +1599,10 @@ export default function FruitNinja() {
   };
 
   return (
-    <div className="fixed inset-0 w-full h-[100dvh] bg-[#120b06] text-white flex items-center justify-center overflow-hidden select-none z-50">
+    <div
+      className="fixed inset-0 w-full h-[100dvh] bg-[#120b06] text-white flex items-center justify-center overflow-hidden select-none z-50"
+      style={{ fontFamily: "'Outfit', sans-serif" }}
+    >
       {/* Game Container (Full screen on mobile, max 480px on desktop) */}
       <div
         ref={containerRef}
@@ -1583,16 +1635,22 @@ export default function FruitNinja() {
                 <span className="text-2xl drop-shadow-md leading-none">🍉</span>
                 <div className="flex flex-col">
                   <span className="text-[9px] font-extrabold tracking-widest text-[#ffb830] leading-tight">SCORE</span>
-                  <span className="text-2xl font-black font-mono text-white leading-none tracking-tight">{score}</span>
+                  <span
+                    className="text-2xl font-black text-white leading-none tracking-tight tabular-nums"
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  >
+                    {score}
+                  </span>
                 </div>
               </div>
             </div>
 
             {/* Center: Combo Banner Notification */}
             <div
-              className={`transition-all duration-300 font-black text-xl sm:text-2xl text-[#ffda79] drop-shadow-[0_2px_12px_rgba(255,177,66,0.9)] tracking-wider whitespace-nowrap ${
-                comboText ? "opacity-100 scale-110" : "opacity-0 scale-75"
+              className={`transition-all duration-300 px-3.5 py-1 rounded-full bg-[#140a05]/85 border border-[#ffda79]/55 backdrop-blur-md font-black text-base sm:text-lg text-[#ffda79] drop-shadow-[0_2px_14px_rgba(255,177,66,0.95)] tracking-[0.12em] uppercase whitespace-nowrap ${
+                comboText ? "opacity-100 scale-110" : "opacity-0 scale-75 pointer-events-none"
               }`}
+              style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               {comboText}
             </div>

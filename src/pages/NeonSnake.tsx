@@ -17,6 +17,36 @@ interface BonusFood extends Point {
   timer: number;
 }
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  maxLife: number;
+  size: number;
+  color: string;
+}
+
+interface RingEffect {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  life: number;
+  maxLife: number;
+  color: string;
+}
+
+interface FloatingText {
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+  life: number;
+  maxLife: number;
+}
+
 const GRID_SIZE = 20;
 const CANVAS_WIDTH = 400;
 const CANVAS_HEIGHT = 440;
@@ -46,6 +76,39 @@ export default function NeonSnake() {
   const food = useRef<Point>({ x: 10, y: 5 });
   const bonusFood = useRef<BonusFood | null>(null);
   const speed = useRef(110); // ms per tick
+
+  // Visual Juice Refs
+  const particles = useRef<Particle[]>([]);
+  const rings = useRef<RingEffect[]>([]);
+  const floatingTexts = useRef<FloatingText[]>([]);
+  const shakeIntensity = useRef(0);
+  const animTime = useRef(0);
+
+  const spawnBurst = useCallback((x: number, y: number, color: string, count: number, speedScale = 1) => {
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = (1.4 + Math.random() * 2.8) * speedScale;
+      particles.current.push({
+        x,
+        y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        life: 0,
+        maxLife: 22 + Math.floor(Math.random() * 16),
+        size: 1.8 + Math.random() * 2.8,
+        color,
+      });
+    }
+    rings.current.push({
+      x,
+      y,
+      radius: 4,
+      maxRadius: 34 * speedScale,
+      life: 0,
+      maxLife: 26,
+      color,
+    });
+  }, []);
 
   // Touch Swipe coordinates
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -112,6 +175,10 @@ export default function NeonSnake() {
     nextDirection.current = { x: 0, y: -1 };
     bonusFood.current = null;
     speed.current = 110;
+    particles.current = [];
+    rings.current = [];
+    floatingTexts.current = [];
+    shakeIntensity.current = 0;
     setScore(0);
     hasSubmittedScore.current = false;
     spawnFood();
@@ -133,6 +200,10 @@ export default function NeonSnake() {
 
     // Wall collision
     if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
+      const cx = snake.current[0].x * GRID_SIZE + GRID_SIZE / 2;
+      const cy = snake.current[0].y * GRID_SIZE + GRID_SIZE / 2;
+      spawnBurst(cx, cy, "#f43f5e", 22, 1.35);
+      shakeIntensity.current = 10;
       audioSystem.playGameOver();
       setGameState("gameover");
       return;
@@ -140,6 +211,10 @@ export default function NeonSnake() {
 
     // Self collision
     if (snake.current.some((seg) => seg.x === head.x && seg.y === head.y)) {
+      const cx = head.x * GRID_SIZE + GRID_SIZE / 2;
+      const cy = head.y * GRID_SIZE + GRID_SIZE / 2;
+      spawnBurst(cx, cy, "#38bdf8", 22, 1.35);
+      shakeIntensity.current = 10;
       audioSystem.playGameOver();
       setGameState("gameover");
       return;
@@ -150,6 +225,11 @@ export default function NeonSnake() {
 
     // Check regular food
     if (head.x === food.current.x && head.y === food.current.y) {
+      const fx = food.current.x * GRID_SIZE + GRID_SIZE / 2;
+      const fy = food.current.y * GRID_SIZE + GRID_SIZE / 2;
+      spawnBurst(fx, fy, "#fb7185", 14, 1);
+      floatingTexts.current.push({ x: fx, y: fy - 6, text: "+10", color: "#fda4af", life: 0, maxLife: 34 });
+      shakeIntensity.current = Math.max(shakeIntensity.current, 3.5);
       audioSystem.playCoin();
       setScore((s) => s + 10);
       speed.current = Math.max(65, speed.current - 1.5);
@@ -157,6 +237,11 @@ export default function NeonSnake() {
     }
     // Check bonus food
     else if (bonusFood.current && head.x === bonusFood.current.x && head.y === bonusFood.current.y) {
+      const bx = bonusFood.current.x * GRID_SIZE + GRID_SIZE / 2;
+      const by = bonusFood.current.y * GRID_SIZE + GRID_SIZE / 2;
+      spawnBurst(bx, by, "#facc15", 20, 1.25);
+      floatingTexts.current.push({ x: bx, y: by - 6, text: "+50", color: "#fde047", life: 0, maxLife: 40 });
+      shakeIntensity.current = Math.max(shakeIntensity.current, 5.5);
       audioSystem.playJump();
       setScore((s) => s + 50);
       bonusFood.current = null;
@@ -171,7 +256,7 @@ export default function NeonSnake() {
     }
 
     snake.current = newSnake;
-  }, [spawnFood]);
+  }, [spawnFood, spawnBurst]);
 
   // Game Loop interval
   useEffect(() => {
@@ -200,90 +285,309 @@ export default function NeonSnake() {
     let animId: number;
 
     const render = () => {
-      ctx.fillStyle = "#090d16";
-      ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+      animTime.current += 1;
+      const t = animTime.current;
 
-      // Grid lines
-      ctx.strokeStyle = "rgba(0, 255, 204, 0.04)";
+      ctx.save();
+      if (shakeIntensity.current > 0.1) {
+        const sxOff = (Math.random() - 0.5) * shakeIntensity.current * 2;
+        const syOff = (Math.random() - 0.5) * shakeIntensity.current * 2;
+        ctx.translate(sxOff, syOff);
+        shakeIntensity.current *= 0.84;
+      } else {
+        shakeIntensity.current = 0;
+      }
+
+      // Deep dark radial gradient backdrop
+      const bgGrad = ctx.createRadialGradient(
+        CANVAS_WIDTH * 0.5,
+        CANVAS_HEIGHT * 0.45,
+        24,
+        CANVAS_WIDTH * 0.5,
+        CANVAS_HEIGHT * 0.5,
+        CANVAS_HEIGHT * 0.72
+      );
+      bgGrad.addColorStop(0, "#0e1a2e");
+      bgGrad.addColorStop(0.55, "#070c18");
+      bgGrad.addColorStop(1, "#02040a");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(-16, -16, CANVAS_WIDTH + 32, CANVAS_HEIGHT + 32);
+
+      // Crisp subtle arcade grid
+      ctx.shadowBlur = 0;
       ctx.lineWidth = 1;
       for (let x = 0; x <= CANVAS_WIDTH; x += GRID_SIZE) {
+        const isMajor = (x / GRID_SIZE) % 4 === 0;
+        ctx.strokeStyle = isMajor ? "rgba(56, 189, 248, 0.085)" : "rgba(34, 211, 238, 0.032)";
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, CANVAS_HEIGHT);
+        ctx.moveTo(x + 0.5, 0);
+        ctx.lineTo(x + 0.5, CANVAS_HEIGHT);
         ctx.stroke();
       }
       for (let y = 0; y <= CANVAS_HEIGHT; y += GRID_SIZE) {
+        const isMajor = (y / GRID_SIZE) % 4 === 0;
+        ctx.strokeStyle = isMajor ? "rgba(56, 189, 248, 0.085)" : "rgba(34, 211, 238, 0.032)";
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(CANVAS_WIDTH, y);
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(CANVAS_WIDTH, y + 0.5);
         ctx.stroke();
       }
 
-      // Food
+      // Subtle intersection dots on major grid lines
+      ctx.fillStyle = "rgba(125, 211, 252, 0.14)";
+      for (let x = GRID_SIZE * 4; x < CANVAS_WIDTH; x += GRID_SIZE * 4) {
+        for (let y = GRID_SIZE * 4; y < CANVAS_HEIGHT; y += GRID_SIZE * 4) {
+          ctx.fillRect(x - 0.5, y - 0.5, 2, 2);
+        }
+      }
+
+      // Pulsing glowing food orb
       const fx = food.current.x * GRID_SIZE + GRID_SIZE / 2;
       const fy = food.current.y * GRID_SIZE + GRID_SIZE / 2;
-      ctx.shadowColor = "#f43f5e";
-      ctx.shadowBlur = 15;
-      ctx.fillStyle = "#f43f5e";
+      const foodPulse = 0.5 + 0.5 * Math.sin(t * 0.11);
+
+      const foodHalo = ctx.createRadialGradient(fx, fy, 2, fx, fy, 22 + foodPulse * 8);
+      foodHalo.addColorStop(0, "rgba(251, 113, 133, 0.55)");
+      foodHalo.addColorStop(0.5, "rgba(244, 63, 94, 0.18)");
+      foodHalo.addColorStop(1, "rgba(244, 63, 94, 0)");
+      ctx.fillStyle = foodHalo;
       ctx.beginPath();
-      ctx.arc(fx, fy, GRID_SIZE / 2 - 2, 0, Math.PI * 2);
+      ctx.arc(fx, fy, 22 + foodPulse * 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = `rgba(253, 164, 175, ${0.42 - foodPulse * 0.28})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(fx, fy, GRID_SIZE * 0.48 + foodPulse * 5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.shadowColor = "#f43f5e";
+      ctx.shadowBlur = 14 + foodPulse * 8;
+      const orbGrad = ctx.createRadialGradient(fx - 2.5, fy - 2.5, 1, fx, fy, GRID_SIZE / 2 - 2);
+      orbGrad.addColorStop(0, "#ffe4e6");
+      orbGrad.addColorStop(0.45, "#fb7185");
+      orbGrad.addColorStop(1, "#be123c");
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(fx, fy, GRID_SIZE / 2 - 2 + foodPulse * 0.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Specular highlight
+      ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.beginPath();
+      ctx.arc(fx - 2.5, fy - 2.5, 2.2, 0, Math.PI * 2);
       ctx.fill();
 
       // Bonus Food
       if (bonusFood.current) {
         const bx = bonusFood.current.x * GRID_SIZE + GRID_SIZE / 2;
         const by = bonusFood.current.y * GRID_SIZE + GRID_SIZE / 2;
-        ctx.shadowColor = "#eab308";
-        ctx.shadowBlur = 20;
-        ctx.fillStyle = "#facc15";
+        const bPulse = 0.5 + 0.5 * Math.sin(t * 0.16);
+        const timerRatio = Math.max(0, bonusFood.current.timer / 60);
+
+        const bHalo = ctx.createRadialGradient(bx, by, 2, bx, by, 26 + bPulse * 6);
+        bHalo.addColorStop(0, "rgba(250, 204, 21, 0.55)");
+        bHalo.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.fillStyle = bHalo;
         ctx.beginPath();
-        ctx.arc(bx, by, GRID_SIZE / 2 - 1, 0, Math.PI * 2);
+        ctx.arc(bx, by, 26 + bPulse * 6, 0, Math.PI * 2);
         ctx.fill();
+
+        // Timer ring
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.7)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(bx, by, GRID_SIZE / 2 + 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * timerRatio);
+        ctx.stroke();
+
+        ctx.shadowColor = "#eab308";
+        ctx.shadowBlur = 18;
+        const bGrad = ctx.createRadialGradient(bx - 2, by - 2, 1, bx, by, GRID_SIZE / 2 - 1);
+        bGrad.addColorStop(0, "#fef9c3");
+        bGrad.addColorStop(0.5, "#facc15");
+        bGrad.addColorStop(1, "#ca8a04");
+        ctx.fillStyle = bGrad;
+        ctx.beginPath();
+        ctx.arc(bx, by, GRID_SIZE / 2 - 1 + bPulse * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
 
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(bx, by, 3, 0, Math.PI * 2);
+        ctx.arc(bx - 2, by - 2, 2.6, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Snake
-      snake.current.forEach((seg, index) => {
+      // Smooth gradient snake body (draw tail to head so head sits cleanly on top)
+      const totalSegs = snake.current.length;
+      for (let index = totalSegs - 1; index >= 0; index--) {
+        const seg = snake.current[index];
+        const nextSeg = index > 0 ? snake.current[index - 1] : null;
         const sx = seg.x * GRID_SIZE;
         const sy = seg.y * GRID_SIZE;
+        const cx = sx + GRID_SIZE / 2;
+        const cy = sy + GRID_SIZE / 2;
         const isHead = index === 0;
+        const progress = totalSegs > 1 ? index / (totalSegs - 1) : 0; // 0 = head, 1 = tail
 
-        ctx.shadowColor = isHead ? "#38bdf8" : "#06b6d4";
-        ctx.shadowBlur = isHead ? 16 : 8;
+        // Bright cyan head -> rich deep teal/indigo tail
+        const hue = 192 + progress * 38;
+        const sat = 94 - progress * 16;
+        const light = 64 - progress * 26;
+        const inset = isHead ? 0.5 : 1.2 + progress * 2.1;
+        const segSize = GRID_SIZE - inset * 2;
+        const radius = isHead ? 7 : Math.max(3, 6 - progress * 2);
 
-        const hue = (180 + (index * 3)) % 360;
-        ctx.fillStyle = isHead ? "#38bdf8" : `hsl(${hue}, 90%, 55%)`;
+        // Connector bridge to previous segment for seamless fluid body
+        if (nextSeg && Math.abs(nextSeg.x - seg.x) + Math.abs(nextSeg.y - seg.y) === 1) {
+          const midX = (seg.x + nextSeg.x) * GRID_SIZE / 2 + GRID_SIZE / 2;
+          const midY = (seg.y + nextSeg.y) * GRID_SIZE / 2 + GRID_SIZE / 2;
+          ctx.fillStyle = `hsl(${hue}, ${sat}%, ${light}%)`;
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.roundRect(midX - segSize * 0.42, midY - segSize * 0.42, segSize * 0.84, segSize * 0.84, 3);
+          ctx.fill();
+        }
 
-        ctx.beginPath();
-        ctx.roundRect(sx + 1, sy + 1, GRID_SIZE - 2, GRID_SIZE - 2, isHead ? 6 : 4);
-        ctx.fill();
+        ctx.shadowColor = isHead ? "#38bdf8" : `hsla(${hue}, 90%, 55%, 0.65)`;
+        ctx.shadowBlur = isHead ? 18 : Math.max(3, 10 - progress * 6);
 
         if (isHead) {
-          ctx.fillStyle = "#ffffff";
-          const eyeSize = 3;
-          let e1 = { x: sx + 4, y: sy + 4 };
-          let e2 = { x: sx + GRID_SIZE - 7, y: sy + 4 };
-
-          if (direction.current.y === 1) {
-            e1 = { x: sx + 4, y: sy + GRID_SIZE - 7 };
-            e2 = { x: sx + GRID_SIZE - 7, y: sy + GRID_SIZE - 7 };
-          } else if (direction.current.x === -1) {
-            e1 = { x: sx + 4, y: sy + 4 };
-            e2 = { x: sx + 4, y: sy + GRID_SIZE - 7 };
-          } else if (direction.current.x === 1) {
-            e1 = { x: sx + GRID_SIZE - 7, y: sy + 4 };
-            e2 = { x: sx + GRID_SIZE - 7, y: sy + GRID_SIZE - 7 };
-          }
-
-          ctx.fillRect(e1.x, e1.y, eyeSize, eyeSize);
-          ctx.fillRect(e2.x, e2.y, eyeSize, eyeSize);
+          const headGrad = ctx.createRadialGradient(cx - 2.5, cy - 2.5, 1, cx, cy, GRID_SIZE * 0.65);
+          headGrad.addColorStop(0, "#bae6fd");
+          headGrad.addColorStop(0.5, "#38bdf8");
+          headGrad.addColorStop(1, "#0284c7");
+          ctx.fillStyle = headGrad;
+        } else {
+          ctx.fillStyle = `hsl(${hue}, ${sat}%, ${light}%)`;
         }
-      });
 
+        ctx.beginPath();
+        ctx.roundRect(sx + inset, sy + inset, segSize, segSize, radius);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Subtle inner glossy highlight on head and upper body
+        if (progress < 0.7) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${(1 - progress) * (isHead ? 0.35 : 0.16)})`;
+          ctx.beginPath();
+          ctx.roundRect(sx + inset + 2, sy + inset + 1.5, segSize - 4, segSize * 0.34, 2);
+          ctx.fill();
+        }
+
+        // Directional eyes on the head
+        if (isHead) {
+          const dx = direction.current.x;
+          const dy = direction.current.y;
+          const perpX = -dy;
+          const perpY = dx;
+          const eyeForward = 4.2;
+          const eyeSpread = 4.3;
+
+          const e1x = cx + dx * eyeForward + perpX * eyeSpread;
+          const e1y = cy + dy * eyeForward + perpY * eyeSpread;
+          const e2x = cx + dx * eyeForward - perpX * eyeSpread;
+          const e2y = cy + dy * eyeForward - perpY * eyeSpread;
+
+          // Sclera
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.arc(e1x, e1y, 2.7, 0, Math.PI * 2);
+          ctx.arc(e2x, e2y, 2.7, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pupils looking forward
+          ctx.fillStyle = "#082f49";
+          ctx.beginPath();
+          ctx.arc(e1x + dx * 0.9, e1y + dy * 0.9, 1.4, 0, Math.PI * 2);
+          ctx.arc(e2x + dx * 0.9, e2y + dy * 0.9, 1.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Eye glint
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(e1x - 0.6, e1y - 0.6, 0.7, 0, Math.PI * 2);
+          ctx.arc(e2x - 0.6, e2y - 0.6, 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Expanding rings
+      for (let i = rings.current.length - 1; i >= 0; i--) {
+        const r = rings.current[i];
+        r.life += 1;
+        if (r.life >= r.maxLife) {
+          rings.current.splice(i, 1);
+          continue;
+        }
+        const p = r.life / r.maxLife;
+        const radius = r.radius + (r.maxRadius - r.radius) * (1 - Math.pow(1 - p, 3));
+        ctx.strokeStyle = r.color;
+        ctx.globalAlpha = (1 - p) * 0.85;
+        ctx.lineWidth = Math.max(0.8, 3 * (1 - p));
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Spark particles
+      for (let i = particles.current.length - 1; i >= 0; i--) {
+        const pt = particles.current[i];
+        pt.life += 1;
+        if (pt.life >= pt.maxLife) {
+          particles.current.splice(i, 1);
+          continue;
+        }
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vx *= 0.92;
+        pt.vy *= 0.92;
+        const alpha = 1 - pt.life / pt.maxLife;
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = pt.color;
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size * alpha, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      // Floating score pops
+      ctx.textAlign = "center";
+      ctx.font = "700 13px 'JetBrains Mono', monospace";
+      for (let i = floatingTexts.current.length - 1; i >= 0; i--) {
+        const ft = floatingTexts.current[i];
+        ft.life += 1;
+        if (ft.life >= ft.maxLife) {
+          floatingTexts.current.splice(i, 1);
+          continue;
+        }
+        const p = ft.life / ft.maxLife;
+        ctx.globalAlpha = 1 - p;
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y - p * 22);
+      }
+      ctx.globalAlpha = 1;
+
+      // Soft outer vignette
+      const vig = ctx.createRadialGradient(
+        CANVAS_WIDTH / 2,
+        CANVAS_HEIGHT / 2,
+        CANVAS_WIDTH * 0.34,
+        CANVAS_WIDTH / 2,
+        CANVAS_HEIGHT / 2,
+        CANVAS_HEIGHT * 0.68
+      );
+      vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+      vig.addColorStop(1, "rgba(2, 6, 18, 0.58)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+      ctx.restore();
       animId = requestAnimationFrame(render);
     };
 
@@ -405,12 +709,12 @@ export default function NeonSnake() {
         {/* Live Score Counter in Top Header */}
         <div className="flex items-center gap-2">
           <div className="px-3 py-1 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center gap-1.5">
-            <span className="text-[11px] text-slate-400">Score:</span>
-            <span className="text-base font-black text-cyan-400 font-mono">{score}</span>
+            <span className="text-[11px] text-slate-400 font-['Outfit',sans-serif]">Score:</span>
+            <span className="text-base font-black text-cyan-400 font-['JetBrains_Mono',monospace]">{score}</span>
           </div>
           <div className="hidden xs:flex px-2.5 py-1 rounded-xl bg-slate-950/80 border border-slate-800 items-center gap-1">
             <Trophy className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-xs font-bold text-amber-400 font-mono">{highScore}</span>
+            <span className="text-xs font-bold text-amber-400 font-['JetBrains_Mono',monospace]">{highScore}</span>
           </div>
         </div>
 
@@ -458,20 +762,20 @@ export default function NeonSnake() {
                   <Sparkles className="w-8 h-8" />
                 </div>
 
-                <h2 className="text-2xl font-black font-display text-white mb-1">Crashed!</h2>
-                <p className="text-sm text-slate-400 mb-6">Sharpen those reflexes</p>
+                <h2 className="text-2xl font-black font-['Outfit',sans-serif] text-white mb-1">Crashed!</h2>
+                <p className="text-sm text-slate-400 mb-6 font-['Outfit',sans-serif]">Sharpen those reflexes</p>
 
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6 shadow-inner">
                   <div className="flex justify-between items-center mb-2 pb-2 border-b border-slate-800/80">
-                    <span className="text-sm font-semibold text-slate-400">Current Score</span>
-                    <span className="text-2xl font-black text-white">{score}</span>
+                    <span className="text-sm font-semibold text-slate-400 font-['Outfit',sans-serif]">Current Score</span>
+                    <span className="text-2xl font-black text-white font-['JetBrains_Mono',monospace]">{score}</span>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5">
+                    <span className="text-sm font-semibold text-slate-400 flex items-center gap-1.5 font-['Outfit',sans-serif]">
                       <Trophy className="w-4 h-4 text-amber-400" />
                       High Score
                     </span>
-                    <span className="text-xl font-black text-amber-400">{Math.max(score, highScore)}</span>
+                    <span className="text-xl font-black text-amber-400 font-['JetBrains_Mono',monospace]">{Math.max(score, highScore)}</span>
                   </div>
                 </div>
 
