@@ -498,33 +498,6 @@ export default function GameHub() {
       className={`relative min-h-screen pt-12 pb-24 md:pb-12 px-4 overflow-hidden bg-background ${retroMode ? 'retro-scanlines' : ''}`}
       style={{ cursor: retroMode ? 'crosshair' : 'default' }} 
     >
-      {/* Retro CSS injected dynamically for the easter egg */}
-      {retroMode && (
-        <style dangerouslySetInnerHTML={{__html: `
-          .retro-scanlines::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: 100;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-          }
-          .retro-scanlines {
-            filter: contrast(1.2) brightness(0.9) sepia(0.2) hue-rotate(180deg) saturate(1.5);
-            animation: crt-flicker 0.15s infinite;
-          }
-          @keyframes crt-flicker {
-            0% { opacity: 0.95; }
-            100% { opacity: 1; }
-          }
-        `}} />
-      )}
-
       {!retroMode && <FloatingParticles />}
 
       <motion.div
@@ -565,15 +538,6 @@ export default function GameHub() {
               ))}
             </div>
           </div>
-          <style dangerouslySetInnerHTML={{__html: `
-            @keyframes marquee {
-              0% { transform: translateX(100%); }
-              100% { transform: translateX(-100%); }
-            }
-            .animate-marquee {
-              animation: marquee 20s linear infinite;
-            }
-          `}} />
         </div>
       )}
 
@@ -642,10 +606,10 @@ export default function GameHub() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none" />
           
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-12 relative z-10">
-            <h1 className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-indigo-600 drop-shadow-sm flex items-center gap-3">
+            <h2 className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-indigo-600 drop-shadow-sm flex items-center gap-3">
               <Gamepad2 className="w-10 h-10 text-amber-500" />
               JU Game Zone
-            </h1>
+            </h2>
             <GameStore />
           </div>
 

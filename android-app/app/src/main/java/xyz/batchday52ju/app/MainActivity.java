@@ -34,7 +34,7 @@ import androidx.core.content.ContextCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String START_URL = "https://batchday52ju.xyz/";
+    private static final String START_URL = "https://ju52-batchday.pages.dev/";
 
     private WebView webView;
     private ProgressBar progressBar;
@@ -126,7 +126,7 @@ public class MainActivity extends AppCompatActivity {
                 String url = uri.toString();
                 String host = uri.getHost();
 
-                if (host != null && (host.equals("batchday52ju.xyz") || host.equals("www.batchday52ju.xyz"))) {
+                if (host != null && (host.equals("ju52-batchday.pages.dev") || host.equals("batchday52ju.xyz") || host.equals("www.batchday52ju.xyz"))) {
                     return false;
                 }
 

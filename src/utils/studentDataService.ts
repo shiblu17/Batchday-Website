@@ -32,7 +32,10 @@ export async function fetchAllBatch52Students(): Promise<Batch52StudentRecord[]>
       .range(from, from + CHUNK_SIZE - 1);
 
     if (error) {
-      console.error("Error fetching students chunk from Supabase:", error);
+      const msg = String(error.message || "");
+      if (!msg.includes("Failed to fetch") && !msg.includes("AbortError")) {
+        console.error("Error fetching students chunk from Supabase:", error);
+      }
       throw error;
     }
 

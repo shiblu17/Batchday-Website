@@ -533,6 +533,11 @@ export async function uploadReelVideo(
       provider: "cloudinary",
     };
   } catch (cldErr) {
+    if (!TELEGRAM_BOT_TOKEN) {
+      throw cldErr instanceof Error
+        ? cldErr
+        : new Error("ভিডিও আপলোড সার্ভিস সাময়িকভাবে ব্যস্ত। কিছুক্ষণ পর আবার চেষ্টা করুন।");
+    }
     console.warn(
       "Cloudinary pool upload failed, falling back to Telegram Bot Vault:",
       cldErr

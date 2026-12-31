@@ -431,7 +431,7 @@ export default function DigitalJersey() {
       await supabase.from("gallery_photos").insert([
         {
           caption: `[JERSEY_SIGN]:${JSON.stringify(newEntry)}`,
-          url: "https://batchday52ju.xyz/jersey",
+          url: "https://ju52-batchday.pages.dev/jersey",
           uploaded_by: authorName.trim(),
         },
       ]);
@@ -503,7 +503,7 @@ export default function DigitalJersey() {
       await supabase.from("gallery_photos").insert([
         {
           caption: `[JERSEY_SIGN]:${JSON.stringify(newEntry)}`,
-          url: "https://batchday52ju.xyz/jersey",
+          url: "https://ju52-batchday.pages.dev/jersey",
           uploaded_by: authorName.trim(),
         },
       ]);
@@ -1285,7 +1285,7 @@ export default function DigitalJersey() {
 
                 {/* Subtle Watermark for High-Res Export */}
                 <div className="absolute bottom-2 right-4 text-[9px] font-bold text-muted-foreground/60 select-none z-0">
-                  JU-52 Batch Day • batchday52ju.xyz/jersey
+                  JU-52 Batch Day • ju52-batchday.pages.dev/jersey
                 </div>
               </div>
             </div>
