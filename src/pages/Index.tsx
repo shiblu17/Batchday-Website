@@ -13,6 +13,7 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useQuery } from "@tanstack/react-query";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { getCanonicalHall, getCanonicalDepartment } from "@/utils/academicDataNormalizer";
+import { AlponaMandala, AlponaCorner, AlponaBorderRibbon, FestiveSparkles } from "@/components/AlponaBackdrop";
 
 interface LeaderboardStat {
   name: string;
@@ -140,40 +141,51 @@ export default function Index() {
 
   return (
     <div className="pb-28 md:pb-0 bg-background text-foreground">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#7C1232] via-[#5F0D25] to-[#3B0616]">
-        {/* Layered atmospheric glow & subtle texture */}
-        <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-amber-400/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-rose-500/20 blur-3xl pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.12),transparent_68%)] pointer-events-none" />
-        <div
-          className="absolute inset-0 opacity-[0.045] pointer-events-none"
-          style={{
-            backgroundImage: `radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px)`,
-            backgroundSize: "24px 24px",
-          }}
-        />
+      {/* Hero — Festive Bengali Alpona Edition */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#881337] via-[#6B0F2A] to-[#3A0716]">
+        {/* Warm festive marigold & crimson ambient glows */}
+        <div className="absolute -top-28 left-1/2 -translate-x-1/2 h-[420px] w-[620px] rounded-full bg-amber-400/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-orange-500/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-rose-500/25 blur-3xl pointer-events-none" />
 
-        <div className="container relative py-16 md:py-28 text-center">
+        {/* Subtle woven fabric / paper grain feel */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(254,243,199,0.09),transparent_68%)] pointer-events-none" />
+
+        {/* Center rotating Bengali Alpona Mandala */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+          <AlponaMandala className="w-[540px] h-[540px] sm:w-[680px] sm:h-[680px] md:w-[780px] md:h-[780px] opacity-40" />
+        </div>
+
+        {/* Symmetrical Alpona Corner Flourishes */}
+        <AlponaCorner className="absolute top-0 left-0 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 pointer-events-none opacity-80" />
+        <AlponaCorner className="absolute top-0 right-0 w-36 h-36 sm:w-52 sm:h-52 md:w-64 md:h-64 pointer-events-none opacity-80 -scale-x-100" />
+        <AlponaCorner className="absolute bottom-4 left-0 w-28 h-28 sm:w-44 sm:h-44 pointer-events-none opacity-60 -scale-y-100 hidden sm:block" />
+        <AlponaCorner className="absolute bottom-4 right-0 w-28 h-28 sm:w-44 sm:h-44 pointer-events-none opacity-60 -scale-x-100 -scale-y-100 hidden sm:block" />
+
+        {/* Floating warm marigold & gold festive sparkles */}
+        <FestiveSparkles />
+
+        <div className="container relative z-10 pt-16 pb-14 md:pt-28 md:pb-20 text-center">
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-5 max-w-3xl mx-auto">
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 backdrop-blur-md border border-amber-300/45 text-amber-100 text-xs sm:text-sm font-semibold tracking-wide shadow-md shadow-black/15">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               <span>জাহাঙ্গীরনগর বিশ্ববিদ্যালয় · ৫২তম ব্যাচ</span>
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
             </motion.div>
 
-            <motion.h1 variants={fadeUp} className="font-display text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-tight leading-none drop-shadow-sm">
+            <motion.h1 variants={fadeUp} className="font-display text-6xl sm:text-7xl md:text-8xl font-extrabold text-white tracking-tight leading-none drop-shadow-[0_4px_24px_rgba(251,191,36,0.28)]">
               {s.hero_title.includes("-") ?
               <>{s.hero_title.split("-")[0]}<span className="text-amber-300">-</span>{s.hero_title.split("-")[1]}</> :
               s.hero_title}
             </motion.h1>
 
-            <motion.p variants={fadeUp} className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-amber-300 whitespace-pre-line leading-snug sm:leading-snug">
+            <motion.p variants={fadeUp} className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-amber-200 whitespace-pre-line leading-snug sm:leading-snug drop-shadow-sm">
               {s.hero_subtitle.includes("এই নগরীর ভিড়ে") 
                 ? s.hero_subtitle.replace("বায়ান্নর", "\nবায়ান্নর") 
                 : s.hero_subtitle}
             </motion.p>
 
-            <motion.p variants={fadeUp} className="text-white/85 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
+            <motion.p variants={fadeUp} className="text-amber-50/90 max-w-lg mx-auto text-sm md:text-base leading-relaxed">
               {s.hero_description}
             </motion.p>
 
@@ -187,25 +199,30 @@ export default function Index() {
               {s.registration_open ? (
                 <Link
                   to="/register"
-                  className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 font-display font-bold text-base transition-all hover:scale-[1.03] hover:shadow-xl hover:shadow-amber-400/25 active:scale-[0.98] shadow-lg"
+                  className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-amber-200 text-stone-950 font-display font-bold text-base transition-all hover:scale-[1.03] hover:shadow-xl hover:shadow-amber-400/35 active:scale-[0.98] shadow-lg ring-1 ring-amber-100/60"
                 >
                   <span>এখনই রেজিস্ট্রেশন করুন</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               ) : (
-                <span className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/15 border border-white/20 text-white/85 font-display font-bold text-base cursor-not-allowed">
+                <span className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/15 border border-white/25 text-white/90 font-display font-bold text-base cursor-not-allowed">
                   রেজিস্ট্রেশন বন্ধ
                 </span>
               )}
 
               <Link
                 to="/status"
-                className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/25 text-white font-display font-semibold text-base hover:bg-white/20 active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-amber-200/35 text-amber-50 font-display font-semibold text-base hover:bg-white/20 active:scale-[0.98] transition-all"
               >
                 স্ট্যাটাস চেক করুন
               </Link>
             </motion.div>
           </motion.div>
+        </div>
+
+        {/* Continuous Festive Alpona Border Ribbon */}
+        <div className="relative z-10 pb-8 md:pb-10">
+          <AlponaBorderRibbon />
         </div>
       </section>
 
